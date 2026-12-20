@@ -52,6 +52,9 @@ ON CONFLICT (route_id) DO UPDATE SET
   updated_at = now();
 
 -- One active cost row per route (UNIQUE (route_id) WHERE is_active).
+-- effective_date: PRD 8.2 tidak menyebut nilainya. Ditetapkan Sahl (pemilik seed.sql)
+-- sebagai tanggal tetap 2026-12-01 agar hasil seed sama setiap kali dijalankan
+-- dan setelah reset_demo(). Mengubahnya tidak mengubah rumus atau golden values.
 DELETE FROM route_costs
 WHERE route_id IN ('RT-01', 'RT-02', 'RT-03', 'RT-04', 'RT-05', 'RT-06');
 
