@@ -245,7 +245,7 @@ Repo ini publik, jadi **anggap apa pun yang ter-push sudah bocor**.
 
 ## Lampiran A. Contoh CI (`.github/workflows/ci.yml`)
 
-Berkas ini sudah tersedia di `.github/workflows/ci.yml`. `--if-present` membuat CI tidak gagal sebelum script `lint` dan `test` ada; **hapus `--if-present` pada `test` begitu `vitest` terpasang**, supaya tes yang hilang tidak lolos diam-diam. Sesuaikan nama script dengan `package.json`. Nama job `ci` dipakai sebagai *required status check*.
+Berkas ini sudah tersedia di `.github/workflows/ci.yml`. Sebelum skeleton Next.js masuk belum ada `package-lock.json`, sehingga setiap langkah setelah checkout diberi guard `hashFiles('package-lock.json') != ''` agar `main` tidak merah; begitu lockfile ada, semua langkah berjalan. `--if-present` membuat CI tidak gagal sebelum script `lint` dan `test` ada. **Setelah skeleton dan `vitest` terpasang, hapus guard dan `--if-present` pada `test`**, supaya tes yang hilang tidak lolos diam-diam. Sesuaikan nama script dengan `package.json`. Nama job `ci` dipakai sebagai *required status check*.
 
 ```yaml
 name: ci
@@ -258,14 +258,23 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      # Sebelum skeleton Next.js masuk belum ada package-lock.json; langkah di
+      # bawah dilewati agar `main` tidak merah. Begitu package-lock.json ada,
+      # semua langkah berjalan penuh. Hapus guard ini (dan --if-present pada
+      # test) setelah skeleton + vitest masuk. Lihat docs/GIT_WORKFLOW.md Lampiran A.
       - uses: actions/setup-node@v4
+        if: hashFiles('package-lock.json') != ''
         with:
           node-version: 22
           cache: npm
       - run: npm ci
+        if: hashFiles('package-lock.json') != ''
       - run: npm run lint --if-present
+        if: hashFiles('package-lock.json') != ''
       - run: npx tsc --noEmit
+        if: hashFiles('package-lock.json') != ''
       - run: npm test --if-present
+        if: hashFiles('package-lock.json') != ''
 ```
 
 ## Lampiran B. Template PR (`.github/pull_request_template.md`)
