@@ -104,7 +104,7 @@ Copy `.env.example` to `.env.local` and fill in your own values. **Never commit 
 | Variable | Purpose |
 | :--- | :--- |
 | `GEMINI_API_KEY` | Gemini API credential |
-| `GEMINI_MODEL` | Pinned Gemini model ID (stable Flash family) |
+| `GEMINI_MODEL` | Pinned Gemini model ID (stable Flash family); default `gemini-3.6-flash` |
 | `SUPABASE_URL` | Supabase project URL |
 | `SUPABASE_SERVICE_ROLE_KEY` | Supabase service-role key (server only) |
 | `CRON_SECRET` | Shared secret for `/api/cron/daily` |

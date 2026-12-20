@@ -48,7 +48,7 @@
 
 **Dzulqarnain**
 - [ ] Buat proyek Supabase **dev**; undang Sahl dan Array
-- [ ] Buat kunci Gemini (usulan: satu per anggota untuk lokal, satu khusus Vercel); putuskan `GEMINI_MODEL` dan catat di grup (bukan di Git)
+- [ ] Buat kunci Gemini (usulan: satu per anggota untuk lokal, satu khusus Vercel); pakai `GEMINI_MODEL=gemini-3.6-flash` (ditetapkan 20 Des, lihat T-07); nilai kunci dibagikan di luar Git
 
 **Array**
 - [ ] Siapkan akun/tim Vercel; impor repo setelah commit inisialisasi
@@ -65,6 +65,8 @@
 - [ ] **T-05 · S** — Siapkan repo sesuai `docs/GIT_WORKFLOW.md` Bagian 3 (Bagian 0 di atas). Berkas dasar sudah tersedia. Tenggat (usulan): **20–21 Des**, sebelum PR kode pertama.
 - [ ] **T-06 · A** — Pisahkan env Vercel Preview dan Production; Preview memakai proyek Supabase dev (`docs/GIT_WORKFLOW.md` Bagian 10). Tenggat (usulan): **22 Des**.
 - [ ] **T-07 · D** — Akses dan kunci siap untuk semua anggota (Supabase dev, kunci Gemini, `GEMINI_MODEL` diputuskan). Tenggat (usulan): **21 Des**.
+  - **Ditetapkan (20 Des): `GEMINI_MODEL=gemini-3.6-flash`** (keluarga Flash, status Stabil per daftar model Google AI). Nilai ini hanya diubah lewat env, bukan kode. Agent eval (28 Des) memverifikasinya; bila RT-05 tidak stabil, ganti ke `gemini-3.7-flash` lewat env dan catat di grup.
+  - Langganan Google Pro (aplikasi Gemini) **tidak** memberi kuota API. Kunci API dibuat terpisah di Google AI Studio. Cek batas request per menit dan per hari untuk model terpilih; bila kuota gratis kurang untuk demo publik dan rate limit, aktifkan billing di AI Studio.
 
 ---
 
