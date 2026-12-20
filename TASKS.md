@@ -54,6 +54,14 @@
 - [ ] Siapkan akun/tim Vercel; impor repo setelah commit inisialisasi
 - [ ] Skeleton Next.js dibuat sebagai **PR pertama** (21 Des): App Router, TypeScript strict, Tailwind, shadcn/ui, Recharts, Vitest, script `lint`/`typecheck`/`test`, `engines` Node 22
 
+**Alur onboarding anggota (berurutan; Dzulqarnain dan Array mulai dari langkah 1 setelah menerima undangan)**
+1. Terima undangan collaborator GitHub, lalu `git clone https://github.com/sahlsavasci/tariff-margin-sentinel.git` dan `cd tariff-margin-sentinel`.
+2. `nvm use` (Node 22), lalu `git config user.name` dan `user.email`.
+3. `cp .env.example .env.local`; isi nilai rahasia dari pengelola kata sandi (T-07). `GEMINI_MODEL` sudah terisi default. `.env.local` tidak pernah di-commit.
+4. Setelah skeleton Next.js masuk (PR pertama Array): `npm install`, lalu `npm test` dan `npm run dev`.
+5. Setelah migrasi masuk (CP-2): terapkan `supabase/migrations/` ke proyek Supabase **dev**, lalu jalankan `supabase/seed.sql`.
+6. Kerja selalu di branch (`feat/<area>-<singkat>`), buka PR, minta 1 review (`docs/GIT_WORKFLOW.md`). Tidak ada push langsung ke `main`.
+
 ---
 
 ## 1. Prioritas Sekarang (20–27 Des)
@@ -76,7 +84,7 @@
 
 **Sahl**
 - [ ] **21 Des** `supabase/seed.sql` sesuai PRD Bagian 10.1 (6 rute + konteks klien); draf system prompt
-- [ ] **22 Des** `lib/agent/validate-note.ts` + unit test (kata utuh, PRD Bagian 7.4; menerima "berpotensi", "terpaksa", `RT-05`; menolak "5%", "lima persen", "Rp"), diserahkan ke Dzulqarnain paling lambat 22 Des; draf proposal bagian B–C
+- [ ] **22 Des** `lib/agent/validate-note.ts` + unit test (kata utuh, PRD Bagian 7.4; menerima "berpotensi", "terpaksa", `RT-05`; menolak "5%", "lima persen", "Rp"). Draf awal sudah ada di repo (branch `feat/agent-validate-note`); tinjau, jalankan di Node 22 lokal setelah skeleton masuk, lalu PR. Diserahkan ke Dzulqarnain paling lambat 22 Des; draf proposal bagian B–C
 - [ ] **23–24 Des** Wawancara praktisi (T-04); draf proposal D–E; skrip demo; golden values final (PRD Lampiran A)
 - [ ] **25 Des** `scripts/agent-eval.ts` siap (baseline ×10, kasus tambahan: injeksi, tanpa besaran biaya, Preset 2 dan 3 ×3 masing-masing)
 - [ ] **26 Des** Review PR; draf proposal F–G
