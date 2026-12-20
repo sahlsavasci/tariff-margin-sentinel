@@ -59,6 +59,7 @@ Only these three tools may be declared to Gemini:
 - Must contain **no numbers**. Validation (`agent_note`): strip `RT-\d{2}` tokens and option names, then reject any digit, `%`, or whole word matching `/\b(persen|persentase|rupiah|rp|ribu|ribuan|juta|jutaan|miliar)\b/i`. Length 20–400 chars (`summary_note`: 20–600).
 - Match **whole words only.** Substring matching wrongly rejects ordinary words such as "berpotensi" and "terpaksa".
 - On failure: return the error to the agent once. If it fails again, replace with a neutral sentence and set `agent_note_rejected = true`.
+- `summary_note` on failure: return the error to the agent once. If it fails again, drop it. `executive_summary` becomes the server template only; no neutral sentence and no new column. Log a `summary_note_rejected` event in `agent_runs.trace`.
 - Rationale = server template (contains all numbers) + `agent_note` (narrative only).
 
 ### 3.3 Prompt-injection posture

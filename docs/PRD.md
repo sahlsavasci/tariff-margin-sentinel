@@ -30,6 +30,7 @@
 | Rubrik resmi | Bagian 13 memuat bobot penilaian Preliminary dan Final dari guidebook (hal. 23–24) | Menutup tindakan terbuka yang terlewat |
 | Env | `RATE_LIMIT_SALT` dan `GEMINI_MODEL` masuk daftar env di Bagian 4.1; Node.js dikunci ke versi 22 | Daftar env sebelumnya tidak lengkap; README dan CI memakai versi berbeda |
 | Video demo | Direkam dari versi yang sama dengan deployment dan repo pada batas unggah (ketentuan guidebook) | Video tidak boleh mendahului merge terakhir |
+| Fallback `summary_note` | Bila `summary_note` gagal validasi dua kali, dibuang dan `executive_summary` hanya berisi template server; kejadian dicatat di `agent_runs.trace`. Disetujui tiga anggota pada 20 Des 2026 (Invariant 8) | Menutup celah di Bagian 9.2 tanpa kolom, kontrak JSON, atau rumus baru |
 
 ### Ringkasan Perubahan v1.6 → v1.7 (tinjauan 19 Desember 2026)
 
@@ -455,14 +456,14 @@ interface Selection {
 }
 ```
 
-Validasi tambahan `create_staging_rate_proposal`: `simulation_id` harus dibuat oleh run yang sedang berjalan (selain itu ditolak sebagai error ke model); setiap `route_id` di `simulation_id` harus dipilih tepat satu kali; `summary_note` 20–600 karakter dengan aturan tanpa digit yang sama.
+Validasi tambahan `create_staging_rate_proposal`: `simulation_id` harus dibuat oleh run yang sedang berjalan (selain itu ditolak sebagai error ke model); setiap `route_id` di `simulation_id` harus dipilih tepat satu kali; `summary_note` 20–600 karakter dengan aturan tanpa digit yang sama. Jika `summary_note` gagal validasi, server mengembalikan error ke agen 1 kali; bila gagal lagi, `summary_note` dibuang dan `executive_summary` hanya berisi template server. Tidak ada kalimat netral dan tidak ada kolom baru; kejadiannya dicatat sebagai event `summary_note_rejected` di `agent_runs.trace`.
 
 ### 9.3 Loop Agen
 
 * `temperature: 0`. Maksimal **6 putaran** model. Timeout total **50 detik**. Satu kali retry jika error jaringan Gemini.
 * Urutan wajib: rencana (teks) → `get_route_cost_data` → `evaluate_route_options` → `create_staging_rate_proposal` → ringkasan. Tool di luar urutan ditolak dengan pesan error ke model.
 * Jika instruksi tidak memuat besaran kenaikan biaya, agen tidak memanggil evaluate; run berakhir `FAILED` dengan `error_code = INSTRUCTION_MISSING_SHOCK` dan pesan yang ramah ke UI.
-* `executive_summary` = template server (jumlah LOW/HIGH, daftar rute) + `summary_note` agen.
+* `executive_summary` = template server (jumlah LOW/HIGH, daftar rute) + `summary_note` agen (hanya template server bila `summary_note` ditolak dua kali).
 
 **Event SSE (`event: <type>`, `data: JSON`):**
 
@@ -676,7 +677,7 @@ Selisih laba antara kebijakan default dan pilihan agen (RT-05: Rp1.573.733/bulan
 | AC-13 | 6 simulate dalam 10 menit dari 1 IP | Simulate ke-6 | 429 + waktu tunggu |
 | AC-14 | Run sedang berjalan | Koneksi SSE diputus atau halaman di-refresh | Run tetap selesai; UI memulihkan trace lewat polling dan menampilkan status akhir |
 | AC-15 | Staging pending | Keputusan dikirim tanpa `decision_maker` atau kurang dari 3 karakter | 400 `VALIDATION_ERROR` |
-| AC-16 | Agen mengirim `agent_note` yang memuat kata "persen" tanpa digit | Server memvalidasi | Ditolak; retry 1 kali; jika gagal lagi diganti kalimat netral dengan `agent_note_rejected = true` |
+| AC-16 | Agen mengirim `agent_note` yang memuat kata "persen" tanpa digit | Server memvalidasi | Ditolak; retry 1 kali; jika gagal lagi diganti kalimat netral dengan `agent_note_rejected = true`. Untuk `summary_note` yang gagal dua kali: dibuang, `executive_summary` hanya template server, event `summary_note_rejected` tercatat di trace |
 
 ---
 
