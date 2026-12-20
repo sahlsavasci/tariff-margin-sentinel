@@ -8,11 +8,20 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      # Sebelum skeleton Next.js masuk belum ada package-lock.json; langkah di
+      # bawah dilewati agar `main` tidak merah. Begitu package-lock.json ada,
+      # semua langkah berjalan penuh. Hapus guard ini (dan --if-present pada
+      # test) setelah skeleton + vitest masuk. Lihat docs/GIT_WORKFLOW.md Lampiran A.
       - uses: actions/setup-node@v4
+        if: hashFiles('package-lock.json') != ''
         with:
           node-version: 22
           cache: npm
       - run: npm ci
-      - run: npm run lint
+        if: hashFiles('package-lock.json') != ''
+      - run: npm run lint --if-present
+        if: hashFiles('package-lock.json') != ''
       - run: npx tsc --noEmit
-      - run: npm test
+        if: hashFiles('package-lock.json') != ''
+      - run: npm test --if-present
+        if: hashFiles('package-lock.json') != ''
