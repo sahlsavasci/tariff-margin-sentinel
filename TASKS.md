@@ -1,7 +1,7 @@
 # TASKS.md — Daftar Tugas Aktif
 
 **Proyek:** Tariff & Margin Sentinel · **Tech League 2026** (GDG on Campus IPB University), Software Development
-**Terakhir diperbarui:** 20 Desember 2026
+**Terakhir diperbarui:** 21 Desember 2026
 **Sumber kebenaran:** `docs/PRD.md` v1.8 > `docs/PROJECT_CONTEXT.md` v1.4 > `TASKS.md` > percakapan chat. Aturan Git: `docs/GIT_WORKFLOW.md`
 
 > `TASKS.md` adalah **satu-satunya** daftar tugas aktif. Centang `[x]` hanya jika Definition of Done terpenuhi: acceptance criteria PRD Bagian 12 lulus, PR direview dan Vercel Preview lolos, UI diuji di desktop dan 375 px, invariant tidak dilanggar.
@@ -166,7 +166,7 @@ Aturan: hanya perbaikan bug dan pemenuhan acceptance criteria. Ide baru masuk **
 
 **Array**
 - [ ] Bug kritis saja
-- [ ] README final: isi placeholder `<<TEAM_NAME>>`, `<<LIVE_URL>>`, `<<REPO_URL>>`; pastikan sembilan komponen wajib guidebook ada
+- [ ] README final: isi `<<LIVE_URL>>` (2 tempat) dengan URL Vercel publik (nama tim dan URL repo sudah terisi); pastikan sembilan komponen wajib guidebook ada
 - [ ] `.env.example` tanpa nilai rahasia ada di repo
 
 **Rekam video:** reset demo → 1 simulasi pemanasan → reset lagi → tutup tab lain → zoom browser 110% → rekam 1080p. Jika agen gagal saat rekam, hentikan, reset, rekam ulang dari awal. **Jangan memotong video.**
