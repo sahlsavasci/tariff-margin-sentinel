@@ -17,7 +17,7 @@
 | :--- | :--- | :--- |
 | **20 Des 2026** | Persetujuan dokumen + persiapan repo dan akses | Belum ada pekerjaan yang dimulai; jadwal awal 12–19 Des tidak berjalan |
 | **≤ 22 Des 2026** | Spike SSE + Gemini (loop dummy) di Vercel Preview | `maxDuration` 60 dtk, `waitUntil`/`after`, perilaku saat klien putus |
-| **≤ 23 Des 2026** | Wawancara praktisi logistik; **CP-1** | Minimal 1 orang, 15 menit, 1 kutipan; skeleton live + golden tests hijau |
+| **≤ 23 Des 2026** | **CP-1** | Skeleton live + golden tests hijau |
 | **25 Des 2026** | **CP-2** | Migrasi dan RPC ada; jalur deterministik jalan di Preview tanpa Gemini |
 | **27 Des 2026** | **CP-3** | Agen end-to-end di Preview; uji penuh SSE + Gemini |
 | **29 Des 2026** | **CP-4: smoke test publik** | Dari HP dan jaringan luar, semua anggota |
@@ -69,12 +69,15 @@
 - [ ] **T-01 · S, D, A** — Konfirmasi PRD v1.8, Context v1.4, dan pemerataan tugas (Bagian 2) oleh ketiga anggota (Invariant 8). Tenggat internal (usulan): **20 Des**.
 - [x] **T-02 · S** — Bobot rubrik resmi sudah disalin dari guidebook ke PRD Bagian 13.1 (20 Des). Sahl memverifikasi sekali terhadap guidebook hal. 23–24.
 - [ ] **T-03 · D, A** — SSE + Gemini di Vercel Preview, dua tahap: **spike dengan loop dummy ≤ 22 Des** (`maxDuration` 60 dtk, trace tetap tersimpan di `agent_runs` saat klien diputus, UI pulih lewat polling, AC-14), lalu **uji penuh dengan loop sungguhan ≤ 27 Des**.
-- [ ] **T-04 · S** — Wawancarai ≥ 1 praktisi logistik; tanyakan **klausul fuel surcharge**. Jika klausul umum, ubah narasi proposal dari "tarif dikunci" menjadi "tarif dengan penyesuaian terbatas". Tenggat: **23 Des**.
+- ~~T-04~~ — **Dihapus (21 Des 2026, usulan Sahl):** tidak ada narasumber praktisi. Gambaran industri dan klausul fuel surcharge ditulis sebagai asumsi di proposal (lihat `docs/PROJECT_CONTEXT.md` Bagian 2).
 - [ ] **T-05 · S** — Siapkan repo sesuai `docs/GIT_WORKFLOW.md` Bagian 3 (Bagian 0 di atas). Berkas dasar sudah tersedia. Tenggat (usulan): **20–21 Des**, sebelum PR kode pertama.
 - [ ] **T-06 · A** — Pisahkan env Vercel Preview dan Production; Preview memakai proyek Supabase dev (`docs/GIT_WORKFLOW.md` Bagian 10). Tenggat (usulan): **22 Des**.
 - [ ] **T-07 · D** — Akses dan kunci siap untuk semua anggota (Supabase dev, kunci Gemini, `GEMINI_MODEL` diputuskan). Tenggat (usulan): **21 Des**.
   - **Ditetapkan (20 Des): `GEMINI_MODEL=gemini-3.6-flash`** (keluarga Flash, status Stabil per daftar model Google AI). Nilai ini hanya diubah lewat env, bukan kode. Agent eval (28 Des) memverifikasinya; bila RT-05 tidak stabil, ganti ke `gemini-3.7-flash` lewat env dan catat di grup.
   - Langganan Google Pro (aplikasi Gemini) **tidak** memberi kuota API. Kunci API dibuat terpisah di Google AI Studio. Cek batas request per menit dan per hari untuk model terpilih; bila kuota gratis kurang untuk demo publik dan rate limit, aktifkan billing di AI Studio.
+- [ ] **T-08 · S** — Surat Pernyataan Orisinalitas (template resmi `ipb.link/orisinalitas-tech-league`). Data siap (nama lengkap dan NIM/NISN ketua, daftar alat AI yang dipakai, bagian proyek yang dikembangkan selama lomba) paling lambat **28 Des**; tanda tangan ketua + meterai (boleh digital) dan ekspor PDF ≤ 2 MB paling lambat **2 Jan**; nama berkas `SoftDev_<Nama Tim>_<Nama Ketua>_Orisinalitas`. Berlaku sampai Final, tidak dikumpulkan ulang. (usulan tenggat)
+- [ ] **T-09 · S** — Sampul Proposal (template resmi `ipb.link/cover-proposal-tech-league`; wajib, bagian A proposal). Isi saat proposal final, paling lambat **2 Jan**. Sampul tidak dihitung dalam batas 10 halaman isi. (usulan tenggat)
+- [ ] **T-10 · A** — Pada PR skeleton: hapus guard `if: hashFiles('package-lock.json') != ''` dan `--if-present` pada langkah test di `.github/workflows/ci.yml`, supaya tes yang hilang tidak lolos diam-diam. Sahl memeriksa di review PR. Tenggat (usulan): **21–22 Des**.
 
 ---
 
@@ -85,7 +88,7 @@
 **Sahl**
 - [ ] **21 Des** `supabase/seed.sql` sesuai PRD Bagian 10.1 (6 rute + konteks klien); draf system prompt
 - [ ] **22 Des** `lib/agent/validate-note.ts` + unit test (kata utuh, PRD Bagian 7.4; menerima "berpotensi", "terpaksa", `RT-05`; menolak "5%", "lima persen", "Rp"). Draf awal sudah ada di repo (branch `feat/agent-validate-note`); tinjau, jalankan di Node 22 lokal setelah skeleton masuk, lalu PR. Diserahkan ke Dzulqarnain paling lambat 22 Des; draf proposal bagian B–C
-- [ ] **23–24 Des** Wawancara praktisi (T-04); draf proposal D–E; skrip demo; golden values final (PRD Lampiran A)
+- [ ] **23–24 Des** Draf proposal D–E; skrip demo; golden values final (PRD Lampiran A)
 - [ ] **25 Des** `scripts/agent-eval.ts` siap (baseline ×10, kasus tambahan: injeksi, tanpa besaran biaya, Preset 2 dan 3 ×3 masing-masing)
 - [ ] **26 Des** Review PR; draf proposal F–G
 - [ ] **27 Des** Tuning system prompt bersama Dzulqarnain
@@ -152,9 +155,9 @@ Aturan: hanya perbaikan bug dan pemenuhan acceptance criteria. Ide baru masuk **
 **Sahl**
 - [ ] 3–6 screenshot aplikasi berjalan (keterangan 1 baris)
 - [ ] Video demo satu take (lihat skrip di `docs/PROJECT_CONTEXT.md` Bagian 9), direkam **3 Jan setelah merge terakhir**; harus versi yang sama dengan deployment dan repo pada batas unggah
-- [ ] Proposal Teknis PDF
+- [ ] Proposal Teknis PDF (sampul dari template resmi, T-09)
 - [ ] Poster 4:5 (1080 × 1350 px) dengan QR ke app tanpa login
-- [ ] Surat Orisinalitas (tanda tangan ketua di atas meterai, deklarasi pemakaian AI)
+- [ ] Surat Orisinalitas (T-08: tanda tangan ketua di atas meterai, deklarasi pemakaian AI)
 
 **Dzulqarnain**
 - [ ] Bug kritis saja

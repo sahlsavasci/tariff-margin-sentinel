@@ -90,7 +90,7 @@ Rumus tidak tahu bahwa **klien RT-05 sedang tender ulang vendor**. Menurut rumus
 
 Pengguna sekunder: Operations Manager (melihat dampak biaya), Direktur (menyetujui dan membaca audit), Finance (proyeksi laba).
 
-> **Catatan validasi:** gambaran ini berdasarkan praktik umum industri. Paling lambat 23 Desember 2026, Sahl mewawancarai minimal 1 praktisi logistik selama 15 menit dan memasukkan 1 kutipan nyata ke proposal. Praktik umum lain yang perlu ditanyakan: **klausul fuel surcharge** (tambahan biaya otomatis saat harga solar naik). Jika klausul ini umum dijumpai, narasi proposal diubah dari "tarif dikunci" menjadi "tarif dengan penyesuaian terbatas".
+> **Catatan validasi:** gambaran ini berdasarkan praktik umum industri dan belum divalidasi praktisi (wawancara dibatalkan 21 Des 2026 karena tidak ada narasumber). Proposal menyebutnya sebagai asumsi. Klausul **fuel surcharge** (tambahan biaya otomatis saat harga solar naik) dicatat sebagai keterbatasan dan masuk bagian pengembangan lanjutan di proposal.
 
 ---
 

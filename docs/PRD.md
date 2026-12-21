@@ -31,6 +31,7 @@
 | Env | `RATE_LIMIT_SALT` dan `GEMINI_MODEL` masuk daftar env di Bagian 4.1; Node.js dikunci ke versi 22 | Daftar env sebelumnya tidak lengkap; README dan CI memakai versi berbeda |
 | Video demo | Direkam dari versi yang sama dengan deployment dan repo pada batas unggah (ketentuan guidebook) | Video tidak boleh mendahului merge terakhir |
 | Fallback `summary_note` | Bila `summary_note` gagal validasi dua kali, dibuang dan `executive_summary` hanya berisi template server; kejadian dicatat di `agent_runs.trace`. Disetujui tiga anggota pada 20 Des 2026 (Invariant 8) | Menutup celah di Bagian 9.2 tanpa kolom, kontrak JSON, atau rumus baru |
+| Wawancara praktisi | Dibatalkan (21 Des 2026, usulan Sahl): tidak ada narasumber. Gambaran industri dan klausul *fuel surcharge* dinyatakan sebagai asumsi dari praktik umum; proposal tidak memuat kutipan praktisi | Tidak ada narasumber; klaim yang belum divalidasi tidak disajikan sebagai fakta |
 
 ### Ringkasan Perubahan v1.6 → v1.7 (tinjauan 19 Desember 2026)
 
@@ -42,7 +43,7 @@
 | Sensitivitas asumsi | Lampiran A.5: titik impas churn cliff RT-01 dan titik impas override RT-05 | Rekomendasi tidak bergantung pada satu asumsi sintetis |
 | Agent eval | Kasus injeksi, instruksi tanpa besaran biaya, Preset 2 dan 3 (M7); cek `agent_note_rejected = false`; unit test validator | Menguji ketahanan agen dan menjaga catatan override tampil di video |
 | Prompt injection | `relationship_notes` dan data rute diperlakukan sebagai data, bukan instruksi | Menutup jalur injeksi lewat data |
-| Jadwal | Uji SSE + Gemini di Vercel Preview paling lambat 22 Des; wawancara praktisi paling lambat 23 Des | Risiko integrasi saat libur akhir tahun |
+| Jadwal | Uji SSE + Gemini di Vercel Preview paling lambat 22 Des | Risiko integrasi saat libur akhir tahun |
 
 ### Ringkasan Perubahan v1.5 → v1.6
 
@@ -699,7 +700,7 @@ Selisih laba antara kebijakan default dan pilihan agen (RT-05: Rp1.573.733/bulan
 | :--- | ---: | :--- | :--- |
 | Implementasi Agen AI & Kolaborasi Manusia | **25%** | Trace tool calling, override RT-05, Approval Gate; terlihat di video dan bisa diuji di deployment | Dzulqarnain, Sahl |
 | Fungsionalitas & Kualitas Teknis Produk | **20%** | Aplikasi stabil, alur end-to-end di video, kualitas README dan struktur repo, fitur utama lengkap | Array, Dzulqarnain |
-| Identifikasi Masalah & Nilai Solusi | **20%** | Proposal B–C: masalah nyata, satu pelanggan utama (Pricing Manager), kutipan praktisi, keunggulan dibanding spreadsheet | Sahl |
+| Identifikasi Masalah & Nilai Solusi | **20%** | Proposal B–C: masalah nyata, satu pelanggan utama (Pricing Manager), praktik industri dinyatakan sebagai asumsi (tanpa kutipan praktisi), keunggulan dibanding spreadsheet | Sahl |
 | Arsitektur Sistem & Rekayasa Teknis | **15%** | Proposal D: diagram tiga lapisan, tool, tech stack dengan versi | Dzulqarnain, Sahl |
 | Rancangan UI/UX & Visual Poster | **10%** | Approval Gate yang jelas, mobile 375 px, poster 4:5 dengan QR | Array, Sahl |
 | Potensi Dampak & Keberlanjutan | **10%** | Metrik M5, roadmap "Setelah Lomba" | Sahl |
@@ -719,7 +720,7 @@ Selisih laba antara kebijakan default dan pilihan agen (RT-05: Rp1.573.733/bulan
 | **20 Des** | Persetujuan PRD v1.8 + Context v1.4 + pemerataan (T-01); commit inisialisasi repo, collaborator, ruleset (T-05) | Proyek Supabase dev; kunci Gemini; putuskan `GEMINI_MODEL`; undang anggota | Akun Vercel; skeleton Next.js (PR) |
 | **21 Des** | `seed.sql` (Bagian 10.1); sistem prompt draf | `lib/schemas.ts` + mulai `lib/calc` | Skeleton merged, deploy Vercel pertama di atas fixtures, `fixtures/*.json` |
 | **22 Des** | `lib/agent/validate-note.ts` + unit test; draf proposal B–C | **Spike SSE + Gemini (loop dummy) di Vercel Preview** | Spike SSE; pisahkan env Preview dan Production; mulai KPI + tabel rute |
-| **23 Des** | **Wawancara praktisi (≤ 23 Des)**; draf proposal D | `lib/calc` + golden tests hijau (**CP-1**) | Panel skenario; `lib/format.ts` |
+| **23 Des** | Draf proposal D | `lib/calc` + golden tests hijau (**CP-1**) | Panel skenario; `lib/format.ts` |
 | **24 Des** | Draf proposal E; skrip demo | Migrasi 7 tabel, trigger, privilege, 4 RPC | Approval Gate + kurva laba (memakai `lib/calc`) |
 | **25 Des** | Siapkan `scripts/agent-eval.ts` | Migrasi selesai + `seed.sql`; `evaluate_route_options` + fungsi evaluasi dan pembuat staging bersama; jalur deterministik end-to-end (**CP-2**) | Endpoint routes, staging, audit, reset, cron; rate limit |
 | **26 Des** | Review PR; draf proposal F–G | Loop Gemini, SSE, `agent_runs`, `simulations`, `create_staging`, lock simulasi | Handler decide, bulk-approve, fallback |
