@@ -1,0 +1,142 @@
+{
+  "kpis": {
+    "total_routes": 6,
+    "avg_gross_margin_pct": 26.8,
+    "total_monthly_gross_profit": 247750000,
+    "pending_approvals_count": 0
+  },
+  "routes": [
+    {
+      "route_id": "RT-01",
+      "route_name": "Semarang–Surabaya",
+      "service_type": "FTL",
+      "client_name": "PT Baja Pantura Logam",
+      "client_tier": "STANDARD",
+      "contract_renewal_date": "2027-06-30",
+      "relationship_notes": "Klien FTL lama, sensitif harga, membandingkan penawaran dua vendor lain setiap kuartal.",
+      "current_freight_rate": 4500000,
+      "min_margin_pct": 25.0,
+      "max_rate_increase_pct": 5.0,
+      "price_elasticity": -0.8,
+      "monthly_trips_baseline": 40,
+      "costs": {
+        "base_fuel_cost": 1350000,
+        "toll_and_port_cost": 650000,
+        "driver_and_maintenance_cost": 1100000,
+        "other_variable_cost": 150000,
+        "total_base_cost": 3250000
+      },
+      "current_gross_margin_pct": 27.78
+    },
+    {
+      "route_id": "RT-02",
+      "route_name": "Jakarta–Bandung",
+      "service_type": "LTL/Box",
+      "client_name": "CV Kirim Kilat Priangan",
+      "client_tier": "STANDARD",
+      "contract_renewal_date": "2027-09-30",
+      "relationship_notes": "Pengiriman LTL rutin untuk gudang e-commerce. Tidak ada isu hubungan.",
+      "current_freight_rate": 2800000,
+      "min_margin_pct": 24.0,
+      "max_rate_increase_pct": 5.0,
+      "price_elasticity": -1.1,
+      "monthly_trips_baseline": 60,
+      "costs": {
+        "base_fuel_cost": 750000,
+        "toll_and_port_cost": 420000,
+        "driver_and_maintenance_cost": 780000,
+        "other_variable_cost": 100000,
+        "total_base_cost": 2050000
+      },
+      "current_gross_margin_pct": 26.79
+    },
+    {
+      "route_id": "RT-03",
+      "route_name": "Surabaya–Banyuwangi",
+      "service_type": "FTL",
+      "client_name": "PT Agro Ujung Timur",
+      "client_tier": "STRATEGIC",
+      "contract_renewal_date": "2027-06-30",
+      "relationship_notes": "Klien terbesar di Jawa Timur. Kontrak memuat klausul penyesuaian tarif saat biaya BBM naik, dalam batas kontrak.",
+      "current_freight_rate": 5200000,
+      "min_margin_pct": 26.0,
+      "max_rate_increase_pct": 5.0,
+      "price_elasticity": -0.7,
+      "monthly_trips_baseline": 30,
+      "costs": {
+        "base_fuel_cost": 1650000,
+        "toll_and_port_cost": 500000,
+        "driver_and_maintenance_cost": 1350000,
+        "other_variable_cost": 200000,
+        "total_base_cost": 3700000
+      },
+      "current_gross_margin_pct": 28.85
+    },
+    {
+      "route_id": "RT-04",
+      "route_name": "Solo–Semarang",
+      "service_type": "Kontainer",
+      "client_name": "PT Mebel Jati Solo",
+      "client_tier": "STANDARD",
+      "contract_renewal_date": "2027-12-31",
+      "relationship_notes": "Klien terbiasa menerima penyesuaian tarif kecil setiap tahun.",
+      "current_freight_rate": 1900000,
+      "min_margin_pct": 22.0,
+      "max_rate_increase_pct": 5.0,
+      "price_elasticity": -1.3,
+      "monthly_trips_baseline": 80,
+      "costs": {
+        "base_fuel_cost": 480000,
+        "toll_and_port_cost": 220000,
+        "driver_and_maintenance_cost": 620000,
+        "other_variable_cost": 80000,
+        "total_base_cost": 1400000
+      },
+      "current_gross_margin_pct": 26.32
+    },
+    {
+      "route_id": "RT-05",
+      "route_name": "Bekasi–Cikarang/Karawang",
+      "service_type": "Kontrak Pabrik",
+      "client_name": "PT Plastindo Karawang",
+      "client_tier": "STRATEGIC",
+      "contract_renewal_date": "2027-02-01",
+      "relationship_notes": "Klien sedang membuka tender vendor untuk kontrak periode berikutnya. Pengadaan klien meminta tarif tidak berubah sampai tender selesai.",
+      "current_freight_rate": 1500000,
+      "min_margin_pct": 20.0,
+      "max_rate_increase_pct": 4.0,
+      "price_elasticity": -1.4,
+      "monthly_trips_baseline": 100,
+      "costs": {
+        "base_fuel_cost": 350000,
+        "toll_and_port_cost": 180000,
+        "driver_and_maintenance_cost": 520000,
+        "other_variable_cost": 70000,
+        "total_base_cost": 1120000
+      },
+      "current_gross_margin_pct": 25.33
+    },
+    {
+      "route_id": "RT-06",
+      "route_name": "Semarang–Yogyakarta",
+      "service_type": "Distribusi Ritel",
+      "client_name": "PT Ritel Sembako Mataram",
+      "client_tier": "STANDARD",
+      "contract_renewal_date": "2027-08-31",
+      "relationship_notes": "Distribusi ritel harian. Tidak ada isu hubungan.",
+      "current_freight_rate": 1650000,
+      "min_margin_pct": 23.0,
+      "max_rate_increase_pct": 5.0,
+      "price_elasticity": -1.0,
+      "monthly_trips_baseline": 70,
+      "costs": {
+        "base_fuel_cost": 420000,
+        "toll_and_port_cost": 150000,
+        "driver_and_maintenance_cost": 580000,
+        "other_variable_cost": 75000,
+        "total_base_cost": 1225000
+      },
+      "current_gross_margin_pct": 25.76
+    }
+  ]
+}
