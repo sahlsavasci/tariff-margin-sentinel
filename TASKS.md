@@ -1,7 +1,7 @@
 # TASKS.md — Daftar Tugas Aktif
 
 **Proyek:** Tariff & Margin Sentinel · **Tech League 2026** (GDG on Campus IPB University), Software Development
-**Terakhir diperbarui:** 22 Desember 2026
+**Terakhir diperbarui:** 24 Desember 2026
 **Sumber kebenaran:** `docs/PRD.md` v1.8 > `docs/PROJECT_CONTEXT.md` v1.4 > `TASKS.md` > percakapan chat. Aturan Git: `docs/GIT_WORKFLOW.md`
 
 > `TASKS.md` adalah **satu-satunya** daftar tugas aktif. Centang `[x]` hanya jika Definition of Done terpenuhi: acceptance criteria PRD Bagian 12 lulus, PR direview dan Vercel Preview lolos, UI diuji di desktop dan 375 px, invariant tidak dilanggar.
@@ -66,7 +66,7 @@
 
 ## 1. Prioritas Sekarang (20–27 Des)
 
-- [ ] **T-01 · S, D, A** — Konfirmasi PRD v1.8, Context v1.4, dan pemerataan tugas (Bagian 2) oleh ketiga anggota (Invariant 8). Tenggat internal (usulan): **20 Des**.
+- [x] **T-01 · S, D, A** — Konfirmasi PRD v1.8, Context v1.4, dan pemerataan tugas (Bagian 2) oleh ketiga anggota (Invariant 8). Tenggat internal (usulan): **20 Des**. Selesai 24 Des 2026: ketiga anggota sudah setuju.
 - [x] **T-02 · S** — Bobot rubrik resmi sudah disalin dari guidebook ke PRD Bagian 13.1 (20 Des). Sahl memverifikasi sekali terhadap guidebook hal. 23–24.
 - [ ] **T-03 · D, A** — SSE + Gemini di Vercel Preview, dua tahap: **spike dengan loop dummy ≤ 22 Des** (`maxDuration` 60 dtk, trace tetap tersimpan di `agent_runs` saat klien diputus, UI pulih lewat polling, AC-14), lalu **uji penuh dengan loop sungguhan ≤ 27 Des**.
 - ~~T-04~~ — **Dihapus (21 Des 2026, usulan Sahl):** tidak ada narasumber praktisi. Gambaran industri dan klausul fuel surcharge ditulis sebagai asumsi di proposal (lihat `docs/PROJECT_CONTEXT.md` Bagian 2).
@@ -84,7 +84,7 @@
 
 ## 2. Rencana Harian (21–28 Des)
 
-> **Pemerataan tugas (usulan, menunggu persetujuan ketiganya, lihat T-01).** Handler `decide`, `bulk-approve`, dan `agent/fallback` ada di Array; `seed.sql` dan validator `agent_note` ada di Sahl. Jika UI Array belum siap pada 26 Des, ketiga handler kembali ke Dzulqarnain. Urutan membangun: jalur deterministik lebih dulu, loop Gemini di atasnya, UI di atas fixtures sejak awal.
+> **Pemerataan tugas (disetujui ketiganya 24 Des, lihat T-01).** Handler `decide`, `bulk-approve`, dan `agent/fallback` ada di Array; `seed.sql` dan validator `agent_note` ada di Sahl. Jika UI Array belum siap pada 26 Des, ketiga handler kembali ke Dzulqarnain. Urutan membangun: jalur deterministik lebih dulu, loop Gemini di atasnya, UI di atas fixtures sejak awal.
 
 **Sahl**
 - [ ] **21 Des** `supabase/seed.sql` sesuai PRD Bagian 10.1 (6 rute + konteks klien); draf system prompt
