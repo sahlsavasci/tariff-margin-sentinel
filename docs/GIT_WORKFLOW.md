@@ -1,6 +1,6 @@
 # GIT_WORKFLOW.md — Aturan Kerja Git Tim Sentinel
 
-**Versi:** 1.2 · **Diperbarui:** 20 Desember 2026
+**Versi:** 1.2 · **Diperbarui:** 25 Desember 2026
 **Berlaku untuk:** Sahl, Dzulqarnain, Array, dan semua AI coding assistant yang bekerja di repositori ini
 **Kedudukan:** menjabarkan `PROJECT_CONTEXT.md` Bagian 8.1. Untuk urusan Git dokumen ini yang dipakai; bila bertentangan dengan `PRD.md` atau `PROJECT_CONTEXT.md`, keduanya yang berlaku.
 
@@ -206,6 +206,7 @@ Repo ini publik, jadi **anggap apa pun yang ter-push sudah bocor**.
 
 ## 10. Vercel dan Lingkungan
 
+* **Pemilik proyek Vercel: Sahl** (disetujui tiga anggota, 25 Des 2026). Paket Hobby tidak bisa mengundang anggota dan impor hanya bisa dari pemilik repo, jadi impor, env, Cron, dan pengecekan deploy dilakukan Sahl di dasbor. Array tetap memegang kodenya (`vercel.json`, endpoint cron). Bila Vercel memblokir deploy dari commit anggota lain, laporkan di grup (opsi: percobaan Pro atau deploy lewat GitHub Actions).
 * **Production** otomatis ter-deploy dari `main`. **Setiap PR** mendapat **Preview** dengan URL sendiri; gunakan itu untuk menguji dan mencantumkannya di PR.
 * Setelah merge, **cek deploy Production** berhasil dan halaman utama terbuka.
 * **Pisahkan variabel lingkungan Preview dan Production** di Vercel. Preview memakai proyek Supabase **dev**, bukan database Production. Bila tidak, uji di Preview akan mengubah state demo publik (reset, staging, tarif).
@@ -243,9 +244,9 @@ Repo ini publik, jadi **anggap apa pun yang ter-push sudah bocor**.
 
 ---
 
-## Lampiran A. Contoh CI (`.github/workflows/ci.yml`)
+## Lampiran A. CI (`.github/workflows/ci.yml`)
 
-Berkas ini sudah tersedia di `.github/workflows/ci.yml`. Sebelum skeleton Next.js masuk belum ada `package-lock.json`, sehingga setiap langkah setelah checkout diberi guard `hashFiles('package-lock.json') != ''` agar `main` tidak merah; begitu lockfile ada, semua langkah berjalan. `--if-present` membuat CI tidak gagal sebelum script `lint` dan `test` ada. **Setelah skeleton dan `vitest` terpasang, hapus guard dan `--if-present` pada `test`**, supaya tes yang hilang tidak lolos diam-diam. Sesuaikan nama script dengan `package.json`. Nama job `ci` dipakai sebagai *required status check*.
+Isi berkas sejak PR #6 (25 Des 2026). Guard `hashFiles('package-lock.json')` dan `--if-present` yang dipakai sebelum skeleton masuk sudah dihapus (T-10), jadi tes yang hilang membuat CI merah. Nama job `ci` dipakai sebagai *required status check*.
 
 ```yaml
 name: ci
@@ -258,23 +259,15 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      # Sebelum skeleton Next.js masuk belum ada package-lock.json; langkah di
-      # bawah dilewati agar `main` tidak merah. Begitu package-lock.json ada,
-      # semua langkah berjalan penuh. Hapus guard ini (dan --if-present pada
-      # test) setelah skeleton + vitest masuk. Lihat docs/GIT_WORKFLOW.md Lampiran A.
       - uses: actions/setup-node@v4
-        if: hashFiles('package-lock.json') != ''
         with:
           node-version: 22
           cache: npm
       - run: npm ci
-        if: hashFiles('package-lock.json') != ''
-      - run: npm run lint --if-present
-        if: hashFiles('package-lock.json') != ''
-      - run: npx tsc --noEmit
-        if: hashFiles('package-lock.json') != ''
-      - run: npm test --if-present
-        if: hashFiles('package-lock.json') != ''
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run build
 ```
 
 ## Lampiran B. Template PR (`.github/pull_request_template.md`)
