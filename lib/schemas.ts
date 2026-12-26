@@ -143,6 +143,31 @@ export const CostShockInputSchema = z.object({
 });
 export type CostShockInput = z.infer<typeof CostShockInputSchema>;
 
+/**
+ * Cuplikan `routes` (PRD 8.1) + `route_costs` aktif (PRD 8.2) yang jadi
+ * satu-satunya input lib/calc. Ini draf bentuk data `get_route_cost_data`;
+ * selaraskan dengan PRD 9.2 saat tool dibangun. Nama kolom sengaja mengikuti
+ * DB agar pemetaan lib/db satu banding satu.
+ */
+export const RouteCostComponentsSchema = z.object({
+  base_fuel_cost: MoneySchema,
+  toll_and_port_cost: MoneySchema,
+  driver_and_maintenance_cost: MoneySchema,
+  other_variable_cost: MoneySchema,
+});
+export type RouteCostComponents = z.infer<typeof RouteCostComponentsSchema>;
+
+export const RouteCostSnapshotSchema = z.object({
+  route_id: RouteIdSchema,
+  current_freight_rate: RateSchema,
+  min_margin_bp: z.number().int().min(0).max(10000),
+  max_rate_increase_bp: z.number().int().min(0).max(10000),
+  price_elasticity: z.number(), // float: satu-satunya bersama projected_trips (PRD 7.1)
+  monthly_trips_baseline: z.number().min(0),
+  costs: RouteCostComponentsSchema,
+});
+export type RouteCostSnapshot = z.infer<typeof RouteCostSnapshotSchema>;
+
 export const RouteOptionSchema = z
   .object({
     option: OptionCodeSchema,
