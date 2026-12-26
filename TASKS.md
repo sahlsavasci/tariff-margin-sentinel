@@ -1,7 +1,7 @@
 # TASKS.md — Daftar Tugas Aktif
 
 **Proyek:** Tariff & Margin Sentinel · **Tech League 2026** (GDG on Campus IPB University), Software Development
-**Terakhir diperbarui:** 20 Desember 2026
+**Terakhir diperbarui:** 25 Desember 2026
 **Sumber kebenaran:** `docs/PRD.md` v1.8 > `docs/PROJECT_CONTEXT.md` v1.4 > `TASKS.md` > percakapan chat. Aturan Git: `docs/GIT_WORKFLOW.md`
 
 > `TASKS.md` adalah **satu-satunya** daftar tugas aktif. Centang `[x]` hanya jika Definition of Done terpenuhi: acceptance criteria PRD Bagian 12 lulus, PR direview dan Vercel Preview lolos, UI diuji di desktop dan 375 px, invariant tidak dilanggar.
@@ -17,7 +17,7 @@
 | :--- | :--- | :--- |
 | **20 Des 2026** | Persetujuan dokumen + persiapan repo dan akses | Belum ada pekerjaan yang dimulai; jadwal awal 12–19 Des tidak berjalan |
 | **≤ 22 Des 2026** | Spike SSE + Gemini (loop dummy) di Vercel Preview | `maxDuration` 60 dtk, `waitUntil`/`after`, perilaku saat klien putus |
-| **≤ 23 Des 2026** | Wawancara praktisi logistik; **CP-1** | Minimal 1 orang, 15 menit, 1 kutipan; skeleton live + golden tests hijau |
+| **≤ 23 Des 2026** | **CP-1** | Skeleton live + golden tests hijau |
 | **25 Des 2026** | **CP-2** | Migrasi dan RPC ada; jalur deterministik jalan di Preview tanpa Gemini |
 | **27 Des 2026** | **CP-3** | Agen end-to-end di Preview; uji penuh SSE + Gemini |
 | **29 Des 2026** | **CP-4: smoke test publik** | Dari HP dan jaringan luar, semua anggota |
@@ -42,17 +42,17 @@
 - [ ] Nilai rahasia dibagikan lewat pengelola kata sandi atau pesan yang bisa dihapus, bukan grup chat terbuka
 
 **Sahl**
-- [ ] Salin `.github/workflows/ci.yml` dan `.github/pull_request_template.md` ke folder repo
-- [ ] Commit inisialisasi ke `main` (README, `docs/`, `.gitignore`, `.gitattributes`, `.editorconfig`, `.nvmrc`, `.env.example`, `LICENSE`, `.github/`), lalu push
-- [ ] Undang Dzulqarnain dan Array sebagai collaborator (*Write*); atur squash-merge only, ruleset `main`, secret scanning (`docs/GIT_WORKFLOW.md` Bagian 3). Ruleset **setelah** commit inisialisasi
+- [x] Salin `.github/workflows/ci.yml` dan `.github/pull_request_template.md` ke folder repo
+- [x] Commit inisialisasi ke `main` (README, `docs/`, `.gitignore`, `.gitattributes`, `.editorconfig`, `.nvmrc`, `.env.example`, `LICENSE`, `.github/`), lalu push
+- [x] Undang Dzulqarnain dan Array sebagai collaborator (*Write*); atur squash-merge only, ruleset `main`, secret scanning (`docs/GIT_WORKFLOW.md` Bagian 3). Ruleset **setelah** commit inisialisasi
 
 **Dzulqarnain**
 - [ ] Buat proyek Supabase **dev**; undang Sahl dan Array
 - [ ] Buat kunci Gemini (usulan: satu per anggota untuk lokal, satu khusus Vercel); pakai `GEMINI_MODEL=gemini-3.6-flash` (ditetapkan 20 Des, lihat T-07); nilai kunci dibagikan di luar Git
 
 **Array**
-- [ ] Siapkan akun/tim Vercel; impor repo setelah commit inisialisasi
-- [ ] Skeleton Next.js dibuat sebagai **PR pertama** (21 Des): App Router, TypeScript strict, Tailwind, shadcn/ui, Recharts, Vitest, script `lint`/`typecheck`/`test`, `engines` Node 22
+- ~~Siapkan akun/tim Vercel; impor repo~~ — **Pindah ke Sahl (25 Des, lihat T-12).**
+- [x] Skeleton Next.js dibuat sebagai **PR pertama** (21 Des): App Router, TypeScript strict, Tailwind, shadcn/ui, Recharts, Vitest, script `lint`/`typecheck`/`test`, `engines` Node 22. Selesai: PR #6 di-merge 25 Des
 
 **Alur onboarding anggota (berurutan; Dzulqarnain dan Array mulai dari langkah 1 setelah menerima undangan)**
 1. Terima undangan collaborator GitHub, lalu `git clone https://github.com/sahlsavasci/tariff-margin-sentinel.git` dan `cd tariff-margin-sentinel`.
@@ -66,28 +66,34 @@
 
 ## 1. Prioritas Sekarang (20–27 Des)
 
-- [ ] **T-01 · S, D, A** — Konfirmasi PRD v1.8, Context v1.4, dan pemerataan tugas (Bagian 2) oleh ketiga anggota (Invariant 8). Tenggat internal (usulan): **20 Des**.
+- [x] **T-01 · S, D, A** — Konfirmasi PRD v1.8, Context v1.4, dan pemerataan tugas (Bagian 2) oleh ketiga anggota (Invariant 8). Tenggat internal (usulan): **20 Des**. Selesai 24 Des 2026: ketiga anggota sudah setuju.
 - [x] **T-02 · S** — Bobot rubrik resmi sudah disalin dari guidebook ke PRD Bagian 13.1 (20 Des). Sahl memverifikasi sekali terhadap guidebook hal. 23–24.
 - [ ] **T-03 · D, A** — SSE + Gemini di Vercel Preview, dua tahap: **spike dengan loop dummy ≤ 22 Des** (`maxDuration` 60 dtk, trace tetap tersimpan di `agent_runs` saat klien diputus, UI pulih lewat polling, AC-14), lalu **uji penuh dengan loop sungguhan ≤ 27 Des**.
-- [ ] **T-04 · S** — Wawancarai ≥ 1 praktisi logistik; tanyakan **klausul fuel surcharge**. Jika klausul umum, ubah narasi proposal dari "tarif dikunci" menjadi "tarif dengan penyesuaian terbatas". Tenggat: **23 Des**.
-- [ ] **T-05 · S** — Siapkan repo sesuai `docs/GIT_WORKFLOW.md` Bagian 3 (Bagian 0 di atas). Berkas dasar sudah tersedia. Tenggat (usulan): **20–21 Des**, sebelum PR kode pertama.
-- [ ] **T-06 · A** — Pisahkan env Vercel Preview dan Production; Preview memakai proyek Supabase dev (`docs/GIT_WORKFLOW.md` Bagian 10). Tenggat (usulan): **22 Des**.
+- ~~T-04~~ — **Dihapus (21 Des 2026, usulan Sahl):** tidak ada narasumber praktisi. Gambaran industri dan klausul fuel surcharge ditulis sebagai asumsi di proposal (lihat `docs/PROJECT_CONTEXT.md` Bagian 2).
+- [x] **T-05 · S** — Siapkan repo sesuai `docs/GIT_WORKFLOW.md` Bagian 3 (Bagian 0 di atas). Berkas dasar sudah tersedia. Tenggat (usulan): **20–21 Des**, sebelum PR kode pertama. Selesai: ruleset `main` aktif, squash-only, hapus branch otomatis (dicek 25 Des).
+- [ ] **T-06 · S** (pindah dari Array, 25 Des) — Pisahkan env Vercel Preview dan Production; Preview memakai proyek Supabase dev (`docs/GIT_WORKFLOW.md` Bagian 10). Nilai rahasia diterima lewat pengelola kata sandi: `GEMINI_API_KEY`, `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY` dari Dzulqarnain; `CRON_SECRET`, `RATE_LIMIT_SALT` dari Array. Tenggat (usulan): **25–26 Des**.
 - [ ] **T-07 · D** — Akses dan kunci siap untuk semua anggota (Supabase dev, kunci Gemini, `GEMINI_MODEL` diputuskan). Tenggat (usulan): **21 Des**.
   - **Ditetapkan (20 Des): `GEMINI_MODEL=gemini-3.6-flash`** (keluarga Flash, status Stabil per daftar model Google AI). Nilai ini hanya diubah lewat env, bukan kode. Agent eval (28 Des) memverifikasinya; bila RT-05 tidak stabil, ganti ke `gemini-3.7-flash` lewat env dan catat di grup.
   - Langganan Google Pro (aplikasi Gemini) **tidak** memberi kuota API. Kunci API dibuat terpisah di Google AI Studio. Cek batas request per menit dan per hari untuk model terpilih; bila kuota gratis kurang untuk demo publik dan rate limit, aktifkan billing di AI Studio.
+- [ ] **T-08 · S** — Surat Pernyataan Orisinalitas (template resmi `ipb.link/orisinalitas-tech-league`). Data siap (nama lengkap dan NIM/NISN ketua, daftar alat AI yang dipakai, bagian proyek yang dikembangkan selama lomba) paling lambat **28 Des**; tanda tangan ketua + meterai (boleh digital) dan ekspor PDF ≤ 2 MB paling lambat **2 Jan**; nama berkas `SoftDev_<Nama Tim>_<Nama Ketua>_Orisinalitas`. Berlaku sampai Final, tidak dikumpulkan ulang. (usulan tenggat)
+- [ ] **T-09 · S** — Sampul Proposal (template resmi `ipb.link/cover-proposal-tech-league`; wajib, bagian A proposal). Isi saat proposal final, paling lambat **2 Jan**. Sampul tidak dihitung dalam batas 10 halaman isi. (usulan tenggat)
+- [x] **T-10 · A** — Pada PR skeleton: hapus guard `if: hashFiles('package-lock.json') != ''` dan `--if-present` pada langkah test di `.github/workflows/ci.yml`, supaya tes yang hilang tidak lolos diam-diam. Sahl memeriksa di review PR. Tenggat (usulan): **21–22 Des**. Selesai 25 Des (PR #6; CI kini menjalankan lint, typecheck, test, build).
+- [ ] **T-11 · S** — Draf Proposal Teknis (bagian B–H; bagian A = sampul, lihat T-09; bagian I = lampiran screenshot, lihat Bagian 5). Draf B–G sudah ditulis (B–C 22 Des, D–E 24 Des, B.3 dan F–G 25 Des). Sisa: diagram tiga lapisan D.1, versi `@google/genai`/Supabase di D.7, hasil M5 di F.1 (28 Des), H, I; review Dzulqarnain (C.4, D.3–D.6) dan Array (D.6, baris Array di E). Tenggat (usulan, mengikuti Rencana Harian): D–E **24 Des**, F–G **26 Des**, H (pustaka IEEE, ≤ 1 hlm) dan I (lampiran) **30 Des – 2 Jan**, PDF final **2 Jan**. Draf juga menjadi bahan poster, skrip video, dan pitch deck, jadi isinya harus sama dengan yang dibangun; dibahas bersama tim bila ada klaim teknis yang berubah.
+- [ ] **T-12 · S** — Proyek Vercel (disetujui tiga anggota, 25 Des). Paket Hobby tidak bisa mengundang anggota dan impor hanya bisa dari pemilik repo, jadi Sahl memegang: impor repo, Node.js 22 di setelan proyek, env (T-06), Vercel Cron di dasbor, cek deploy Production, deployment kedua untuk final (Bagian 8). Array tetap memegang kodenya (`vercel.json`, endpoint cron). Setelah impor: tambahkan check Vercel ke ruleset `main`, dan uji apakah PR dari Dzulqarnain atau Array mendapat Preview. Bila diblokir: percobaan Pro 14 hari (cek dampaknya terhadap masa aktif sampai 19 Jan) atau deploy lewat GitHub Actions. Tenggat: impor **25 Des**.
 
 ---
 
 ## 2. Rencana Harian (21–28 Des)
 
-> **Pemerataan tugas (usulan, menunggu persetujuan ketiganya, lihat T-01).** Handler `decide`, `bulk-approve`, dan `agent/fallback` ada di Array; `seed.sql` dan validator `agent_note` ada di Sahl. Jika UI Array belum siap pada 26 Des, ketiga handler kembali ke Dzulqarnain. Urutan membangun: jalur deterministik lebih dulu, loop Gemini di atasnya, UI di atas fixtures sejak awal.
+> **Pemerataan tugas (disetujui ketiganya 24 Des, lihat T-01).** Handler `decide`, `bulk-approve`, dan `agent/fallback` ada di Array; `seed.sql` dan validator `agent_note` ada di Sahl. Jika UI Array belum siap pada 26 Des, ketiga handler kembali ke Dzulqarnain. Urutan membangun: jalur deterministik lebih dulu, loop Gemini di atasnya, UI di atas fixtures sejak awal.
 
 **Sahl**
-- [ ] **21 Des** `supabase/seed.sql` sesuai PRD Bagian 10.1 (6 rute + konteks klien); draf system prompt
-- [ ] **22 Des** `lib/agent/validate-note.ts` + unit test (kata utuh, PRD Bagian 7.4; menerima "berpotensi", "terpaksa", `RT-05`; menolak "5%", "lima persen", "Rp"). Draf awal sudah ada di repo (branch `feat/agent-validate-note`); tinjau, jalankan di Node 22 lokal setelah skeleton masuk, lalu PR. Diserahkan ke Dzulqarnain paling lambat 22 Des; draf proposal bagian B–C
-- [ ] **23–24 Des** Wawancara praktisi (T-04); draf proposal D–E; skrip demo; golden values final (PRD Lampiran A)
-- [ ] **25 Des** `scripts/agent-eval.ts` siap (baseline ×10, kasus tambahan: injeksi, tanpa besaran biaya, Preset 2 dan 3 ×3 masing-masing)
-- [ ] **26 Des** Review PR; draf proposal F–G
+- [x] **21 Des** `supabase/seed.sql` sesuai PRD Bagian 10.1 (6 rute + konteks klien); draf system prompt. Selesai: PR #3 dan #5 di-merge
+- [x] **22 Des** `lib/agent/validate-note.ts` + unit test (kata utuh, PRD Bagian 7.4; menerima "berpotensi", "terpaksa", `RT-05`; menolak "5%", "lima persen", "Rp"). Draf awal sudah ada di repo (branch `feat/agent-validate-note`); tinjau, jalankan di Node 22 lokal setelah skeleton masuk, lalu PR. Diserahkan ke Dzulqarnain paling lambat 22 Des; draf proposal bagian B–C. Selesai: PR #2 di-merge; draf B–C ditulis
+- [x] **23–24 Des** Draf proposal D–E; golden values final dicocokkan dengan PRD Lampiran A (24 Des)
+- [ ] **Sebelum CP-4** Skrip demo video (bergeser dari 23–24 Des)
+- [ ] **25 Des** `scripts/agent-eval.ts` siap (draf di branch `feat/agent-eval`, menunggu push dan PR; dijalankan 28 Des) (baseline ×10, kasus tambahan: injeksi, tanpa besaran biaya, Preset 2 dan 3 ×3 masing-masing)
+- [ ] **26 Des** Review PR; draf proposal F–G (draf sudah ditulis 25 Des, tinggal dibaca ulang)
 - [ ] **27 Des** Tuning system prompt bersama Dzulqarnain
 
 **Dzulqarnain**
@@ -100,11 +106,11 @@
 - [ ] **Berjalan** Review PR handler Array (`decide`, `bulk-approve`, `fallback`)
 
 **Array**
-- [ ] **20–21 Des** Skeleton Next.js (PR), deploy Vercel pertama di atas fixtures; `fixtures/*.json` sesuai PRD Bagian 9.5
-- [ ] **22 Des** Spike SSE bersama Dzulqarnain; pisahkan env Preview dan Production (T-06); mulai KPI dan tabel rute
+- [x] **20–21 Des** Skeleton Next.js (PR) dan `fixtures/*.json` sesuai PRD Bagian 9.5. Selesai: PR #6 di-merge 25 Des (deploy Vercel pindah ke Sahl, T-12)
+- [ ] **22 Des** Spike SSE bersama Dzulqarnain; mulai KPI dan tabel rute (T-06 pindah ke Sahl)
 - [ ] **22–23 Des** KPI, tabel rute, panel skenario di atas fixtures; `lib/format.ts`
 - [ ] **24 Des** Approval Gate + kurva laba (memakai `lib/calc` dari Dzulqarnain, tersedia 23 Des)
-- [ ] **25 Des** Endpoint `routes`, `staging`, `audit-logs`, `demo/reset`, `cron/daily`; rate limit (wiring `rate_limits` + RPC `hit_rate_limit`); Vercel Cron `5 17 * * *` UTC (00.05 WIB) dengan header `CRON_SECRET`
+- [ ] **25 Des** Endpoint `routes`, `staging`, `audit-logs`, `demo/reset`, `cron/daily`; rate limit (wiring `rate_limits` + RPC `hit_rate_limit`); Vercel Cron `5 17 * * *` UTC (00.05 WIB) dengan header `CRON_SECRET` (Array menulis `vercel.json` dan endpoint; Sahl memeriksa Cron di dasbor)
 - [ ] **26 Des** Handler `staging/[stagingId]/decide`, `staging/bulk-approve`, `agent/fallback`: Zod, hitung ulang metrik dengan `lib/calc`, panggil RPC atau fungsi bersama; tanpa rumus atau logika SQL sendiri
 - [ ] **27–28 Des** Sambungkan UI ke API asli (lepas dari fixtures); uji mobile 375 px
 
@@ -138,7 +144,7 @@
 - [ ] Catat selisih laba default vs pilihan agen (RT-05: Rp1.573.733/bulan) sebagai bahan proposal
 
 **Dzulqarnain, Array**
-- [ ] Perbaikan hasil eval dan integrasi; Array: uji mobile 375 px
+- [ ] **D:** perbaiki temuan agent eval di loop atau system prompt, bukan rumus. **A:** perbaiki integrasi UI–API dari temuan eval; uji mobile 375 px
 
 **Semua**
 - [ ] **Smoke test publik 29 Des (CP-4)** dari HP dan jaringan luar: AC-01 s.d. AC-16 lulus, termasuk fallback (AC-09) dan rate limit (AC-13)
@@ -152,9 +158,9 @@ Aturan: hanya perbaikan bug dan pemenuhan acceptance criteria. Ide baru masuk **
 **Sahl**
 - [ ] 3–6 screenshot aplikasi berjalan (keterangan 1 baris)
 - [ ] Video demo satu take (lihat skrip di `docs/PROJECT_CONTEXT.md` Bagian 9), direkam **3 Jan setelah merge terakhir**; harus versi yang sama dengan deployment dan repo pada batas unggah
-- [ ] Proposal Teknis PDF
+- [ ] Proposal Teknis PDF (sampul dari template resmi, T-09)
 - [ ] Poster 4:5 (1080 × 1350 px) dengan QR ke app tanpa login
-- [ ] Surat Orisinalitas (tanda tangan ketua di atas meterai, deklarasi pemakaian AI)
+- [ ] Surat Orisinalitas (T-08: tanda tangan ketua di atas meterai, deklarasi pemakaian AI)
 
 **Dzulqarnain**
 - [ ] Bug kritis saja
@@ -163,7 +169,7 @@ Aturan: hanya perbaikan bug dan pemenuhan acceptance criteria. Ide baru masuk **
 
 **Array**
 - [ ] Bug kritis saja
-- [ ] README final: isi placeholder `<<TEAM_NAME>>`, `<<LIVE_URL>>`, `<<REPO_URL>>`; pastikan sembilan komponen wajib guidebook ada
+- [ ] README final: isi `<<LIVE_URL>>` (2 tempat) dengan URL Vercel publik (nama tim dan URL repo sudah terisi); pastikan sembilan komponen wajib guidebook ada
 - [ ] `.env.example` tanpa nilai rahasia ada di repo
 
 **Rekam video:** reset demo → 1 simulasi pemanasan → reset lagi → tutup tab lain → zoom browser 110% → rekam 1080p. Jika agen gagal saat rekam, hentikan, reset, rekam ulang dari awal. **Jangan memotong video.**
@@ -201,7 +207,7 @@ Menurut guidebook, perawatan sistem (restart, redeploy pada commit yang sama, pe
 - [ ] **A** — Cek manual Supabase (tidak ter-pause) setiap 3 hari sampai 19 Jan; pastikan cron harian berjalan
 - [ ] **S** — 6 Jan 23.59: kunci `main` (lihat `docs/GIT_WORKFLOW.md` Bagian 11); 5 Jan: beri tag `v1.0.0-preliminary` pada commit yang diunggah
 - [ ] **Ketua tim** — Jika lolos: konfirmasi kehadiran paling lambat **11 Jan 23.59 WIB**; hadir di Technical Meeting **12 Jan**
-- [ ] **A** — Siapkan deployment kedua dengan proyek Supabase terpisah untuk demo final (kode sama, tautan tidak dipublikasikan); uji **sebelum 15 Jan**. Jika kuota tidak cukup: reset tepat sebelum sesi dan pantau trafik selama demo
+- [ ] **S** (dasbor Vercel) **+ A** (uji) — Siapkan deployment kedua dengan proyek Supabase terpisah untuk demo final (kode sama, tautan tidak dipublikasikan); uji **sebelum 15 Jan**. Jika kuota tidak cukup: reset tepat sebelum sesi dan pantau trafik selama demo
 - [ ] **S** — **Pitch deck** diunggah paling lambat **16 Jan 23.59 WIB**: PDF ≤ 20 MB, ≤ 15 slide di luar cover dan lampiran, memuat daftar library + lisensi dan deklarasi pemakaian AI; nama berkas `SoftDev_<Nama Tim>_<Nama Ketua>_PitchDeck`
 - [ ] **Semua** — Siapkan video demo cadangan untuk hari final (video Preliminary atau rekaman baru atas versi yang sama). Waktu pemulihan live demo maksimal 2 menit sebelum beralih ke video
 - [ ] **Semua** — Latihan Q&A teknis minimal 2 kali sebelum 17 Jan; semua yang berbicara harus bisa menjelaskan kode, alur fitur, arsitektur, dan logika agen secara mendalam (rumus RT-01 dan alur dari instruksi sampai audit log)

@@ -1,6 +1,6 @@
 # Project Context: Tariff & Margin Sentinel
 
-**Versi:** 1.4 · **Diperbarui:** 20 Desember 2026 · **Pasangan dokumen:** `PRD.md` v1.8 · aturan Git: `GIT_WORKFLOW.md` v1.2\
+**Versi:** 1.4 · **Diperbarui:** 25 Desember 2026 · **Pasangan dokumen:** `PRD.md` v1.8 · aturan Git: `GIT_WORKFLOW.md` v1.2\
 **Kompetisi:** Tech League 2026 (GDG on Campus IPB University), cabang Software Development\
 **Tema:** *Agentic Era: Human-AI Collaboration in the Digital Economy*
 
@@ -41,7 +41,7 @@
 | 2 | Poster (JPG/PNG, ≤ 5 MB) | 4:5, 1080 × 1350 px; identitas tim, judul, arsitektur/fitur, visual UI, **QR ke app tanpa login** | Sahl |
 | 3 | Surat Orisinalitas (PDF, ≤ 2 MB) | Template resmi, ditandatangani ketua di atas meterai, deklarasi pemakaian AI (Claude/Gemini/Copilot) | Sahl |
 | 4 | Repo publik GitHub | README: header, fitur, tech stack, prasyarat, env vars, getting started, contoh pemakaian, akses demo, lisensi | Sahl (pengaturan repo), Array (README final), Dzulqarnain (daftar dependency + lisensi) |
-| 5 | Live deployment | URL Vercel publik tanpa login | Array |
+| 5 | Live deployment | URL Vercel publik tanpa login | Sahl (proyek Vercel), Array (kode deployment) |
 | 6 | Video demo | **90 detik–3 menit** (di luar rentang −5 poin), ≥ 720p, **satu take tanpa potongan**, memperlihatkan eksekusi agen nyata (tool calling + kueri data) dan titik human-in-the-loop. Direkam dari versi yang sama dengan deployment dan repo pada batas unggah. | Sahl |
 
 Format nama file: `SoftDev_<Nama Tim>_<Nama Ketua>_<Proposal|Poster|Orisinalitas>`.
@@ -90,7 +90,7 @@ Rumus tidak tahu bahwa **klien RT-05 sedang tender ulang vendor**. Menurut rumus
 
 Pengguna sekunder: Operations Manager (melihat dampak biaya), Direktur (menyetujui dan membaca audit), Finance (proyeksi laba).
 
-> **Catatan validasi:** gambaran ini berdasarkan praktik umum industri. Paling lambat 23 Desember 2026, Sahl mewawancarai minimal 1 praktisi logistik selama 15 menit dan memasukkan 1 kutipan nyata ke proposal. Praktik umum lain yang perlu ditanyakan: **klausul fuel surcharge** (tambahan biaya otomatis saat harga solar naik). Jika klausul ini umum dijumpai, narasi proposal diubah dari "tarif dikunci" menjadi "tarif dengan penyesuaian terbatas".
+> **Catatan validasi:** gambaran ini berdasarkan praktik umum industri dan belum divalidasi praktisi (wawancara dibatalkan 21 Des 2026 karena tidak ada narasumber). Proposal menyebutnya sebagai asumsi. Klausul **fuel surcharge** (tambahan biaya otomatis saat harga solar naik) dicatat sebagai keterbatasan dan masuk bagian pengembangan lanjutan di proposal.
 
 ---
 
@@ -190,9 +190,9 @@ TASKS.md · README.md · AGENTS.md · .env.example · LICENSE
 
 | Anggota | Peran | Memiliki | Wajib Bisa Menjelaskan Saat Q&A |
 | :--- | :--- | :--- | :--- |
-| **Sahl** | Product Lead | PRD, golden values, `seed.sql`, validator `agent_note` + unit test, system prompt (bersama), agent eval, semua aset lomba, video | Masalah bisnis, persona, rumus & kebijakan default, alasan override RT-05, sensitivitas churn cliff |
+| **Sahl** | Product Lead | PRD, golden values, `seed.sql`, validator `agent_note` + unit test, system prompt (bersama), agent eval, semua aset lomba, video, proyek Vercel (impor, env, Cron di dasbor) | Masalah bisnis, persona, rumus & kebijakan default, alasan override RT-05, sensitivitas churn cliff |
 | **Dzulqarnain** | AI Agent & Core Backend | `lib/calc`, `lib/agent` (loop, tool, fungsi bersama), `lib/schemas.ts`, migrasi & SQL RPC, endpoint simulate | Loop agen, kenapa LLM tidak memegang angka, transaksi atomik, staleness, pembatasan privilege database |
-| **Array** | Frontend & Deployment | UI, `lib/format.ts`, endpoint pendukung, handler decide/bulk-approve/fallback, Vercel, cron, rate limit wiring | Alur UI Approval Gate, alur handler decide (validasi → hitung ulang metrik → RPC), kurva laba, deployment, keamanan publik |
+| **Array** | Frontend & Deployment | UI, `lib/format.ts`, endpoint pendukung, handler decide/bulk-approve/fallback, kode cron dan deployment (`vercel.json`), rate limit wiring | Alur UI Approval Gate, alur handler decide (validasi → hitung ulang metrik → RPC), kurva laba, deployment, keamanan publik |
 
 **Semua anggota** wajib bisa menjelaskan rumus RT-01 dan alur dari instruksi sampai audit log. Latihan Q&A dilakukan minimal 2 kali sebelum 17 Jan.
 
@@ -227,9 +227,11 @@ Sebuah tugas selesai jika:
 | `CRON_SECRET` | Vercel | Array |
 | `RATE_LIMIT_SALT` | `.env.local` + Vercel (rate limit juga berjalan di lokal) | Array |
 
+Semua nilai di Vercel diisi oleh **Sahl** (pemilik proyek Vercel, 25 Des). Pemilik nilai di tabel mengirimkannya ke Sahl lewat pengelola kata sandi.
+
 `.env.example` (tanpa nilai) wajib ada di repo. `.env.local` tidak pernah di-commit.
 
-**Kunci Gemini (usulan):** satu kunci per anggota untuk pengembangan lokal, plus satu kunci khusus Vercel (Preview dan Production) yang dipegang Array, agar kuota lokal tidak menghabiskan kuota demo publik. Nilai rahasia tidak dibagikan lewat grup chat terbuka. **Runtime:** Node.js 22 (`.nvmrc`).
+**Kunci Gemini (usulan):** satu kunci per anggota untuk pengembangan lokal, plus satu kunci khusus Vercel (Preview dan Production) yang diisi Sahl di Vercel, agar kuota lokal tidak menghabiskan kuota demo publik. Nilai rahasia tidak dibagikan lewat grup chat terbuka. **Runtime:** Node.js 22 (`.nvmrc`).
 
 ### 8.4 Komunikasi
 
@@ -291,7 +293,7 @@ Sebuah tugas selesai jika:
 | Integrasi SSE + Gemini bermasalah di Vercel (libur akhir tahun) | Trace putus atau run terhenti saat demo | Spike dengan loop dummy di Preview paling lambat 22 Des (termasuk `maxDuration`), uji penuh paling lambat 27 Des | Array & Dzulqarnain |
 | Dzulqarnain jadi bottleneck | Jadwal mundur | Endpoint pendukung serta handler decide/bulk-approve/fallback dipegang Array; Sahl memegang `seed.sql` dan validator `agent_note`. Titik periksa 26 Des: bila UI Array belum siap, handler kembali ke Dzulqarnain | Semua |
 | Juri saling bertabrakan memakai state bersama | Draf berubah tiba-tiba | `SUPERSEDED` + pesan jelas di UI + reset harian | Array |
-| Pengunjung publik mengganggu live demo final (17 Jan, voting masih berjalan) | Draf berubah atau reset di tengah presentasi | Deployment kedua dengan proyek Supabase terpisah khusus demo final (tautan tidak dipublikasikan), diuji sebelum 15 Jan; bila kuota proyek gratis tidak cukup, jalankan reset tepat sebelum sesi dan pantau trafik selama demo | Array |
+| Pengunjung publik mengganggu live demo final (17 Jan, voting masih berjalan) | Draf berubah atau reset di tengah presentasi | Deployment kedua dengan proyek Supabase terpisah khusus demo final (tautan tidak dipublikasikan), diuji sebelum 15 Jan; bila kuota proyek gratis tidak cukup, jalankan reset tepat sebelum sesi dan pantau trafik selama demo | Sahl (proyek Vercel) & Array (uji) |
 | Rahasia (API key) atau state demo tercampur karena Preview memakai database Production | Kunci bocor di repo publik atau demo publik berubah saat pengujian | Secret scanning + push protection, `.env.example` saja yang di-commit, env Preview dipisah dengan Supabase dev, prosedur rotasi di `GIT_WORKFLOW.md` Bagian 9–10 | Sahl & Array |
 | Bug setelah code freeze | Tidak bisa diperbaiki | Bug bash 30 Des–3 Jan, smoke test ulang 5 Jan | Semua |
 

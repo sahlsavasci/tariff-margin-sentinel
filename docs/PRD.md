@@ -3,7 +3,7 @@
 ## Tariff & Margin Sentinel: Cost-Shock Rate Simulation & Margin Protection Agent
 
 **Versi Dokumen:** 1.8 (Idea Lock Final: Kebijakan Default Deterministik + Override Agen Berbasis Konteks Klien; pemerataan tugas)\
-**Tanggal Pembaruan:** 20 Desember 2026\
+**Tanggal Pembaruan:** 25 Desember 2026\
 **Target Kompetisi:** Tech League 2026, Software Development (*Agentic Era: Human-AI Collaboration in the Digital Economy*)\
 **Tenggat Unggah Preliminary:** 6 Januari 2027, 23.59 WIB (target tim: **5 Januari 2027**)\
 **Masa Aktif Wajib Live Deployment:** minimal hingga 19 Januari 2027, 23.59 WIB\
@@ -13,9 +13,9 @@
 
 | Anggota | Peran | Kepemilikan Utama |
 | :--- | :--- | :--- |
-| **Sahl** | Product Lead, Business Logic, Dokumentasi & Video Demo | PRD, golden values, `seed.sql`, validator `agent_note` + unit test, system prompt (bersama Dzulqarnain), agent eval, proposal, poster, surat orisinalitas, video |
+| **Sahl** | Product Lead, Business Logic, Dokumentasi & Video Demo | PRD, golden values, `seed.sql`, validator `agent_note` + unit test, system prompt (bersama Dzulqarnain), agent eval, proposal, poster, surat orisinalitas, video, pemilik proyek Vercel (impor, env, Cron dan deploy di dasbor) |
 | **Dzulqarnain** | AI Agent & Core Backend Engineer | Skema Supabase + RPC (SQL), modul kalkulasi, loop Gemini + SSE, tool agen, fungsi evaluasi dan pembuat staging bersama, endpoint simulate |
-| **Array** | Frontend, Supporting API & Live Deployment Engineer | UI Next.js, kurva Recharts, endpoint routes/staging/audit/reset/cron, handler decide/bulk-approve/fallback, Vercel, rate limit wiring |
+| **Array** | Frontend, Supporting API & Live Deployment Engineer | UI Next.js, kurva Recharts, endpoint routes/staging/audit/reset/cron, handler decide/bulk-approve/fallback, kode deployment (`vercel.json`, endpoint cron), rate limit wiring |
 
 ### Ringkasan Perubahan v1.7 → v1.8 (20 Desember 2026)
 
@@ -30,6 +30,15 @@
 | Rubrik resmi | Bagian 13 memuat bobot penilaian Preliminary dan Final dari guidebook (hal. 23–24) | Menutup tindakan terbuka yang terlewat |
 | Env | `RATE_LIMIT_SALT` dan `GEMINI_MODEL` masuk daftar env di Bagian 4.1; Node.js dikunci ke versi 22 | Daftar env sebelumnya tidak lengkap; README dan CI memakai versi berbeda |
 | Video demo | Direkam dari versi yang sama dengan deployment dan repo pada batas unggah (ketentuan guidebook) | Video tidak boleh mendahului merge terakhir |
+| Fallback `summary_note` | Bila `summary_note` gagal validasi dua kali, dibuang dan `executive_summary` hanya berisi template server; kejadian dicatat di `agent_runs.trace`. Disetujui tiga anggota pada 20 Des 2026 (Invariant 8) | Menutup celah di Bagian 9.2 tanpa kolom, kontrak JSON, atau rumus baru |
+| Wawancara praktisi | Dibatalkan (21 Des 2026, usulan Sahl): tidak ada narasumber. Gambaran industri dan klausul *fuel surcharge* dinyatakan sebagai asumsi dari praktik umum; proposal tidak memuat kutipan praktisi | Tidak ada narasumber; klaim yang belum divalidasi tidak disajikan sebagai fakta |
+
+**Pembaruan 25 Desember 2026 (tanpa naik versi):**
+
+| Area | Perubahan | Alasan |
+| :--- | :--- | :--- |
+| Pemilik Vercel | Proyek Vercel, env Preview/Production (T-06), dan Cron di dasbor dipegang Sahl. Array tetap memegang kodenya (`vercel.json`, endpoint cron). Disetujui tiga anggota, 25 Des | Vercel Hobby tidak bisa mengundang anggota; impor hanya bisa dari pemilik repo |
+| Kontrak API | Bagian 9.5 ditambah kontrak `POST /api/agent/simulate`, `GET /api/agent-runs/latest`, `GET /api/staging`, dan respons 429, berlabel **(usulan)** sampai disetujui Dzulqarnain dan Array | Celah kontrak; skrip agent eval bergantung padanya |
 
 ### Ringkasan Perubahan v1.6 → v1.7 (tinjauan 19 Desember 2026)
 
@@ -41,7 +50,7 @@
 | Sensitivitas asumsi | Lampiran A.5: titik impas churn cliff RT-01 dan titik impas override RT-05 | Rekomendasi tidak bergantung pada satu asumsi sintetis |
 | Agent eval | Kasus injeksi, instruksi tanpa besaran biaya, Preset 2 dan 3 (M7); cek `agent_note_rejected = false`; unit test validator | Menguji ketahanan agen dan menjaga catatan override tampil di video |
 | Prompt injection | `relationship_notes` dan data rute diperlakukan sebagai data, bukan instruksi | Menutup jalur injeksi lewat data |
-| Jadwal | Uji SSE + Gemini di Vercel Preview paling lambat 22 Des; wawancara praktisi paling lambat 23 Des | Risiko integrasi saat libur akhir tahun |
+| Jadwal | Uji SSE + Gemini di Vercel Preview paling lambat 22 Des | Risiko integrasi saat libur akhir tahun |
 
 ### Ringkasan Perubahan v1.5 → v1.6
 
@@ -133,7 +142,7 @@ Aplikasi web berbasis agen AI yang menerima instruksi skenario biaya dalam bahas
 | Database | Supabase PostgreSQL + RPC `plpgsql` | Dzulqarnain | Uang `BIGINT`, persen dalam basis poin `INTEGER`, RLS aktif |
 | Agen AI | Gemini API via `@google/genai`, loop manual, `temperature: 0` | Dzulqarnain | Model dikunci di env `GEMINI_MODEL` (keluarga Flash yang stabil) |
 | Streaming | Route handler + SSE (`ReadableStream`) | Dzulqarnain | Event terdefinisi di Bagian 9.3 |
-| Hosting | Vercel + Vercel Cron | Array | `maxDuration` simulate = 60 detik |
+| Hosting | Vercel + Vercel Cron | Sahl (proyek dan dasbor), Array (kode) | `maxDuration` simulate = 60 detik; Vercel Hobby, proyek di akun pemilik repo |
 
 ### 4.1 Keamanan & Ketahanan Publik
 
@@ -455,14 +464,14 @@ interface Selection {
 }
 ```
 
-Validasi tambahan `create_staging_rate_proposal`: `simulation_id` harus dibuat oleh run yang sedang berjalan (selain itu ditolak sebagai error ke model); setiap `route_id` di `simulation_id` harus dipilih tepat satu kali; `summary_note` 20–600 karakter dengan aturan tanpa digit yang sama.
+Validasi tambahan `create_staging_rate_proposal`: `simulation_id` harus dibuat oleh run yang sedang berjalan (selain itu ditolak sebagai error ke model); setiap `route_id` di `simulation_id` harus dipilih tepat satu kali; `summary_note` 20–600 karakter dengan aturan tanpa digit yang sama. Jika `summary_note` gagal validasi, server mengembalikan error ke agen 1 kali; bila gagal lagi, `summary_note` dibuang dan `executive_summary` hanya berisi template server. Tidak ada kalimat netral dan tidak ada kolom baru; kejadiannya dicatat sebagai event `summary_note_rejected` di `agent_runs.trace`.
 
 ### 9.3 Loop Agen
 
 * `temperature: 0`. Maksimal **6 putaran** model. Timeout total **50 detik**. Satu kali retry jika error jaringan Gemini.
 * Urutan wajib: rencana (teks) → `get_route_cost_data` → `evaluate_route_options` → `create_staging_rate_proposal` → ringkasan. Tool di luar urutan ditolak dengan pesan error ke model.
 * Jika instruksi tidak memuat besaran kenaikan biaya, agen tidak memanggil evaluate; run berakhir `FAILED` dengan `error_code = INSTRUCTION_MISSING_SHOCK` dan pesan yang ramah ke UI.
-* `executive_summary` = template server (jumlah LOW/HIGH, daftar rute) + `summary_note` agen.
+* `executive_summary` = template server (jumlah LOW/HIGH, daftar rute) + `summary_note` agen (hanya template server bila `summary_note` ditolak dua kali).
 
 **Event SSE (`event: <type>`, `data: JSON`):**
 
@@ -588,6 +597,37 @@ Validasi:
 Response 200: `{ staging_id, route_id, status, old_rate, final_rate, final_margin_pct, final_projected_trips, final_monthly_gross_profit, final_risk_reasons, audit_log_id, decided_at }`.\
 Response 409: `{ error_code: "STALE" | "NOT_PENDING" }`.
 
+**Kontrak tambahan (usulan, 25 Des; menunggu persetujuan Dzulqarnain dan Array sesuai Invariant 8).** Mengisi celah kontrak yang belum dikunci. Nama kolom mengikuti Bagian 8; persen dikirim sebagai desimal (`bp / 100`).
+
+`POST /api/agent/simulate`, request:
+
+```json
+{ "manager_instruction": "Solar naik 20% dan tol naik 15% di semua rute. Pilihkan strategi tarif teraman." }
+```
+
+Validasi: `manager_instruction` 10–500 karakter (400 `VALIDATION_ERROR`). Response 200 berupa SSE (Bagian 9.3); event pertama `run_started`. Saat lock aktif: 409 `SIMULATION_IN_PROGRESS`.
+
+`GET /api/agent-runs/latest`, response 200:
+
+```json
+{
+  "run": {
+    "run_id": "…", "batch_id": "BATCH-20261225-101500", "simulation_id": "…",
+    "status": "COMPLETED", "agent_mode": "AGENT", "manager_instruction": "…",
+    "parsed_cost_shocks": { "fuel_pct": 20, "toll_pct": 15, "driver_maintenance_pct": 0, "other_pct": 0 },
+    "route_filter": null, "executive_summary": "…", "error_code": null,
+    "model_name": "gemini-3.6-flash", "tool_calls_count": 3, "duration_ms": 18420,
+    "started_at": "…", "finished_at": "…", "trace": [ { "event": "run_started", "data": {} } ]
+  }
+}
+```
+
+Belum ada run: `{ "run": null }`. Kolom `ip_hash` tidak dikirim.
+
+`GET /api/staging?status=PENDING_APPROVAL`, response 200: `{ "items": StagingItem[] }`, satu item per baris `rate_staging` (Bagian 8.5) dengan kolom persen dalam desimal (`stressed_margin_pct`, `proposed_margin_pct`, `rate_change_pct`), termasuk `route_id`, `batch_id`, `default_option`, `selected_option`, `is_agent_override`, `evaluated_options`, `risk_level`, `risk_reasons`, `rationale_template`, `agent_note`, `agent_note_rejected`, dan `status`.
+
+Respons 429 (semua endpoint ber-rate limit): header `Retry-After` (detik) dan body `{ "error_code": "RATE_LIMITED", "retry_after_seconds": 120 }`.
+
 **Kode error umum:** `400 VALIDATION_ERROR`, `409 SIMULATION_IN_PROGRESS`, `409 STALE`, `409 NOT_PENDING`, `429 RATE_LIMITED`, `502 AGENT_UNAVAILABLE`, `504 AGENT_TIMEOUT`.
 
 ---
@@ -641,6 +681,8 @@ Target lulus: **≥ 9/10 run**. Jika gagal, perbaiki system prompt atau `relatio
 
 Selisih laba antara kebijakan default dan pilihan agen (RT-05: Rp1.573.733/bulan) dicatat sebagai bahan proposal.
 
+Cara menjalankan: `npx tsx scripts/agent-eval.ts --base-url <URL lokal atau Preview>` (opsi `--only baseline|extra`, `--out <file>`). Satu putaran penuh = 22 run; karena rate limit simulate, skrip menunggu otomatis saat 429.
+
 ---
 
 ## 11. Pedoman UI/UX
@@ -676,7 +718,7 @@ Selisih laba antara kebijakan default dan pilihan agen (RT-05: Rp1.573.733/bulan
 | AC-13 | 6 simulate dalam 10 menit dari 1 IP | Simulate ke-6 | 429 + waktu tunggu |
 | AC-14 | Run sedang berjalan | Koneksi SSE diputus atau halaman di-refresh | Run tetap selesai; UI memulihkan trace lewat polling dan menampilkan status akhir |
 | AC-15 | Staging pending | Keputusan dikirim tanpa `decision_maker` atau kurang dari 3 karakter | 400 `VALIDATION_ERROR` |
-| AC-16 | Agen mengirim `agent_note` yang memuat kata "persen" tanpa digit | Server memvalidasi | Ditolak; retry 1 kali; jika gagal lagi diganti kalimat netral dengan `agent_note_rejected = true` |
+| AC-16 | Agen mengirim `agent_note` yang memuat kata "persen" tanpa digit | Server memvalidasi | Ditolak; retry 1 kali; jika gagal lagi diganti kalimat netral dengan `agent_note_rejected = true`. Untuk `summary_note` yang gagal dua kali: dibuang, `executive_summary` hanya template server, event `summary_note_rejected` tercatat di trace |
 
 ---
 
@@ -698,7 +740,7 @@ Selisih laba antara kebijakan default dan pilihan agen (RT-05: Rp1.573.733/bulan
 | :--- | ---: | :--- | :--- |
 | Implementasi Agen AI & Kolaborasi Manusia | **25%** | Trace tool calling, override RT-05, Approval Gate; terlihat di video dan bisa diuji di deployment | Dzulqarnain, Sahl |
 | Fungsionalitas & Kualitas Teknis Produk | **20%** | Aplikasi stabil, alur end-to-end di video, kualitas README dan struktur repo, fitur utama lengkap | Array, Dzulqarnain |
-| Identifikasi Masalah & Nilai Solusi | **20%** | Proposal B–C: masalah nyata, satu pelanggan utama (Pricing Manager), kutipan praktisi, keunggulan dibanding spreadsheet | Sahl |
+| Identifikasi Masalah & Nilai Solusi | **20%** | Proposal B–C: masalah nyata, satu pelanggan utama (Pricing Manager), praktik industri dinyatakan sebagai asumsi (tanpa kutipan praktisi), keunggulan dibanding spreadsheet | Sahl |
 | Arsitektur Sistem & Rekayasa Teknis | **15%** | Proposal D: diagram tiga lapisan, tool, tech stack dengan versi | Dzulqarnain, Sahl |
 | Rancangan UI/UX & Visual Poster | **10%** | Approval Gate yang jelas, mobile 375 px, poster 4:5 dengan QR | Array, Sahl |
 | Potensi Dampak & Keberlanjutan | **10%** | Metrik M5, roadmap "Setelah Lomba" | Sahl |
@@ -715,24 +757,26 @@ Selisih laba antara kebijakan default dan pilihan agen (RT-05: Rp1.573.733/bulan
 
 | Tanggal | Sahl | Dzulqarnain | Array |
 | :--- | :--- | :--- | :--- |
-| **20 Des** | Persetujuan PRD v1.8 + Context v1.4 + pemerataan (T-01); commit inisialisasi repo, collaborator, ruleset (T-05) | Proyek Supabase dev; kunci Gemini; putuskan `GEMINI_MODEL`; undang anggota | Akun Vercel; skeleton Next.js (PR) |
-| **21 Des** | `seed.sql` (Bagian 10.1); sistem prompt draf | `lib/schemas.ts` + mulai `lib/calc` | Skeleton merged, deploy Vercel pertama di atas fixtures, `fixtures/*.json` |
-| **22 Des** | `lib/agent/validate-note.ts` + unit test; draf proposal B–C | **Spike SSE + Gemini (loop dummy) di Vercel Preview** | Spike SSE; pisahkan env Preview dan Production; mulai KPI + tabel rute |
-| **23 Des** | **Wawancara praktisi (≤ 23 Des)**; draf proposal D | `lib/calc` + golden tests hijau (**CP-1**) | Panel skenario; `lib/format.ts` |
+| **20 Des** | Persetujuan PRD v1.8 + Context v1.4 + pemerataan (T-01); commit inisialisasi repo, collaborator, ruleset (T-05) | Proyek Supabase dev; kunci Gemini; putuskan `GEMINI_MODEL`; undang anggota | Skeleton Next.js (PR) |
+| **21 Des** | `seed.sql` (Bagian 10.1); sistem prompt draf | `lib/schemas.ts` + mulai `lib/calc` | Skeleton merged (PR #6, 25 Des), `fixtures/*.json` |
+| **22 Des** | `lib/agent/validate-note.ts` + unit test; draf proposal B–C | **Spike SSE + Gemini (loop dummy) di Vercel Preview** | Spike SSE; mulai KPI + tabel rute |
+| **23 Des** | Draf proposal D | `lib/calc` + golden tests hijau (**CP-1**) | Panel skenario; `lib/format.ts` |
 | **24 Des** | Draf proposal E; skrip demo | Migrasi 7 tabel, trigger, privilege, 4 RPC | Approval Gate + kurva laba (memakai `lib/calc`) |
-| **25 Des** | Siapkan `scripts/agent-eval.ts` | Migrasi selesai + `seed.sql`; `evaluate_route_options` + fungsi evaluasi dan pembuat staging bersama; jalur deterministik end-to-end (**CP-2**) | Endpoint routes, staging, audit, reset, cron; rate limit |
+| **25 Des** | Siapkan `scripts/agent-eval.ts`; impor repo ke Vercel; pisahkan env Preview dan Production (T-06) | Migrasi selesai + `seed.sql`; `evaluate_route_options` + fungsi evaluasi dan pembuat staging bersama; jalur deterministik end-to-end (**CP-2**) | Endpoint routes, staging, audit, reset, cron; rate limit |
 | **26 Des** | Review PR; draf proposal F–G | Loop Gemini, SSE, `agent_runs`, `simulations`, `create_staging`, lock simulasi | Handler decide, bulk-approve, fallback |
 | **27 Des** | Tuning system prompt bersama Dzulqarnain | **Simulate end-to-end di Preview + uji penuh SSE (CP-3)** | Sambungkan UI ke API asli; mobile 375 px |
-| **28 Des** | Agent eval ≥ 9/10 (kasus tambahan 3/3); ukur M5 | Perbaikan | Perbaikan; uji mobile |
+| **28 Des** | Agent eval ≥ 9/10 (kasus tambahan 3/3); ukur M5 | Perbaiki temuan eval di loop atau system prompt (bukan rumus) | Perbaiki integrasi UI–API dari temuan eval; uji mobile 375 px |
 | **29 Des** | **Smoke test publik (semua), AC-01 s.d. AC-16 (CP-4)** | | |
 | **30 Des–2 Jan** | Screenshot, proposal PDF, poster, surat orisinalitas | Bug kritis saja; daftar dependency + lisensi; diagram backend | Bug kritis saja; README final |
-| **3 Jan** | Rekam video satu take **setelah merge terakhir** (versi harus sama dengan deployment dan repo) | Bug kritis saja | Pastikan deploy Production = `main` |
+| **3 Jan** | Rekam video satu take **setelah merge terakhir** (versi harus sama dengan deployment dan repo); pastikan deploy Production = `main` di dasbor Vercel | Bug kritis saja | Bug kritis saja |
 | **4–5 Jan** | QA tautan dan penamaan berkas; **unggah 5 Jan** | QA | QA |
 | **6 Jan 23.59** | **Code freeze** | | |
 
 **Titik periksa:** CP-1 (23 Des): skeleton live di Vercel dan golden tests hijau. CP-2 (25 Des): migrasi dan RPC di Supabase dev dan jalur deterministik berjalan di Preview tanpa Gemini. CP-3 (27 Des): agen end-to-end di Preview. CP-4 (29 Des): smoke test publik lulus. Bila sebuah titik periksa terlewat, `TASKS.md` Bagian 3 memuat rencana pemangkasan bertahap; **pemangkasan ruang lingkup hanya berlaku setelah revisi PRD yang disetujui tiga anggota**.
 
 **Pemerataan:** bila UI Array belum siap pada 26 Des, handler decide/bulk-approve/fallback kembali ke Dzulqarnain.
+
+**Vercel:** Proyek Vercel dimiliki Sahl sebagai pemilik repo, karena paket Vercel Hobby tidak bisa mengundang anggota dan impor hanya bisa dari pemilik repo (disetujui tiga anggota, 25 Des 2026). Nilai rahasia dikirim ke Sahl lewat pengelola kata sandi, lalu Sahl mengisinya di Vercel. Risiko: Hobby dapat memblokir deploy dari commit anggota selain pemilik; diuji pada PR pertama setelah impor. Bila diblokir, opsinya percobaan Pro 14 hari (cek dampaknya terhadap masa aktif sampai 19 Jan) atau deploy lewat GitHub Actions.
 
 ---
 
