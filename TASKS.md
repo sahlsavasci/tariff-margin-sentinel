@@ -93,7 +93,8 @@
 - [x] **23–24 Des** Draf proposal D–E; golden values final dicocokkan dengan PRD Lampiran A (24 Des)
 - [ ] **Sebelum CP-4** Skrip demo video (bergeser dari 23–24 Des)
 - [x] **25 Des** `scripts/agent-eval.ts` siap (PR #7 di-merge 26 Des; dijalankan 28 Des) (baseline ×10, kasus tambahan: injeksi, tanpa besaran biaya, Preset 2 dan 3 ×3 masing-masing)
-- [x] **26 Des** Review PR; draf proposal F–G. Selesai 27 Des: PR #8 dan #9 di-approve, F–G dibaca ulang (tambahan MCU di B.1, GPS di F.3)
+- [x] **26 Des** Review PR. Selesai 27 Des: PR #8 dan #9 di-approve
+- [ ] **26 Des** Baca ulang draf proposal F–G (bergeser; tambahan MCU di B.1 dan GPS di F.3 sudah dimasukkan 27 Des)
 - [ ] **27 Des** Tuning system prompt bersama Dzulqarnain (menunggu loop Gemini)
 - [ ] **27 Des** (pindah dari Array) `lib/format.ts` + unit test; fixtures `staging-pending.json`, `agent-run-latest.json`, `agent-run-failed.json` (angka dari Lampiran A, dites); `vercel.json` (Cron `5 17 * * *` UTC). Branch `feat/ui-format-fixtures`
 
