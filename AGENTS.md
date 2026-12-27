@@ -142,12 +142,12 @@ Do not modify formulas, the default policy, risk-flag conditions, or churn param
   agent/                        # Dzulqarnain: loop, tools, system-prompt.ts, shared evaluate + staging builders
     validate-note.ts            # Sahl: agent_note validator + unit tests
   db/                           # Dzulqarnain: server-only Supabase client
-  format.ts                     # Array: Rupiah and percent formatting (id-ID)
+  format.ts                     # Sahl (moved from Array, 27 Dec): Rupiah and percent formatting (id-ID)
 /supabase
   migrations/                   # Dzulqarnain: tables, triggers, RPCs
   seed.sql                      # Sahl: values from PRD Section 10
 /scripts/agent-eval.ts          # Sahl and Dzulqarnain
-/fixtures/*.json                # Array: example responses matching the PRD
+/fixtures/*.json                # Array (routes.json), Sahl (staging, agent runs): example responses matching the PRD
 /docs
   PRD.md · PROJECT_CONTEXT.md · GIT_WORKFLOW.md
 /.github

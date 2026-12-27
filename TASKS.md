@@ -1,7 +1,7 @@
 # TASKS.md — Daftar Tugas Aktif
 
 **Proyek:** Tariff & Margin Sentinel · **Tech League 2026** (GDG on Campus IPB University), Software Development
-**Terakhir diperbarui:** 25 Desember 2026
+**Terakhir diperbarui:** 27 Desember 2026
 **Sumber kebenaran:** `docs/PRD.md` v1.8 > `docs/PROJECT_CONTEXT.md` v1.4 > `TASKS.md` > percakapan chat. Aturan Git: `docs/GIT_WORKFLOW.md`
 
 > `TASKS.md` adalah **satu-satunya** daftar tugas aktif. Centang `[x]` hanya jika Definition of Done terpenuhi: acceptance criteria PRD Bagian 12 lulus, PR direview dan Vercel Preview lolos, UI diuji di desktop dan 375 px, invariant tidak dilanggar.
@@ -79,7 +79,7 @@
 - [ ] **T-09 · S** — Sampul Proposal (template resmi `ipb.link/cover-proposal-tech-league`; wajib, bagian A proposal). Isi saat proposal final, paling lambat **2 Jan**. Sampul tidak dihitung dalam batas 10 halaman isi. (usulan tenggat)
 - [x] **T-10 · A** — Pada PR skeleton: hapus guard `if: hashFiles('package-lock.json') != ''` dan `--if-present` pada langkah test di `.github/workflows/ci.yml`, supaya tes yang hilang tidak lolos diam-diam. Sahl memeriksa di review PR. Tenggat (usulan): **21–22 Des**. Selesai 25 Des (PR #6; CI kini menjalankan lint, typecheck, test, build).
 - [ ] **T-11 · S** — Draf Proposal Teknis (bagian B–H; bagian A = sampul, lihat T-09; bagian I = lampiran screenshot, lihat Bagian 5). Draf B–G sudah ditulis (B–C 22 Des, D–E 24 Des, B.3 dan F–G 25 Des). Sisa: diagram tiga lapisan D.1, versi `@google/genai`/Supabase di D.7, hasil M5 di F.1 (28 Des), H, I; review Dzulqarnain (C.4, D.3–D.6) dan Array (D.6, baris Array di E). Tenggat (usulan, mengikuti Rencana Harian): D–E **24 Des**, F–G **26 Des**, H (pustaka IEEE, ≤ 1 hlm) dan I (lampiran) **30 Des – 2 Jan**, PDF final **2 Jan**. Draf juga menjadi bahan poster, skrip video, dan pitch deck, jadi isinya harus sama dengan yang dibangun; dibahas bersama tim bila ada klaim teknis yang berubah.
-- [ ] **T-12 · S** — Proyek Vercel (disetujui tiga anggota, 25 Des). Paket Hobby tidak bisa mengundang anggota dan impor hanya bisa dari pemilik repo, jadi Sahl memegang: impor repo, Node.js 22 di setelan proyek, env (T-06), Vercel Cron di dasbor, cek deploy Production, deployment kedua untuk final (Bagian 8). Array tetap memegang kodenya (`vercel.json`, endpoint cron). Setelah impor: tambahkan check Vercel ke ruleset `main`, dan uji apakah PR dari Dzulqarnain atau Array mendapat Preview. Bila diblokir: percobaan Pro 14 hari (cek dampaknya terhadap masa aktif sampai 19 Jan) atau deploy lewat GitHub Actions. Tenggat: impor **25 Des**.
+- [ ] **T-12 · S** — Proyek Vercel (disetujui tiga anggota, 25 Des). Paket Hobby tidak bisa mengundang anggota dan impor hanya bisa dari pemilik repo, jadi Sahl memegang: impor repo, Node.js 22 di setelan proyek, env (T-06), Vercel Cron di dasbor, cek deploy Production, deployment kedua untuk final (Bagian 8). Array tetap memegang endpoint cron; `vercel.json` pindah ke Sahl (27 Des). Setelah impor: tambahkan check Vercel ke ruleset `main`, dan uji apakah PR dari Dzulqarnain atau Array mendapat Preview. Bila diblokir: percobaan Pro 14 hari (cek dampaknya terhadap masa aktif sampai 19 Jan) atau deploy lewat GitHub Actions. Tenggat: impor **25 Des**.
 
 ---
 
@@ -92,9 +92,10 @@
 - [x] **22 Des** `lib/agent/validate-note.ts` + unit test (kata utuh, PRD Bagian 7.4; menerima "berpotensi", "terpaksa", `RT-05`; menolak "5%", "lima persen", "Rp"). Draf awal sudah ada di repo (branch `feat/agent-validate-note`); tinjau, jalankan di Node 22 lokal setelah skeleton masuk, lalu PR. Diserahkan ke Dzulqarnain paling lambat 22 Des; draf proposal bagian B–C. Selesai: PR #2 di-merge; draf B–C ditulis
 - [x] **23–24 Des** Draf proposal D–E; golden values final dicocokkan dengan PRD Lampiran A (24 Des)
 - [ ] **Sebelum CP-4** Skrip demo video (bergeser dari 23–24 Des)
-- [ ] **25 Des** `scripts/agent-eval.ts` siap (draf di branch `feat/agent-eval`, menunggu push dan PR; dijalankan 28 Des) (baseline ×10, kasus tambahan: injeksi, tanpa besaran biaya, Preset 2 dan 3 ×3 masing-masing)
-- [ ] **26 Des** Review PR; draf proposal F–G (draf sudah ditulis 25 Des, tinggal dibaca ulang)
-- [ ] **27 Des** Tuning system prompt bersama Dzulqarnain
+- [x] **25 Des** `scripts/agent-eval.ts` siap (PR #7 di-merge 26 Des; dijalankan 28 Des) (baseline ×10, kasus tambahan: injeksi, tanpa besaran biaya, Preset 2 dan 3 ×3 masing-masing)
+- [x] **26 Des** Review PR; draf proposal F–G. Selesai 27 Des: PR #8 dan #9 di-approve, F–G dibaca ulang (tambahan MCU di B.1, GPS di F.3)
+- [ ] **27 Des** Tuning system prompt bersama Dzulqarnain (menunggu loop Gemini)
+- [ ] **27 Des** (pindah dari Array) `lib/format.ts` + unit test; fixtures `staging-pending.json`, `agent-run-latest.json`, `agent-run-failed.json` (angka dari Lampiran A, dites); `vercel.json` (Cron `5 17 * * *` UTC). Branch `feat/ui-format-fixtures`
 
 **Dzulqarnain**
 - [ ] **21–23 Des** `lib/schemas.ts` (Zod) dan `lib/calc` + golden tests hijau (seluruh baris Lampiran A.1–A.4) → **CP-1**
@@ -106,11 +107,13 @@
 - [ ] **Berjalan** Review PR handler Array (`decide`, `bulk-approve`, `fallback`)
 
 **Array**
+> **27 Des:** `lib/format.ts`, fixtures staging dan run agen, dan `vercel.json` pindah ke Sahl supaya Array fokus ke UI.
+
 - [x] **20–21 Des** Skeleton Next.js (PR) dan `fixtures/*.json` sesuai PRD Bagian 9.5. Selesai: PR #6 di-merge 25 Des (deploy Vercel pindah ke Sahl, T-12)
 - [ ] **22 Des** Spike SSE bersama Dzulqarnain; mulai KPI dan tabel rute (T-06 pindah ke Sahl)
-- [ ] **22–23 Des** KPI, tabel rute, panel skenario di atas fixtures; `lib/format.ts`
+- [ ] **22–23 Des** KPI, tabel rute, panel skenario di atas fixtures (`lib/format.ts` pindah ke Sahl, 27 Des)
 - [ ] **24 Des** Approval Gate + kurva laba (memakai `lib/calc` dari Dzulqarnain, tersedia 23 Des)
-- [ ] **25 Des** Endpoint `routes`, `staging`, `audit-logs`, `demo/reset`, `cron/daily`; rate limit (wiring `rate_limits` + RPC `hit_rate_limit`); Vercel Cron `5 17 * * *` UTC (00.05 WIB) dengan header `CRON_SECRET` (Array menulis `vercel.json` dan endpoint; Sahl memeriksa Cron di dasbor)
+- [ ] **25 Des** Endpoint `routes`, `staging`, `audit-logs`, `demo/reset`, `cron/daily`; rate limit (wiring `rate_limits` + RPC `hit_rate_limit`); Vercel Cron `5 17 * * *` UTC (00.05 WIB) dengan header `CRON_SECRET` (Array menulis endpoint; `vercel.json` ditulis Sahl, 27 Des; Sahl memeriksa Cron di dasbor)
 - [ ] **26 Des** Handler `staging/[stagingId]/decide`, `staging/bulk-approve`, `agent/fallback`: Zod, hitung ulang metrik dengan `lib/calc`, panggil RPC atau fungsi bersama; tanpa rumus atau logika SQL sendiri
 - [ ] **27–28 Des** Sambungkan UI ke API asli (lepas dari fixtures); uji mobile 375 px
 

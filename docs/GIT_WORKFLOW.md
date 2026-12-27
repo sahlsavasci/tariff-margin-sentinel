@@ -1,6 +1,6 @@
 # GIT_WORKFLOW.md — Aturan Kerja Git Tim Sentinel
 
-**Versi:** 1.2 · **Diperbarui:** 25 Desember 2026
+**Versi:** 1.2 · **Diperbarui:** 27 Desember 2026
 **Berlaku untuk:** Sahl, Dzulqarnain, Array, dan semua AI coding assistant yang bekerja di repositori ini
 **Kedudukan:** menjabarkan `PROJECT_CONTEXT.md` Bagian 8.1. Untuk urusan Git dokumen ini yang dipakai; bila bertentangan dengan `PRD.md` atau `PROJECT_CONTEXT.md`, keduanya yang berlaku.
 
@@ -143,7 +143,8 @@ Aturan tambahan:
 | :--- | :--- | :--- | :--- |
 | `lib/calc/`, `lib/schemas.ts`, `lib/agent/` (kecuali `validate-note.ts`), `lib/db/`, `supabase/migrations/`, `app/api/agent/simulate/` | Dzulqarnain | Array | **Sahl wajib** bila menyentuh golden values atau `system-prompt.ts` |
 | `lib/agent/validate-note.ts` (+ tes), `supabase/seed.sql`, `scripts/agent-eval.ts` | Sahl | Dzulqarnain | Nilai `seed.sql` dicocokkan dengan PRD Bagian 10.1 |
-| `app/` (halaman), `components/`, `lib/format.ts`, endpoint pendukung, handler `decide`, `bulk-approve`, `fallback`, cron, `.github/` | Array | Dzulqarnain | Handler `decide`/`bulk-approve`/`fallback`: Dzulqarnain memeriksa pemakaian RPC dan fungsi bersama |
+| `lib/format.ts` (+ tes), fixtures staging dan run agen, `vercel.json` (dari Array, 27 Des) | Sahl | Array | Array memeriksa kecocokan dengan kebutuhan UI |
+| `app/` (halaman), `components/`, endpoint pendukung, handler `decide`, `bulk-approve`, `fallback`, cron, `.github/` | Array | Dzulqarnain | Handler `decide`/`bulk-approve`/`fallback`: Dzulqarnain memeriksa pemakaian RPC dan fungsi bersama |
 | `PRD.md`, `PROJECT_CONTEXT.md`, `TASKS.md`, `README.md`, `AGENTS.md`, `GIT_WORKFLOW.md` | Sahl | Dzulqarnain atau Array | `PRD.md` dan `PROJECT_CONTEXT.md`: **kedua** anggota lain |
 
 ### 6.3 Aturan review
@@ -206,7 +207,7 @@ Repo ini publik, jadi **anggap apa pun yang ter-push sudah bocor**.
 
 ## 10. Vercel dan Lingkungan
 
-* **Pemilik proyek Vercel: Sahl** (disetujui tiga anggota, 25 Des 2026). Paket Hobby tidak bisa mengundang anggota dan impor hanya bisa dari pemilik repo, jadi impor, env, Cron, dan pengecekan deploy dilakukan Sahl di dasbor. Array tetap memegang kodenya (`vercel.json`, endpoint cron). Bila Vercel memblokir deploy dari commit anggota lain, laporkan di grup (opsi: percobaan Pro atau deploy lewat GitHub Actions).
+* **Pemilik proyek Vercel: Sahl** (disetujui tiga anggota, 25 Des 2026). Paket Hobby tidak bisa mengundang anggota dan impor hanya bisa dari pemilik repo, jadi impor, env, Cron, dan pengecekan deploy dilakukan Sahl di dasbor. Array memegang endpoint cron; `vercel.json` ditulis Sahl (27 Des). Bila Vercel memblokir deploy dari commit anggota lain, laporkan di grup (opsi: percobaan Pro atau deploy lewat GitHub Actions).
 * **Production** otomatis ter-deploy dari `main`. **Setiap PR** mendapat **Preview** dengan URL sendiri; gunakan itu untuk menguji dan mencantumkannya di PR.
 * Setelah merge, **cek deploy Production** berhasil dan halaman utama terbuka.
 * **Pisahkan variabel lingkungan Preview dan Production** di Vercel. Preview memakai proyek Supabase **dev**, bukan database Production. Bila tidak, uji di Preview akan mengubah state demo publik (reset, staging, tarif).

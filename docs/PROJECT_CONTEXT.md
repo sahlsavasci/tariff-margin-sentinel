@@ -1,6 +1,6 @@
 # Project Context: Tariff & Margin Sentinel
 
-**Versi:** 1.4 · **Diperbarui:** 25 Desember 2026 · **Pasangan dokumen:** `PRD.md` v1.8 · aturan Git: `GIT_WORKFLOW.md` v1.2\
+**Versi:** 1.4 · **Diperbarui:** 27 Desember 2026 · **Pasangan dokumen:** `PRD.md` v1.8 · aturan Git: `GIT_WORKFLOW.md` v1.2\
 **Kompetisi:** Tech League 2026 (GDG on Campus IPB University), cabang Software Development\
 **Tema:** *Agentic Era: Human-AI Collaboration in the Digital Economy*
 
@@ -173,12 +173,12 @@ Berlaku untuk semua kode, termasuk kode yang ditulis dengan bantuan AI coding as
   agent/                        # Dzulqarnain: loop, tools, system-prompt.ts, evaluasi + pembuat staging bersama
     validate-note.ts            # Sahl: validator agent_note + unit test
   db/                           # Dzulqarnain: client Supabase server-only
-  format.ts                     # Array: format Rupiah & persen id-ID
+  format.ts                     # Sahl (dari Array, 27 Des): format Rupiah & persen id-ID
 /supabase
   migrations/                   # Dzulqarnain: tabel, trigger, RPC
   seed.sql                      # Sahl (nilai dari PRD Bagian 10)
 /scripts/agent-eval.ts          # Sahl & Dzulqarnain
-/fixtures/*.json                # Array: contoh response sesuai PRD
+/fixtures/*.json                # Array (routes.json), Sahl (staging, run agen): contoh response sesuai PRD
 /docs                           # PRD.md · PROJECT_CONTEXT.md · GIT_WORKFLOW.md
 /.github                        # workflows/ci.yml · pull_request_template.md
 TASKS.md · README.md · AGENTS.md · .env.example · LICENSE
@@ -190,9 +190,9 @@ TASKS.md · README.md · AGENTS.md · .env.example · LICENSE
 
 | Anggota | Peran | Memiliki | Wajib Bisa Menjelaskan Saat Q&A |
 | :--- | :--- | :--- | :--- |
-| **Sahl** | Product Lead | PRD, golden values, `seed.sql`, validator `agent_note` + unit test, system prompt (bersama), agent eval, semua aset lomba, video, proyek Vercel (impor, env, Cron di dasbor) | Masalah bisnis, persona, rumus & kebijakan default, alasan override RT-05, sensitivitas churn cliff |
+| **Sahl** | Product Lead | PRD, golden values, `seed.sql`, validator `agent_note` + unit test, system prompt (bersama), agent eval, semua aset lomba, video, proyek Vercel (impor, env, Cron di dasbor), `lib/format.ts`, fixtures staging dan run agen, `vercel.json` | Masalah bisnis, persona, rumus & kebijakan default, alasan override RT-05, sensitivitas churn cliff |
 | **Dzulqarnain** | AI Agent & Core Backend | `lib/calc`, `lib/agent` (loop, tool, fungsi bersama), `lib/schemas.ts`, migrasi & SQL RPC, endpoint simulate | Loop agen, kenapa LLM tidak memegang angka, transaksi atomik, staleness, pembatasan privilege database |
-| **Array** | Frontend & Deployment | UI, `lib/format.ts`, endpoint pendukung, handler decide/bulk-approve/fallback, kode cron dan deployment (`vercel.json`), rate limit wiring | Alur UI Approval Gate, alur handler decide (validasi → hitung ulang metrik → RPC), kurva laba, deployment, keamanan publik |
+| **Array** | Frontend & Deployment | UI, endpoint pendukung, handler decide/bulk-approve/fallback, endpoint cron, rate limit wiring | Alur UI Approval Gate, alur handler decide (validasi → hitung ulang metrik → RPC), kurva laba, deployment, keamanan publik |
 
 **Semua anggota** wajib bisa menjelaskan rumus RT-01 dan alur dari instruksi sampai audit log. Latihan Q&A dilakukan minimal 2 kali sebelum 17 Jan.
 

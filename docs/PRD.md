@@ -3,7 +3,7 @@
 ## Tariff & Margin Sentinel: Cost-Shock Rate Simulation & Margin Protection Agent
 
 **Versi Dokumen:** 1.8 (Idea Lock Final: Kebijakan Default Deterministik + Override Agen Berbasis Konteks Klien; pemerataan tugas)\
-**Tanggal Pembaruan:** 25 Desember 2026\
+**Tanggal Pembaruan:** 27 Desember 2026\
 **Target Kompetisi:** Tech League 2026, Software Development (*Agentic Era: Human-AI Collaboration in the Digital Economy*)\
 **Tenggat Unggah Preliminary:** 6 Januari 2027, 23.59 WIB (target tim: **5 Januari 2027**)\
 **Masa Aktif Wajib Live Deployment:** minimal hingga 19 Januari 2027, 23.59 WIB\
@@ -13,9 +13,9 @@
 
 | Anggota | Peran | Kepemilikan Utama |
 | :--- | :--- | :--- |
-| **Sahl** | Product Lead, Business Logic, Dokumentasi & Video Demo | PRD, golden values, `seed.sql`, validator `agent_note` + unit test, system prompt (bersama Dzulqarnain), agent eval, proposal, poster, surat orisinalitas, video, pemilik proyek Vercel (impor, env, Cron dan deploy di dasbor) |
+| **Sahl** | Product Lead, Business Logic, Dokumentasi & Video Demo | PRD, golden values, `seed.sql`, validator `agent_note` + unit test, system prompt (bersama Dzulqarnain), agent eval, proposal, poster, surat orisinalitas, video, pemilik proyek Vercel (impor, env, Cron dan deploy di dasbor), `lib/format.ts`, fixtures staging dan run agen, `vercel.json` |
 | **Dzulqarnain** | AI Agent & Core Backend Engineer | Skema Supabase + RPC (SQL), modul kalkulasi, loop Gemini + SSE, tool agen, fungsi evaluasi dan pembuat staging bersama, endpoint simulate |
-| **Array** | Frontend, Supporting API & Live Deployment Engineer | UI Next.js, kurva Recharts, endpoint routes/staging/audit/reset/cron, handler decide/bulk-approve/fallback, kode deployment (`vercel.json`, endpoint cron), rate limit wiring |
+| **Array** | Frontend, Supporting API & Live Deployment Engineer | UI Next.js, kurva Recharts, endpoint routes/staging/audit/reset/cron, handler decide/bulk-approve/fallback, rate limit wiring |
 
 ### Ringkasan Perubahan v1.7 → v1.8 (20 Desember 2026)
 
@@ -39,6 +39,12 @@
 | :--- | :--- | :--- |
 | Pemilik Vercel | Proyek Vercel, env Preview/Production (T-06), dan Cron di dasbor dipegang Sahl. Array tetap memegang kodenya (`vercel.json`, endpoint cron). Disetujui tiga anggota, 25 Des | Vercel Hobby tidak bisa mengundang anggota; impor hanya bisa dari pemilik repo |
 | Kontrak API | Bagian 9.5 ditambah kontrak `POST /api/agent/simulate`, `GET /api/agent-runs/latest`, `GET /api/staging`, dan respons 429, berlabel **(usulan)** sampai disetujui Dzulqarnain dan Array | Celah kontrak; skrip agent eval bergantung padanya |
+
+**Pembaruan 27 Desember 2026 (tanpa naik versi):**
+
+| Area | Perubahan | Alasan |
+| :--- | :--- | :--- |
+| Pemindahan tugas | `lib/format.ts`, fixtures staging dan run agen (`fixtures/staging-pending.json`, `agent-run-latest.json`, `agent-run-failed.json`), dan `vercel.json` (Cron) pindah dari Array ke Sahl. Diumumkan Sahl di grup, 27 Des. Rumus, skema, dan kontrak JSON tidak berubah | Array terhambat; tugas kecil yang tidak bergantung pada backend dipindah supaya Array fokus ke UI |
 
 ### Ringkasan Perubahan v1.6 → v1.7 (tinjauan 19 Desember 2026)
 
