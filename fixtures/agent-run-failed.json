@@ -1,0 +1,42 @@
+{
+  "run": {
+    "run_id": "7f3c2a10-5b8e-4c1d-9a6f-2e4b8d0c1a02",
+    "batch_id": "BATCH-20261227-102000",
+    "simulation_id": null,
+    "status": "FAILED",
+    "agent_mode": "AGENT",
+    "manager_instruction": "Naikkan semua tarif 10%.",
+    "parsed_cost_shocks": null,
+    "route_filter": null,
+    "executive_summary": null,
+    "error_code": "INSTRUCTION_MISSING_SHOCK",
+    "model_name": "gemini-3.6-flash",
+    "tool_calls_count": 0,
+    "duration_ms": 4210,
+    "started_at": "2026-12-27T03:20:00.000Z",
+    "finished_at": "2026-12-27T03:20:04.210Z",
+    "trace": [
+      {
+        "event": "run_started",
+        "data": {
+          "run_id": "7f3c2a10-5b8e-4c1d-9a6f-2e4b8d0c1a02",
+          "batch_id": "BATCH-20261227-102000"
+        }
+      },
+      {
+        "event": "plan",
+        "data": {
+          "text": "Instruksi tidak menyebut besaran kenaikan biaya. Evaluasi tidak dijalankan."
+        }
+      },
+      {
+        "event": "run_failed",
+        "data": {
+          "run_id": "7f3c2a10-5b8e-4c1d-9a6f-2e4b8d0c1a02",
+          "error_code": "INSTRUCTION_MISSING_SHOCK",
+          "message": "Instruksi belum menyebut besaran kenaikan biaya, misalnya \"solar naik 20%\". Tambahkan besarannya lalu jalankan lagi."
+        }
+      }
+    ]
+  }
+}
