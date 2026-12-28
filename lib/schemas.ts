@@ -162,8 +162,8 @@ export const RouteCostSnapshotSchema = z.object({
   current_freight_rate: RateSchema,
   min_margin_bp: z.number().int().min(0).max(10000),
   max_rate_increase_bp: z.number().int().min(0).max(10000),
-  price_elasticity: z.number(), // float: satu-satunya bersama projected_trips (PRD 7.1)
-  monthly_trips_baseline: z.number().min(0),
+  price_elasticity: z.number().max(0), // float; elastisitas selalu negatif (PRD 8.1)
+  monthly_trips_baseline: z.number().int().min(0), // INTEGER (PRD 8.1)
   costs: RouteCostComponentsSchema,
 });
 export type RouteCostSnapshot = z.infer<typeof RouteCostSnapshotSchema>;
