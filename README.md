@@ -1,12 +1,12 @@
 # Tariff & Margin Sentinel
 
-<!-- TODO (Array, QA 4-5 Jan; jangan diunggah sebelum terisi): ganti <<TEAM_NAME>>, <<LIVE_URL>> (2 tempat: header dan Demo Access), dan <<REPO_URL>> (Getting Started). Cek: grep -n "<<" README.md harus kosong. -->
+<!-- TODO (Array, QA 4-5 Jan; jangan diunggah sebelum terisi): ganti <<LIVE_URL>> (2 tempat: header dan Demo Access) dengan URL Vercel publik. Cek: grep -n "<<" README.md harus kosong. -->
 
 **A human-in-the-loop AI agent that protects per-route gross margin when freight costs shock, without losing contract clients.**
 
 *Tech League 2026 · GDG on Campus IPB University · Software Development · Theme: "Agentic Era: Human-AI Collaboration in the Digital Economy"*
 
-**Team <<TEAM_NAME>>:** Sahl (Product Lead, Business Logic) · Dzulqarnain (AI Agent and Core Backend) · Array (Frontend, Supporting API, Deployment)
+**Team Bismillah Jackpot (IQ + Ketenangan + Tawakal + Ikhtiar):** Sahl (Product Lead, Business Logic) · Dzulqarnain (AI Agent and Core Backend) · Array (Frontend, Supporting API, Deployment)
 
 **Live demo (no login):** <<LIVE_URL>>
 
@@ -118,8 +118,8 @@ Copy `.env.example` to `.env.local` and fill in your own values. **Never commit 
 
 ```bash
 # 1. Clone and install
-git clone <<REPO_URL>>
-cd <repo-folder>
+git clone https://github.com/sahlsavasci/tariff-margin-sentinel.git
+cd tariff-margin-sentinel
 npm install
 
 # 2. Configure environment
