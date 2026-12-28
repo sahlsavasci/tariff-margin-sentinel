@@ -16,6 +16,7 @@ import {
   GetRouteCostDataArgsSchema,
   ManagerInstructionSchema,
   OptionCodeSchema,
+  RouteCostSnapshotSchema,
   RouteEvaluationSchema,
   SelectionSchema,
   SimulateBodySchema,
@@ -168,6 +169,35 @@ describe('CreateStagingRateProposalArgsSchema (PRD 9.2)', () => {
     ok(CreateStagingRateProposalArgsSchema.safeParse({ ...base, summary_note: 'x'.repeat(600) }));
     fail(CreateStagingRateProposalArgsSchema.safeParse({ ...base, summary_note: 'x'.repeat(19) }));
     fail(CreateStagingRateProposalArgsSchema.safeParse({ ...base, summary_note: 'x'.repeat(601) }));
+  });
+});
+
+describe('RouteCostSnapshotSchema (PRD 8.1)', () => {
+  const base = {
+    route_id: 'RT-01',
+    current_freight_rate: 4_500_000,
+    min_margin_bp: 2500,
+    max_rate_increase_bp: 500,
+    price_elasticity: -0.8,
+    monthly_trips_baseline: 40,
+    costs: {
+      base_fuel_cost: 1_350_000,
+      toll_and_port_cost: 650_000,
+      driver_and_maintenance_cost: 500_000,
+      other_variable_cost: 200_000,
+    },
+  };
+
+  it('menerima snapshot valid', () => {
+    ok(RouteCostSnapshotSchema.safeParse(base));
+  });
+
+  it('menolak monthly_trips_baseline bukan integer (PRD 8.1 INTEGER)', () => {
+    fail(RouteCostSnapshotSchema.safeParse({ ...base, monthly_trips_baseline: 40.5 }));
+  });
+
+  it('menolak price_elasticity positif (elastisitas selalu negatif)', () => {
+    fail(RouteCostSnapshotSchema.safeParse({ ...base, price_elasticity: 0.5 }));
   });
 });
 
