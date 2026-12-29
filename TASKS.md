@@ -1,7 +1,7 @@
 # TASKS.md — Daftar Tugas Aktif
 
 **Proyek:** Tariff & Margin Sentinel · **Tech League 2026** (GDG on Campus IPB University), Software Development
-**Terakhir diperbarui:** 27 Desember 2026
+**Terakhir diperbarui:** 29 Desember 2026
 **Sumber kebenaran:** `docs/PRD.md` v1.8 > `docs/PROJECT_CONTEXT.md` v1.4 > `TASKS.md` > percakapan chat. Aturan Git: `docs/GIT_WORKFLOW.md`
 
 > `TASKS.md` adalah **satu-satunya** daftar tugas aktif. Centang `[x]` hanya jika Definition of Done terpenuhi: acceptance criteria PRD Bagian 12 lulus, PR direview dan Vercel Preview lolos, UI diuji di desktop dan 375 px, invariant tidak dilanggar.
@@ -29,6 +29,16 @@
 | **11–19 Jan 2027** | Voting favorit | App, repo, video, QR poster wajib hidup tanpa login sampai **19 Jan 23.59 WIB** |
 | **16 Jan 2027, 23.59 WIB** | Unggah pitch deck | Lihat Bagian 8 |
 | **17 Jan 2027** | Final via Zoom | 10 menit presentasi + live demo, 10 menit Q&A teknis untuk semua anggota |
+
+## Status 29 Des: perlu keputusan tim
+
+> Catatan fakta per 29 Des pagi. Butir di bawah **belum diputuskan**; perubahan tanggal titik periksa, rencana pemangkasan, atau tech stack hanya lewat revisi PRD yang disetujui ketiga anggota (Invariant 8).
+
+- **CP-1 tercapai sebagian, terlambat** (28 Des): `lib/schemas.ts` dan `lib/calc` + golden tests sudah di `main` (PR #8, #10); spike SSE belum. **CP-2 sebagian:** migrasi dan RPC sudah di `main` (PR #9), tetapi fungsi evaluasi dan pembuat staging bersama di `lib/agent/` belum ada, jadi jalur deterministik belum jalan di Preview.
+- **CP-3 (27 Des) terlewat**: loop agen dan uji SSE di Preview belum ada. Branch `feat/agent-sse-spike` di-push 29 Des, belum ada PR. **CP-4 (29 Des) belum bisa dijalankan.** Tanggal baru CP-3/CP-4 dan penerapan rencana pemangkasan (Bagian 3) perlu diputuskan.
+- **Tugas UI Array (22–28 Des) belum dimulai.** Syarat di Bagian 2 ("jika UI Array belum siap pada 26 Des, ketiga handler kembali ke Dzulqarnain") sudah terpenuhi; pemindahan perlu dikonfirmasi di grup. Pemilik tampilan di atas fixtures perlu ditetapkan.
+- **Provider agen:** branch `feat/agent-sse-spike` memakai OpenRouter (`AI_PROVIDER`, `OPENROUTER_*`), sedangkan PRD menetapkan Gemini lewat `@google/genai`. Perlu keputusan: revisi PRD (Bagian 4, tech stack, env) atau kode disesuaikan ke PRD.
+- **Kontrak trace:** `SseEventSchema` di `lib/schemas.ts` disepakati mengikuti bentuk `{ event, data }` PRD 9.5 (29 Des). Event `summary_note_rejected` (PRD 9.2) belum ada di skema; bentuk `data`-nya perlu disepakati.
 
 ---
 
@@ -68,7 +78,7 @@
 
 - [x] **T-01 · S, D, A** — Konfirmasi PRD v1.8, Context v1.4, dan pemerataan tugas (Bagian 2) oleh ketiga anggota (Invariant 8). Tenggat internal (usulan): **20 Des**. Selesai 24 Des 2026: ketiga anggota sudah setuju.
 - [x] **T-02 · S** — Bobot rubrik resmi sudah disalin dari guidebook ke PRD Bagian 13.1 (20 Des). Sahl memverifikasi sekali terhadap guidebook hal. 23–24.
-- [ ] **T-03 · D, A** — SSE + Gemini di Vercel Preview, dua tahap: **spike dengan loop dummy ≤ 22 Des** (`maxDuration` 60 dtk, trace tetap tersimpan di `agent_runs` saat klien diputus, UI pulih lewat polling, AC-14), lalu **uji penuh dengan loop sungguhan ≤ 27 Des**.
+- [ ] **T-03 · D, A** — SSE + Gemini di Vercel Preview, dua tahap: **spike dengan loop dummy ≤ 22 Des** (`maxDuration` 60 dtk, trace tetap tersimpan di `agent_runs` saat klien diputus, UI pulih lewat polling, AC-14), lalu **uji penuh dengan loop sungguhan ≤ 27 Des**. Status 29 Des: branch `feat/agent-sse-spike` di-push, belum ada PR dan belum diuji di Preview.
 - ~~T-04~~ — **Dihapus (21 Des 2026, usulan Sahl):** tidak ada narasumber praktisi. Gambaran industri dan klausul fuel surcharge ditulis sebagai asumsi di proposal (lihat `docs/PROJECT_CONTEXT.md` Bagian 2).
 - [x] **T-05 · S** — Siapkan repo sesuai `docs/GIT_WORKFLOW.md` Bagian 3 (Bagian 0 di atas). Berkas dasar sudah tersedia. Tenggat (usulan): **20–21 Des**, sebelum PR kode pertama. Selesai: ruleset `main` aktif, squash-only, hapus branch otomatis (dicek 25 Des).
 - [ ] **T-06 · S** (pindah dari Array, 25 Des) — Pisahkan env Vercel Preview dan Production; Preview memakai proyek Supabase dev (`docs/GIT_WORKFLOW.md` Bagian 10). Nilai rahasia diterima lewat pengelola kata sandi: `GEMINI_API_KEY`, `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY` dari Dzulqarnain; `CRON_SECRET`, `RATE_LIMIT_SALT` dari Array. Tenggat (usulan): **25–26 Des**.
@@ -93,15 +103,15 @@
 - [x] **23–24 Des** Draf proposal D–E; golden values final dicocokkan dengan PRD Lampiran A (24 Des)
 - [ ] **Sebelum CP-4** Skrip demo video (bergeser dari 23–24 Des)
 - [x] **25 Des** `scripts/agent-eval.ts` siap (PR #7 di-merge 26 Des; dijalankan 28 Des) (baseline ×10, kasus tambahan: injeksi, tanpa besaran biaya, Preset 2 dan 3 ×3 masing-masing)
-- [x] **26 Des** Review PR. Selesai 27 Des: PR #8 dan #9 di-approve
+- [x] **26 Des** Review PR. Selesai 27 Des: PR #8 dan #9 di-approve; PR #10 di-approve 28 Des
 - [ ] **26 Des** Baca ulang draf proposal F–G (bergeser; tambahan MCU di B.1 dan GPS di F.3 sudah dimasukkan 27 Des)
 - [ ] **27 Des** Tuning system prompt bersama Dzulqarnain (menunggu loop Gemini)
-- [ ] **27 Des** (pindah dari Array) `lib/format.ts` + unit test; fixtures `staging-pending.json`, `agent-run-latest.json`, `agent-run-failed.json` (angka dari Lampiran A, dites); `vercel.json` (Cron `5 17 * * *` UTC). Branch `feat/ui-format-fixtures`
+- [ ] **27 Des** (pindah dari Array) `lib/format.ts` + unit test; fixtures `staging-pending.json`, `agent-run-latest.json`, `agent-run-failed.json` (angka dari Lampiran A, dites); `vercel.json` (Cron `5 17 * * *` UTC). Branch `feat/ui-format-fixtures`. PR #11 di-approve Array 28 Des; tinggal *update branch* (tertinggal dari `main`) lalu merge
 
 **Dzulqarnain**
-- [ ] **21–23 Des** `lib/schemas.ts` (Zod) dan `lib/calc` + golden tests hijau (seluruh baris Lampiran A.1–A.4) → **CP-1**
-- [ ] **22 Des** Spike SSE + Gemini dengan loop dummy (T-03)
-- [ ] **23–25 Des** Migrasi 7 tabel, trigger audit (UPDATE/DELETE per baris + TRUNCATE), pencabutan privilege tulis, 4 RPC; memuat `seed.sql` dari Sahl
+- [x] **21–23 Des** `lib/schemas.ts` (Zod) dan `lib/calc` + golden tests hijau (seluruh baris Lampiran A.1–A.4) → **CP-1**. Selesai 28 Des: PR #8 dan #10 di-merge
+- [ ] **22 Des** Spike SSE + Gemini dengan loop dummy (T-03). Branch `feat/agent-sse-spike` di-push 29 Des, belum ada PR
+- [x] **23–25 Des** Migrasi 7 tabel, trigger audit (UPDATE/DELETE per baris + TRUNCATE), pencabutan privilege tulis, 4 RPC; memuat `seed.sql` dari Sahl. Selesai 28 Des: PR #9 di-merge
 - [ ] **25 Des** `evaluate_route_options` + fungsi evaluasi dan pembuat staging bersama di `lib/agent/` (dipakai jalur agen **dan** fallback) → **CP-2**
 - [ ] **26–27 Des** Loop Gemini (`temperature: 0`, ≤ 6 putaran, timeout 50 dtk) + SSE; `agent_runs` (trace ditulis per event), `simulations`; `create_staging_rate_proposal` dengan validasi `simulation_id`, pilihan tepat satu kali per rute, dan validator Sahl; lock simulasi (`409 SIMULATION_IN_PROGRESS`, kedaluwarsa 90 dtk)
 - [ ] **27 Des** Uji penuh SSE + Gemini di Preview (T-03) → **CP-3**
@@ -111,6 +121,7 @@
 > **27 Des:** `lib/format.ts`, fixtures staging dan run agen, dan `vercel.json` pindah ke Sahl supaya Array fokus ke UI.
 
 - [x] **20–21 Des** Skeleton Next.js (PR) dan `fixtures/*.json` sesuai PRD Bagian 9.5. Selesai: PR #6 di-merge 25 Des (deploy Vercel pindah ke Sahl, T-12)
+- [x] **28 Des** Review PR #11 (`lib/format.ts`, fixtures, `vercel.json`). Selesai: di-approve 28 Des
 - [ ] **22 Des** Spike SSE bersama Dzulqarnain; mulai KPI dan tabel rute (T-06 pindah ke Sahl)
 - [ ] **22–23 Des** KPI, tabel rute, panel skenario di atas fixtures (`lib/format.ts` pindah ke Sahl, 27 Des)
 - [ ] **24 Des** Approval Gate + kurva laba (memakai `lib/calc` dari Dzulqarnain, tersedia 23 Des)
