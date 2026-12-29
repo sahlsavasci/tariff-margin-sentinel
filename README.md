@@ -59,7 +59,7 @@ Sentinel prepares per-route rate proposals from a natural-language cost scenario
 | Calculation | Pure TypeScript module `lib/calc/` | One formula source for server and client Adjust preview |
 | Validation and tests | Zod, Vitest | Golden tests cover every value in PRD Appendix A |
 | Database | Supabase PostgreSQL + `plpgsql` RPC | Money as `BIGINT`, percents as integer basis points, RLS enabled |
-| AI agent | Gemini API via `@google/genai`, manual loop, `temperature: 0` | Model pinned via `GEMINI_MODEL` |
+| AI agent | OpenRouter (OpenAI-compatible Chat Completions), manual loop, `temperature: 0` | Provider dipilih lewat `AI_PROVIDER`; model pinned via `OPENROUTER_MODEL` |
 | Streaming | Route handler + Server-Sent Events | Events also persisted to `agent_runs.trace` |
 | Hosting | Vercel + Vercel Cron | `maxDuration` of 60 s for simulate |
 
@@ -69,12 +69,12 @@ Sentinel prepares per-route rate proposals from a natural-language cost scenario
 flowchart LR
     M[Manager] -->|natural-language instruction| UI[Next.js UI]
     UI -->|SSE| SIM["/api/agent/simulate"]
-    SIM --> G[Gemini loop]
+    SIM --> G[OpenRouter LLM loop]
     G -->|tool 1| T1[get_route_cost_data]
     G -->|tool 2| T2[evaluate_route_options]
     G -->|tool 3| T3[create_staging_rate_proposal]
     T2 --> CALC[lib/calc deterministic]
-    UI -.->|Gemini fails| FB["/api/agent/fallback"]
+    UI -.->|model fails| FB["/api/agent/fallback"]
     FB --> CALC
     T1 & T2 & T3 --> DB[(Supabase Postgres)]
     SIM -.->|trace per event| RUNS[(agent_runs)]
@@ -93,7 +93,7 @@ Flow: instruction → agent plan → 3 tool calls → staging (`PENDING_APPROVAL
 
 - **Node.js** 22 (see `.nvmrc`) and **npm**
 - A **Supabase** project (the free tier is sufficient)
-- A **Google Gemini API key**
+- An **OpenRouter API key** and a tool-calling model slug (e.g. `google/gemini-2.5-flash` or `openai/gpt-4o-mini`)
 - A **Vercel** account (only for deployment)
 - Optional: Supabase CLI for applying migrations from the terminal
 
@@ -105,8 +105,12 @@ Copy `.env.example` to `.env.local` and fill in your own values. **Never commit 
 
 | Variable | Purpose |
 | :--- | :--- |
-| `GEMINI_API_KEY` | Gemini API credential |
-| `GEMINI_MODEL` | Pinned Gemini model ID (stable Flash family); default `gemini-3.6-flash` |
+| `AI_PROVIDER` | LLM provider for the agent loop; currently `openrouter` (default) |
+| `OPENROUTER_API_KEY` | OpenRouter API credential (server only) |
+| `OPENROUTER_MODEL` | Pinned OpenRouter model slug, e.g. `google/gemini-2.5-flash` |
+| `OPENROUTER_BASE_URL` | Optional OpenRouter API base URL; default `https://openrouter.ai/api/v1` |
+| `GEMINI_API_KEY` | Reserved for the PRD Gemini provider; not used by the current OpenRouter path |
+| `GEMINI_MODEL` | Reserved for the PRD Gemini provider; default `gemini-3.6-flash` |
 | `SUPABASE_URL` | Supabase project URL |
 | `SUPABASE_SERVICE_ROLE_KEY` | Supabase service-role key (server only) |
 | `CRON_SECRET` | Shared secret for `/api/cron/daily` |
@@ -143,7 +147,7 @@ npm run dev
 
 ```bash
 npm test                              # Vitest, including golden tests for lib/calc
-npx tsx scripts/agent-eval.ts         # agent evaluation (needs GEMINI_API_KEY)
+npx tsx scripts/agent-eval.ts         # agent evaluation (needs OPENROUTER_API_KEY + OPENROUTER_MODEL)
 ```
 
 **Deploy to Vercel**
@@ -223,6 +227,7 @@ All reference values are verified in `docs/PRD.md` Appendix A and enforced by go
 | [`docs/PRD.md`](docs/PRD.md) | Formulas, schema, API contracts, acceptance criteria, golden values |
 | [`docs/PROJECT_CONTEXT.md`](docs/PROJECT_CONTEXT.md) | Business context, rules, demo script, Q&A prep |
 | [`docs/GIT_WORKFLOW.md`](docs/GIT_WORKFLOW.md) | Branching, commit, PR, and review rules (Indonesian) |
+| [`docs/DB_SERVER.md`](docs/DB_SERVER.md) | Server Supabase client exports, `agent_runs` trace helpers, CP-2 handoff |
 | [`AGENTS.md`](AGENTS.md) | Guardrails for AI coding assistants |
 | [`TASKS.md`](TASKS.md) | Active team task list (Indonesian) |
 
