@@ -59,6 +59,7 @@ Only these three tools may be declared to Gemini:
 - Must contain **no numbers**. Validation (`agent_note`): strip `RT-\d{2}` tokens and option names, then reject any digit, `%`, or whole word matching `/\b(persen|persentase|rupiah|rp|ribu|ribuan|juta|jutaan|miliar)\b/i`. Length 20–400 chars (`summary_note`: 20–600).
 - Match **whole words only.** Substring matching wrongly rejects ordinary words such as "berpotensi" and "terpaksa".
 - On failure: return the error to the agent once. If it fails again, replace with a neutral sentence and set `agent_note_rejected = true`.
+- `summary_note` on failure: return the error to the agent once. If it fails again, drop it. `executive_summary` becomes the server template only; no neutral sentence and no new column. Log a `summary_note_rejected` event in `agent_runs.trace`.
 - Rationale = server template (contains all numbers) + `agent_note` (narrative only).
 
 ### 3.3 Prompt-injection posture
@@ -141,12 +142,12 @@ Do not modify formulas, the default policy, risk-flag conditions, or churn param
   agent/                        # Dzulqarnain: loop, tools, system-prompt.ts, shared evaluate + staging builders
     validate-note.ts            # Sahl: agent_note validator + unit tests
   db/                           # Dzulqarnain: server-only Supabase client
-  format.ts                     # Array: Rupiah and percent formatting (id-ID)
+  format.ts                     # Sahl (moved from Array, 27 Dec): Rupiah and percent formatting (id-ID)
 /supabase
   migrations/                   # Dzulqarnain: tables, triggers, RPCs
   seed.sql                      # Sahl: values from PRD Section 10
 /scripts/agent-eval.ts          # Sahl and Dzulqarnain
-/fixtures/*.json                # Array: example responses matching the PRD
+/fixtures/*.json                # Array (routes.json), Sahl (staging, agent runs): example responses matching the PRD
 /docs
   PRD.md · PROJECT_CONTEXT.md · GIT_WORKFLOW.md
 /.github
