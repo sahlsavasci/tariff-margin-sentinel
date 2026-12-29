@@ -3,12 +3,25 @@
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { formatInteger } from "@/lib/format";
+import { ManagerInstructionSchema } from "@/lib/schemas";
 import { PRESETS } from "./presets";
 
-const MAX_LENGTH = 500; // PRD 4.1
+// Batas panjang dan pesannya milik lib/schemas.ts, tidak ditulis ulang di sini.
+const MAX_LENGTH = ManagerInstructionSchema.maxLength!;
+
+export function instructionError(text: string): string | null {
+  const result = ManagerInstructionSchema.safeParse(text);
+  return result.success ? null : result.error.issues[0].message;
+}
 
 export function ScenarioPanel() {
   const [instruction, setInstruction] = useState("");
+  const [error, setError] = useState<string | null>(null);
+
+  const change = (text: string) => {
+    setInstruction(text);
+    setError(null);
+  };
 
   return (
     <div className="space-y-3">
@@ -19,7 +32,7 @@ export function ScenarioPanel() {
             variant="outline"
             className="aria-pressed:border-[#2B4C7E] aria-pressed:bg-[#2B4C7E] aria-pressed:text-white"
             aria-pressed={instruction === preset.instruction}
-            onClick={() => setInstruction(preset.instruction)}
+            onClick={() => change(preset.instruction)}
           >
             {preset.label}
           </Button>
@@ -35,10 +48,18 @@ export function ScenarioPanel() {
           rows={3}
           maxLength={MAX_LENGTH}
           value={instruction}
-          onChange={(event) => setInstruction(event.target.value)}
-          aria-describedby="jumlah-karakter"
-          className="mt-1 block w-full rounded-md border border-[#64748B] bg-white p-2 text-base outline-none focus-visible:border-[#2B4C7E] focus-visible:ring-3 focus-visible:ring-[#2B4C7E]/30 sm:text-sm"
+          onChange={(event) => change(event.target.value)}
+          // Kolom kosong sudah punya petunjuk sendiri, jadi tidak dianggap salah.
+          onBlur={() => setError(instruction === "" ? null : instructionError(instruction))}
+          aria-invalid={error !== null}
+          aria-describedby={error ? "galat-instruksi jumlah-karakter" : "jumlah-karakter"}
+          className="mt-1 block w-full rounded-md border border-[#64748B] bg-white p-2 text-base outline-none focus-visible:border-[#2B4C7E] focus-visible:ring-3 focus-visible:ring-[#2B4C7E]/30 aria-invalid:border-[#B91C1C] sm:text-sm"
         />
+        {error && (
+          <p id="galat-instruksi" role="alert" className="mt-1 text-sm text-[#B91C1C]">
+            {error}
+          </p>
+        )}
         <p id="jumlah-karakter" className="mt-1 text-right text-xs text-[#475569] tabular-nums">
           {formatInteger(instruction.length)}/{formatInteger(MAX_LENGTH)}
         </p>
