@@ -103,3 +103,8 @@ export function formatDateTime(iso: string): string {
 export function formatDurationMs(ms: number): string {
   return `${fixed(1).format(ms / 1000)} dtk`;
 }
+
+/** Bilangan bulat biasa (jumlah rute, langkah, karakter): `1250` → `1.250`. */
+export function formatInteger(n: number): string {
+  return integerFormat.format(n);
+}
