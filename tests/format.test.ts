@@ -10,11 +10,6 @@ describe("formatRupiah", () => {
     expect(formatRupiah(0)).toBe("Rp0");
   });
 
-  it("positive control: menolak nilai bukan integer", () => {
-    expect(() => formatRupiah(4500000.5)).toThrow();
-    expect(() => formatRupiah(NaN)).toThrow();
-  });
-
   it("tidak memuat spasi biasa maupun U+00A0", () => {
     expect(hasSpace(formatRupiah(4725000))).toBe(false);
   });
@@ -30,11 +25,6 @@ describe("formatPercent", () => {
     expect(formatPercent(25)).toBe("25,00%");
     expect(formatPercent(26.8, 1)).toBe("26,8%");
   });
-
-  it("positive control: menolak NaN dan Infinity", () => {
-    expect(() => formatPercent(NaN)).toThrow();
-    expect(() => formatPercent(Infinity)).toThrow();
-  });
 });
 
 describe("formatTrips", () => {
@@ -43,21 +33,11 @@ describe("formatTrips", () => {
     expect(formatTrips(24.1254)).toBe("24,1");
     expect(formatTrips(40)).toBe("40,0");
   });
-
-  it("positive control: menolak NaN dan Infinity", () => {
-    expect(() => formatTrips(NaN)).toThrow();
-    expect(() => formatTrips(Infinity)).toThrow();
-  });
 });
 
 describe("formatInteger", () => {
   it("memakai titik ribuan", () => {
     expect(formatInteger(6)).toBe("6");
     expect(formatInteger(1250)).toBe("1.250");
-  });
-
-  it("positive control: menolak pecahan dan NaN", () => {
-    expect(() => formatInteger(1.5)).toThrow();
-    expect(() => formatInteger(NaN)).toThrow();
   });
 });

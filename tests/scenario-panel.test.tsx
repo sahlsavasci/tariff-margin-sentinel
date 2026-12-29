@@ -1,6 +1,8 @@
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
-import { ScenarioPanel } from "@/components/dashboard/scenario-panel";
+import { PRESETS } from "@/components/dashboard/presets";
+import { instructionError, ScenarioPanel } from "@/components/dashboard/scenario-panel";
+import { ManagerInstructionSchema } from "@/lib/schemas";
 
 const html = renderToStaticMarkup(<ScenarioPanel />);
 const buttons = html.match(/<button[^>]*>[^<]*/g) ?? [];
@@ -9,9 +11,11 @@ const button = (label: string) => buttons.find((b) => b.endsWith(`>${label}`));
 const isDisabled = (tag: string | undefined) => / disabled=""/.test(tag ?? "");
 
 describe("ScenarioPanel sebelum diisi", () => {
-  it("textarea dibatasi 500 karakter dan penghitung mulai dari nol", () => {
-    expect(html).toMatch(/<textarea[^>]* maxlength="500"/i);
-    expect(html).toContain("0/500");
+  it("batas textarea dan penghitung mengikuti skema", () => {
+    const max = ManagerInstructionSchema.maxLength;
+    expect(max).toBeGreaterThan(0);
+    expect(html.match(/<textarea[^>]* maxlength="(\d+)"/i)?.[1]).toBe(String(max));
+    expect(html).toContain(`>0/${max}<`);
     expect(html).toContain("Belum ada simulasi, pilih preset");
   });
 
@@ -24,5 +28,15 @@ describe("ScenarioPanel sebelum diisi", () => {
 
   it("tombol Jalankan Simulasi nonaktif", () => {
     expect(isDisabled(button("Jalankan Simulasi"))).toBe(true);
+  });
+});
+
+describe("validasi instruksi", () => {
+  it("menolak instruksi terlalu pendek dengan pesan dari skema", () => {
+    expect(instructionError("pendek")).toBe("Instruksi minimal 10 karakter.");
+  });
+
+  it("positive control: Preset 1 lolos", () => {
+    expect(instructionError(PRESETS[0].instruction)).toBeNull();
   });
 });
