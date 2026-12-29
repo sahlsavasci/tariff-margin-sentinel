@@ -106,7 +106,7 @@
 - [x] **26 Des** Review PR. Selesai 27 Des: PR #8 dan #9 di-approve; PR #10 di-approve 28 Des
 - [ ] **26 Des** Baca ulang draf proposal F–G (bergeser; tambahan MCU di B.1 dan GPS di F.3 sudah dimasukkan 27 Des)
 - [ ] **27 Des** Tuning system prompt bersama Dzulqarnain (menunggu loop Gemini)
-- [ ] **27 Des** (pindah dari Array) `lib/format.ts` + unit test; fixtures `staging-pending.json`, `agent-run-latest.json`, `agent-run-failed.json` (angka dari Lampiran A, dites); `vercel.json` (Cron `5 17 * * *` UTC). Branch `feat/ui-format-fixtures`. PR #11 di-approve Array 28 Des; tinggal *update branch* (tertinggal dari `main`) lalu merge
+- [x] **27 Des** (pindah dari Array) `lib/format.ts` + unit test; fixtures `staging-pending.json`, `agent-run-latest.json`, `agent-run-failed.json` (angka dari Lampiran A, dites); `vercel.json` (Cron `5 17 * * *` UTC). Branch `feat/ui-format-fixtures`. Selesai 29 Des: PR #11 di-approve Array dan di-merge
 
 **Dzulqarnain**
 - [x] **21–23 Des** `lib/schemas.ts` (Zod) dan `lib/calc` + golden tests hijau (seluruh baris Lampiran A.1–A.4) → **CP-1**. Selesai 28 Des: PR #8 dan #10 di-merge
