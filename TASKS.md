@@ -172,7 +172,7 @@
 
 ## 5. Bug Bash dan Aset Lomba (30 Des – 3 Jan)
 
-Aturan: hanya perbaikan bug dan pemenuhan acceptance criteria. Ide baru masuk **Setelah Lomba**.
+Aturan setelah CP-4 (2 Jan): hanya perbaikan bug dan pemenuhan acceptance criteria. Ide baru masuk **Setelah Lomba**. Aset lomba boleh dikerjakan sejak 30 Des.
 
 **Sahl**
 - [ ] 3–6 screenshot aplikasi berjalan (keterangan 1 baris)
