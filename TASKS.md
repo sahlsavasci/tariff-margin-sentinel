@@ -32,12 +32,12 @@
 
 ## Status 29 Des: perlu keputusan tim
 
-> Catatan fakta per 29 Des pagi. Butir di bawah **belum diputuskan**; perubahan tanggal titik periksa, rencana pemangkasan, atau tech stack hanya lewat revisi PRD yang disetujui ketiga anggota (Invariant 8).
+> Catatan fakta per 29 Des. Butir di bawah **belum diputuskan** kecuali provider agen; perubahan tanggal titik periksa, rencana pemangkasan, atau tech stack hanya lewat revisi PRD yang disetujui ketiga anggota (Invariant 8).
 
 - **CP-1 tercapai sebagian, terlambat** (28 Des): `lib/schemas.ts` dan `lib/calc` + golden tests sudah di `main` (PR #8, #10); spike SSE belum. **CP-2 sebagian:** migrasi dan RPC sudah di `main` (PR #9), tetapi fungsi evaluasi dan pembuat staging bersama di `lib/agent/` belum ada, jadi jalur deterministik belum jalan di Preview.
 - **CP-3 (27 Des) terlewat**: loop agen dan uji SSE di Preview belum ada. Branch `feat/agent-sse-spike` di-push 29 Des, belum ada PR. **CP-4 (29 Des) belum bisa dijalankan.** Tanggal baru CP-3/CP-4 dan penerapan rencana pemangkasan (Bagian 3) perlu diputuskan.
 - **Tugas UI Array (22–28 Des) belum dimulai.** Syarat di Bagian 2 ("jika UI Array belum siap pada 26 Des, ketiga handler kembali ke Dzulqarnain") sudah terpenuhi; pemindahan perlu dikonfirmasi di grup. Pemilik tampilan di atas fixtures perlu ditetapkan.
-- **Provider agen:** branch `feat/agent-sse-spike` memakai OpenRouter (`AI_PROVIDER`, `OPENROUTER_*`), sedangkan PRD menetapkan Gemini lewat `@google/genai`. Perlu keputusan: revisi PRD (Bagian 4, tech stack, env) atau kode disesuaikan ke PRD.
+- **Provider agen: tetap Gemini** lewat `@google/genai` sesuai PRD Bagian 4 (diputuskan Sahl, 29 Des; tidak perlu revisi PRD). Branch `feat/agent-sse-spike` masih memakai OpenRouter (`AI_PROVIDER`, `OPENROUTER_*`), jadi perlu adapter Gemini sebagai provider loop agen, serta README dan `.env.example` dikembalikan ke Gemini sebelum PR.
 - **Kontrak trace:** `SseEventSchema` di `lib/schemas.ts` disepakati mengikuti bentuk `{ event, data }` PRD 9.5 (29 Des). Event `summary_note_rejected` (PRD 9.2) belum ada di skema; bentuk `data`-nya perlu disepakati.
 
 ---
