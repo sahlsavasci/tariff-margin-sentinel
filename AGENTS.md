@@ -127,11 +127,11 @@ Do not modify formulas, the default policy, risk-flag conditions, or churn param
   api/
     routes/route.ts             # Array
     agent/simulate/route.ts     # Dzulqarnain (SSE)
-    agent/fallback/route.ts     # Array (calls shared functions owned by Dzulqarnain)
+    agent/fallback/route.ts     # Dzulqarnain (moved from Array, 29 Dec; calls shared functions)
     agent-runs/latest/route.ts  # Array
     staging/route.ts            # Array
-    staging/bulk-approve/route.ts       # Array (SQL RPC: Dzulqarnain)
-    staging/[stagingId]/decide/route.ts # Array (SQL RPC: Dzulqarnain)
+    staging/bulk-approve/route.ts       # Sahl (moved from Array, 29 Dec; SQL RPC: Dzulqarnain)
+    staging/[stagingId]/decide/route.ts # Sahl (moved from Array, 29 Dec; SQL RPC: Dzulqarnain)
     audit-logs/route.ts         # Array
     demo/reset/route.ts         # Array
     cron/daily/route.ts         # Array
@@ -178,7 +178,7 @@ Full rules: **`docs/GIT_WORKFLOW.md`** (read it before running any git command).
 - **No direct pushes to `main`.** Every PR: one purpose, ≥ 1 review from another member, green CI (lint, `tsc`, `vitest`), and a Vercel Preview.
 - PRs touching `lib/calc` **must pass `vitest`**. Never change golden values to make a test pass.
 - API contract or schema change: propose in the group chat → PR to `docs/PRD.md` approved by all three members → only then change code (Invariant 8).
-- `TASKS.md` is the only active task list. New feature ideas after 29 Dec (public smoke test) go to its "Setelah Lomba" section unless they are bug fixes or required by acceptance criteria.
+- `TASKS.md` is the only active task list. New feature ideas after 2 Jan (public smoke test, CP-4; originally 29 Dec) go to its "Setelah Lomba" section unless they are bug fixes or required by acceptance criteria.
 - **AI assistants must not run** `git push`, `merge`, `rebase`, `reset --hard`, force-push, tag, or branch deletion unless the user explicitly asks in that message. Prepare the command and let the human run it. Never stage `.env*` files other than `.env.example`.
 
 ---

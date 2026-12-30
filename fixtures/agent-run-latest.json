@@ -1,0 +1,150 @@
+{
+  "run": {
+    "run_id": "7f3c2a10-5b8e-4c1d-9a6f-2e4b8d0c1a01",
+    "batch_id": "BATCH-20261227-101500",
+    "simulation_id": "sim-20261227-101500-demo",
+    "status": "COMPLETED",
+    "agent_mode": "AGENT",
+    "manager_instruction": "Solar naik 20% dan tol naik 15% di semua rute. Pilihkan strategi tarif teraman.",
+    "parsed_cost_shocks": {
+      "fuel_pct": 20,
+      "toll_pct": 15,
+      "driver_maintenance_pct": 0,
+      "other_pct": 0
+    },
+    "route_filter": null,
+    "executive_summary": "Simulasi selesai untuk 6 rute: 2 LOW_RISK (RT-04, RT-06) dan 4 HIGH_RISK (RT-01, RT-02, RT-03, RT-05). Sebagian besar rute dinaikkan hanya sampai batas kontrak karena pemulihan penuh akan memicu pengalihan volume. RT-05 ditahan karena klien sedang membuka tender vendor. Rute berisiko rendah siap disetujui massal.",
+    "error_code": null,
+    "model_name": "gemini-3.6-flash",
+    "tool_calls_count": 3,
+    "duration_ms": 18420,
+    "started_at": "2026-12-27T03:15:00.000Z",
+    "finished_at": "2026-12-27T03:15:18.420Z",
+    "trace": [
+      {
+        "event": "run_started",
+        "data": {
+          "run_id": "7f3c2a10-5b8e-4c1d-9a6f-2e4b8d0c1a01",
+          "batch_id": "BATCH-20261227-101500"
+        }
+      },
+      {
+        "event": "plan",
+        "data": {
+          "text": "1. Ambil data biaya dan konteks klien semua rute.\n2. Ubah instruksi menjadi guncangan biaya: solar dan tol.\n3. Evaluasi tiga opsi tarif per rute.\n4. Baca catatan hubungan klien untuk memutuskan ikuti default atau override.\n5. Simpan usulan ke Approval Gate dan tulis ringkasan."
+        }
+      },
+      {
+        "event": "tool_call",
+        "data": {
+          "step": 1,
+          "tool_name": "get_route_cost_data",
+          "args": {}
+        }
+      },
+      {
+        "event": "tool_result",
+        "data": {
+          "step": 1,
+          "tool_name": "get_route_cost_data",
+          "summary": "6 rute ditemukan (RT-01 s.d. RT-06) beserta biaya aktif dan konteks klien."
+        }
+      },
+      {
+        "event": "tool_call",
+        "data": {
+          "step": 2,
+          "tool_name": "evaluate_route_options",
+          "args": {
+            "cost_shocks": {
+              "fuel_pct": 20,
+              "toll_pct": 15,
+              "driver_maintenance_pct": 0,
+              "other_pct": 0
+            }
+          }
+        }
+      },
+      {
+        "event": "tool_result",
+        "data": {
+          "step": 2,
+          "tool_name": "evaluate_route_options",
+          "summary": "simulation_id sim-20261227-101500-demo: 6 rute dievaluasi. Default FULL_RECOVERY: RT-04, RT-05, RT-06. Default CONTRACT_CAPPED: RT-01, RT-02, RT-03."
+        }
+      },
+      {
+        "event": "tool_call",
+        "data": {
+          "step": 3,
+          "tool_name": "create_staging_rate_proposal",
+          "args": {
+            "simulation_id": "sim-20261227-101500-demo",
+            "selections": [
+              {
+                "route_id": "RT-01",
+                "selected_option": "CONTRACT_CAPPED",
+                "agent_note": "Klien sensitif harga dan rutin membandingkan penawaran vendor lain. Tarif dinaikkan hanya sampai batas kontrak supaya volume tidak berpindah; sampaikan bersama rincian kenaikan biaya solar dan tol."
+              },
+              {
+                "route_id": "RT-02",
+                "selected_option": "CONTRACT_CAPPED",
+                "agent_note": "Tidak ada isu hubungan dengan klien. Kenaikan sampai batas kontrak cukup aman; jelaskan dampak kenaikan solar dan tol pada biaya pengiriman rutin."
+              },
+              {
+                "route_id": "RT-03",
+                "selected_option": "CONTRACT_CAPPED",
+                "agent_note": "Kontrak memuat klausul penyesuaian tarif saat biaya BBM naik dalam batas kontrak, jadi kenaikan ini punya dasar tertulis. Rujuk klausul tersebut saat menyampaikan ke klien."
+              },
+              {
+                "route_id": "RT-04",
+                "selected_option": "FULL_RECOVERY",
+                "agent_note": "Klien terbiasa menerima penyesuaian tarif kecil setiap tahun. Kenaikan ini memulihkan margin minimum tanpa melewati batas kontrak."
+              },
+              {
+                "route_id": "RT-05",
+                "selected_option": "HOLD_CURRENT",
+                "agent_note": "Klien sedang membuka tender vendor dan pengadaan meminta tarif tidak berubah sampai tender selesai. Menahan tarif menjaga peluang memenangkan kontrak berikutnya; ajukan penyesuaian setelah tender diputuskan."
+              },
+              {
+                "route_id": "RT-06",
+                "selected_option": "FULL_RECOVERY",
+                "agent_note": "Distribusi ritel harian tanpa isu hubungan. Kenaikan kecil ini memulihkan margin minimum dan tetap di dalam batas kontrak."
+              }
+            ],
+            "summary_note": "Sebagian besar rute dinaikkan hanya sampai batas kontrak karena pemulihan penuh akan memicu pengalihan volume. RT-05 ditahan karena klien sedang membuka tender vendor. Rute berisiko rendah siap disetujui massal."
+          }
+        }
+      },
+      {
+        "event": "tool_result",
+        "data": {
+          "step": 3,
+          "tool_name": "create_staging_rate_proposal",
+          "summary": "6 staging tersimpan: 2 LOW_RISK, 4 HIGH_RISK. RT-05 override ke HOLD_CURRENT."
+        }
+      },
+      {
+        "event": "staging_created",
+        "data": {
+          "simulation_id": "sim-20261227-101500-demo",
+          "low_risk_count": 2,
+          "high_risk_count": 4
+        }
+      },
+      {
+        "event": "summary",
+        "data": {
+          "executive_summary": "Simulasi selesai untuk 6 rute: 2 LOW_RISK (RT-04, RT-06) dan 4 HIGH_RISK (RT-01, RT-02, RT-03, RT-05). Sebagian besar rute dinaikkan hanya sampai batas kontrak karena pemulihan penuh akan memicu pengalihan volume. RT-05 ditahan karena klien sedang membuka tender vendor. Rute berisiko rendah siap disetujui massal."
+        }
+      },
+      {
+        "event": "run_completed",
+        "data": {
+          "run_id": "7f3c2a10-5b8e-4c1d-9a6f-2e4b8d0c1a01",
+          "duration_ms": 18420
+        }
+      }
+    ]
+  }
+}

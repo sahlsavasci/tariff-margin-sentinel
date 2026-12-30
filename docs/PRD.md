@@ -3,7 +3,7 @@
 ## Tariff & Margin Sentinel: Cost-Shock Rate Simulation & Margin Protection Agent
 
 **Versi Dokumen:** 1.8 (Idea Lock Final: Kebijakan Default Deterministik + Override Agen Berbasis Konteks Klien; pemerataan tugas)\
-**Tanggal Pembaruan:** 27 Desember 2026\
+**Tanggal Pembaruan:** 29 Desember 2026\
 **Target Kompetisi:** Tech League 2026, Software Development (*Agentic Era: Human-AI Collaboration in the Digital Economy*)\
 **Tenggat Unggah Preliminary:** 6 Januari 2027, 23.59 WIB (target tim: **5 Januari 2027**)\
 **Masa Aktif Wajib Live Deployment:** minimal hingga 19 Januari 2027, 23.59 WIB\
@@ -13,9 +13,9 @@
 
 | Anggota | Peran | Kepemilikan Utama |
 | :--- | :--- | :--- |
-| **Sahl** | Product Lead, Business Logic, Dokumentasi & Video Demo | PRD, golden values, `seed.sql`, validator `agent_note` + unit test, system prompt (bersama Dzulqarnain), agent eval, proposal, poster, surat orisinalitas, video, pemilik proyek Vercel (impor, env, Cron dan deploy di dasbor), `lib/format.ts`, fixtures staging dan run agen, `vercel.json` |
-| **Dzulqarnain** | AI Agent & Core Backend Engineer | Skema Supabase + RPC (SQL), modul kalkulasi, loop Gemini + SSE, tool agen, fungsi evaluasi dan pembuat staging bersama, endpoint simulate |
-| **Array** | Frontend, Supporting API & Live Deployment Engineer | UI Next.js, kurva Recharts, endpoint routes/staging/audit/reset/cron, handler decide/bulk-approve/fallback, rate limit wiring |
+| **Sahl** | Product Lead, Business Logic, Dokumentasi & Video Demo | PRD, golden values, `seed.sql`, validator `agent_note` + unit test, system prompt (bersama Dzulqarnain), agent eval, proposal, poster, surat orisinalitas, video, pemilik proyek Vercel (impor, env, Cron dan deploy di dasbor), `lib/format.ts`, fixtures staging dan run agen, `vercel.json`, handler decide/bulk-approve (29 Des) |
+| **Dzulqarnain** | AI Agent & Core Backend Engineer | Skema Supabase + RPC (SQL), modul kalkulasi, loop Gemini + SSE, tool agen, fungsi evaluasi dan pembuat staging bersama, endpoint simulate, handler fallback (29 Des) |
+| **Array** | Frontend, Supporting API & Live Deployment Engineer | UI Next.js, kurva Recharts, endpoint routes/staging/audit/reset/cron, rate limit wiring |
 
 ### Ringkasan Perubahan v1.7 → v1.8 (20 Desember 2026)
 
@@ -45,6 +45,15 @@
 | Area | Perubahan | Alasan |
 | :--- | :--- | :--- |
 | Pemindahan tugas | `lib/format.ts`, fixtures staging dan run agen (`fixtures/staging-pending.json`, `agent-run-latest.json`, `agent-run-failed.json`), dan `vercel.json` (Cron) pindah dari Array ke Sahl. Diumumkan Sahl di grup, 27 Des. Rumus, skema, dan kontrak JSON tidak berubah | Array terhambat; tugas kecil yang tidak bergantung pada backend dipindah supaya Array fokus ke UI |
+
+**Pembaruan 29 Desember 2026 (tanpa naik versi):**
+
+| Area | Perubahan | Alasan |
+| :--- | :--- | :--- |
+| Jadwal | Titik periksa digeser: CP-2 **30 Des** (semula 25 Des), CP-3 **31 Des** (semula 27 Des), CP-4 smoke test publik **2 Jan** (semula 29 Des). Rekam video 3 Jan, unggah 5 Jan, dan freeze 6 Jan 23.59 WIB tetap. Ide fitur baru setelah CP-4 masuk "Setelah Lomba". Dideklarasikan Sahl di grup, 29 Des | CP-3 terlewat; fungsi bersama dan loop agen belum siap |
+| Pemilik handler | Syarat Bagian 14 terpenuhi (UI Array belum siap 26 Des). `decide` dan `bulk-approve` pindah ke **Sahl** (review Dzulqarnain untuk pemakaian RPC); `agent/fallback` pindah ke **Dzulqarnain** karena memakai fungsi evaluasi dan pembuat staging bersama miliknya. Menggantikan ketentuan "ketiga handler kembali ke Dzulqarnain". Dideklarasikan Sahl, 29 Des. Aturan handler tipis, rumus, skema, dan kontrak JSON tidak berubah | Mengurangi beban Dzulqarnain di jalur kritis agen |
+| Provider agen | Tetap Gemini lewat `@google/genai` sesuai Bagian 4; usulan OpenRouter di branch spike tidak dipakai. Diputuskan Sahl, 29 Des | Mengikuti PRD; tidak ada perubahan tech stack |
+| Rencana pemangkasan | Belum berlaku. Diajukan untuk diputuskan bersama bila CP-3 masih terlewat pada 31 Des | Pemangkasan hanya lewat revisi PRD yang disetujui tiga anggota |
 
 ### Ringkasan Perubahan v1.6 → v1.7 (tinjauan 19 Desember 2026)
 
@@ -108,7 +117,7 @@ Aplikasi web berbasis agen AI yang menerima instruksi skenario biaya dalam bahas
 | M3 | Anti-bypass | 0 jalur bagi agen untuk mengubah `routes` atau mengesahkan staging | Review kode: tool declarations hanya 3 tool |
 | M4 | Kecepatan evaluasi | 6 rute dievaluasi ≤ 30 detik end-to-end | p95 durasi di `agent_runs` dari 10 run baseline |
 | M5 | Dampak bisnis (untuk proposal) | Bandingkan waktu evaluasi Sentinel vs. hitung manual di spreadsheet | Diukur 1x oleh Sahl, dicatat di proposal |
-| M6 | Kesiapan publik | Aplikasi hidup tanpa login sampai 19 Jan 2027, tahan spam | Rate limit + cron keep-alive + smoke test 29 Des |
+| M6 | Kesiapan publik | Aplikasi hidup tanpa login sampai 19 Jan 2027, tahan spam | Rate limit + cron keep-alive + smoke test 2 Jan (semula 29 Des) |
 | M7 | Ketahanan agen | 3 dari 3 kasus uji tambahan lolos | Skrip agent eval, kasus tambahan (Bagian 10.3) |
 
 ---
@@ -536,11 +545,11 @@ BATASAN:
 | :--- | :--- | :--- |
 | `GET /api/routes` | Array | KPI + daftar rute (termasuk konteks klien) |
 | `POST /api/agent/simulate` | Dzulqarnain | Jalankan agen, response SSE |
-| `POST /api/agent/fallback` | Array (memanggil fungsi evaluasi + pembuat staging milik Dzulqarnain) | Mode fallback preset baseline |
+| `POST /api/agent/fallback` | Dzulqarnain (dari Array, 29 Des; memanggil fungsi evaluasi + pembuat staging bersama) | Mode fallback preset baseline |
 | `GET /api/agent-runs/latest` | Array | Trace + ringkasan run terakhir; dipakai juga untuk pemulihan setelah SSE putus |
 | `GET /api/staging?status=PENDING_APPROVAL` | Array | Staging aktif untuk Approval Gate |
-| `POST /api/staging/bulk-approve` | Array (RPC SQL: Dzulqarnain) | `{ batch_id, decision_maker, decision_notes? }` |
-| `POST /api/staging/[stagingId]/decide` | Array (RPC SQL: Dzulqarnain) | Keputusan individual |
+| `POST /api/staging/bulk-approve` | Sahl (dari Array, 29 Des; RPC SQL: Dzulqarnain) | `{ batch_id, decision_maker, decision_notes? }` |
+| `POST /api/staging/[stagingId]/decide` | Sahl (dari Array, 29 Des; RPC SQL: Dzulqarnain) | Keputusan individual |
 | `GET /api/audit-logs` | Array | Riwayat keputusan, terbaru di atas |
 | `POST /api/demo/reset` | Array | Panggil RPC `reset_demo` |
 | `GET /api/cron/daily` | Array | Keep-alive + reset, wajib header `CRON_SECRET` |
@@ -761,6 +770,8 @@ Cara menjalankan: `npx tsx scripts/agent-eval.ts --base-url <URL lokal atau Prev
 
 > **Status per 20 Des 2026:** belum ada pekerjaan yang dimulai, sehingga jadwal awal 12–19 Des tidak berjalan. Jadwal di bawah menggantikannya. Prinsip urutan: (1) **jalur deterministik lebih dulu** (`lib/calc` → migrasi dan RPC → evaluasi → staging → keputusan), karena itu juga menjadi mode fallback dan fondasi demo; (2) loop Gemini dibangun di atasnya; (3) UI dibangun di atas fixtures sejak hari pertama. Detail per orang ada di `TASKS.md` Bagian 2.
 
+> **Pembaruan 29 Des 2026:** titik periksa digeser (CP-2 30 Des, CP-3 31 Des, CP-4 2 Jan) dan pemilik handler berubah (lihat "Pembaruan 29 Desember 2026" di awal dokumen). Tabel harian di bawah adalah rencana awal; status terkini ada di `TASKS.md`.
+
 | Tanggal | Sahl | Dzulqarnain | Array |
 | :--- | :--- | :--- | :--- |
 | **20 Des** | Persetujuan PRD v1.8 + Context v1.4 + pemerataan (T-01); commit inisialisasi repo, collaborator, ruleset (T-05) | Proyek Supabase dev; kunci Gemini; putuskan `GEMINI_MODEL`; undang anggota | Skeleton Next.js (PR) |
@@ -778,9 +789,9 @@ Cara menjalankan: `npx tsx scripts/agent-eval.ts --base-url <URL lokal atau Prev
 | **4–5 Jan** | QA tautan dan penamaan berkas; **unggah 5 Jan** | QA | QA |
 | **6 Jan 23.59** | **Code freeze** | | |
 
-**Titik periksa:** CP-1 (23 Des): skeleton live di Vercel dan golden tests hijau. CP-2 (25 Des): migrasi dan RPC di Supabase dev dan jalur deterministik berjalan di Preview tanpa Gemini. CP-3 (27 Des): agen end-to-end di Preview. CP-4 (29 Des): smoke test publik lulus. Bila sebuah titik periksa terlewat, `TASKS.md` Bagian 3 memuat rencana pemangkasan bertahap; **pemangkasan ruang lingkup hanya berlaku setelah revisi PRD yang disetujui tiga anggota**.
+**Titik periksa:** CP-1 (23 Des): skeleton live di Vercel dan golden tests hijau. CP-2 (30 Des, semula 25 Des): migrasi dan RPC di Supabase dev dan jalur deterministik berjalan di Preview tanpa Gemini. CP-3 (31 Des, semula 27 Des): agen end-to-end di Preview. CP-4 (2 Jan, semula 29 Des): smoke test publik lulus. Bila sebuah titik periksa terlewat, `TASKS.md` Bagian 3 memuat rencana pemangkasan bertahap; **pemangkasan ruang lingkup hanya berlaku setelah revisi PRD yang disetujui tiga anggota**.
 
-**Pemerataan:** bila UI Array belum siap pada 26 Des, handler decide/bulk-approve/fallback kembali ke Dzulqarnain.
+**Pemerataan:** bila UI Array belum siap pada 26 Des, handler decide/bulk-approve/fallback kembali ke Dzulqarnain. Diterapkan 29 Des dengan penyesuaian: decide dan bulk-approve ke Sahl, fallback ke Dzulqarnain.
 
 **Vercel:** Proyek Vercel dimiliki Sahl sebagai pemilik repo, karena paket Vercel Hobby tidak bisa mengundang anggota dan impor hanya bisa dari pemilik repo (disetujui tiga anggota, 25 Des 2026). Nilai rahasia dikirim ke Sahl lewat pengelola kata sandi, lalu Sahl mengisinya di Vercel. Risiko: Hobby dapat memblokir deploy dari commit anggota selain pemilik; diuji pada PR pertama setelah impor. Bila diblokir, opsinya percobaan Pro 14 hari (cek dampaknya terhadap masa aktif sampai 19 Jan) atau deploy lewat GitHub Actions.
 

@@ -1,0 +1,421 @@
+{
+  "items": [
+    {
+      "staging_id": "5d0e8f2a-3c71-4b9e-8a52-0c6f1e9b7001",
+      "batch_id": "BATCH-20261227-101500",
+      "simulation_id": "sim-20261227-101500-demo",
+      "route_id": "RT-01",
+      "cost_shocks": {
+        "fuel_pct": 20,
+        "toll_pct": 15,
+        "driver_maintenance_pct": 0,
+        "other_pct": 0
+      },
+      "default_option": "CONTRACT_CAPPED",
+      "selected_option": "CONTRACT_CAPPED",
+      "is_agent_override": false,
+      "evaluated_options": [
+        {
+          "option": "FULL_RECOVERY",
+          "rate": 4824000,
+          "rate_change_bp": 720,
+          "margin_bp": 2501,
+          "projected_trips": 24.1254,
+          "monthly_gross_profit": 29107343,
+          "risk_reasons": [
+            "EXCEEDS_CONTRACT_CAP",
+            "RATE_CHANGE_EXCEEDS_5_PCT",
+            "PROFIT_WORSE_THAN_NO_ACTION"
+          ]
+        },
+        {
+          "option": "CONTRACT_CAPPED",
+          "rate": 4725000,
+          "rate_change_bp": 500,
+          "margin_bp": 2344,
+          "projected_trips": 38.4,
+          "monthly_gross_profit": 42528000,
+          "risk_reasons": [
+            "BELOW_MIN_MARGIN_TARGET"
+          ]
+        },
+        {
+          "option": "HOLD_CURRENT",
+          "rate": 4500000,
+          "rate_change_bp": 0,
+          "margin_bp": 1961,
+          "projected_trips": 40,
+          "monthly_gross_profit": 35300000,
+          "risk_reasons": [
+            "BELOW_MIN_MARGIN_TARGET"
+          ]
+        }
+      ],
+      "old_rate": 4500000,
+      "projected_cost_per_trip": 3617500,
+      "proposed_rate": 4725000,
+      "stressed_margin_pct": 19.61,
+      "proposed_margin_pct": 23.44,
+      "rate_change_pct": 5,
+      "baseline_monthly_trips": 40,
+      "projected_monthly_trips": 38.4,
+      "baseline_monthly_gross_profit": 50000000,
+      "stressed_monthly_gross_profit": 35300000,
+      "projected_monthly_gross_profit": 42528000,
+      "risk_level": "HIGH_RISK",
+      "risk_reasons": [
+        "BELOW_MIN_MARGIN_TARGET"
+      ],
+      "rationale_template": "Rekomendasi CONTRACT_CAPPED: tarif Rp4.725.000 (+5,00%). Margin 23,44% (target 25,00%). Proyeksi 38,4 trip/bulan, laba kotor Rp42.528.000/bulan, dibanding Rp35.300.000 bila tarif ditahan. FULL_RECOVERY (Rp4.824.000, +7,20%) melewati batas kontrak 5,00% dan menurunkan laba menjadi Rp29.107.343/bulan.",
+      "agent_note": "Klien sensitif harga dan rutin membandingkan penawaran vendor lain. Tarif dinaikkan hanya sampai batas kontrak supaya volume tidak berpindah; sampaikan bersama rincian kenaikan biaya solar dan tol.",
+      "agent_note_rejected": false,
+      "status": "PENDING_APPROVAL",
+      "created_at": "2026-12-27T03:15:17.900Z",
+      "resolved_at": null
+    },
+    {
+      "staging_id": "5d0e8f2a-3c71-4b9e-8a52-0c6f1e9b7002",
+      "batch_id": "BATCH-20261227-101500",
+      "simulation_id": "sim-20261227-101500-demo",
+      "route_id": "RT-02",
+      "cost_shocks": {
+        "fuel_pct": 20,
+        "toll_pct": 15,
+        "driver_maintenance_pct": 0,
+        "other_pct": 0
+      },
+      "default_option": "CONTRACT_CAPPED",
+      "selected_option": "CONTRACT_CAPPED",
+      "is_agent_override": false,
+      "evaluated_options": [
+        {
+          "option": "FULL_RECOVERY",
+          "rate": 2978000,
+          "rate_change_bp": 636,
+          "margin_bp": 2401,
+          "projected_trips": 38.0665,
+          "monthly_gross_profit": 27217544,
+          "risk_reasons": [
+            "EXCEEDS_CONTRACT_CAP",
+            "RATE_CHANGE_EXCEEDS_5_PCT",
+            "PROFIT_WORSE_THAN_NO_ACTION"
+          ]
+        },
+        {
+          "option": "CONTRACT_CAPPED",
+          "rate": 2940000,
+          "rate_change_bp": 500,
+          "margin_bp": 2303,
+          "projected_trips": 56.7,
+          "monthly_gross_profit": 38385900,
+          "risk_reasons": [
+            "BELOW_MIN_MARGIN_TARGET"
+          ]
+        },
+        {
+          "option": "HOLD_CURRENT",
+          "rate": 2800000,
+          "rate_change_bp": 0,
+          "margin_bp": 1918,
+          "projected_trips": 60,
+          "monthly_gross_profit": 32220000,
+          "risk_reasons": [
+            "BELOW_MIN_MARGIN_TARGET"
+          ]
+        }
+      ],
+      "old_rate": 2800000,
+      "projected_cost_per_trip": 2263000,
+      "proposed_rate": 2940000,
+      "stressed_margin_pct": 19.18,
+      "proposed_margin_pct": 23.03,
+      "rate_change_pct": 5,
+      "baseline_monthly_trips": 60,
+      "projected_monthly_trips": 56.7,
+      "baseline_monthly_gross_profit": 45000000,
+      "stressed_monthly_gross_profit": 32220000,
+      "projected_monthly_gross_profit": 38385900,
+      "risk_level": "HIGH_RISK",
+      "risk_reasons": [
+        "BELOW_MIN_MARGIN_TARGET"
+      ],
+      "rationale_template": "Rekomendasi CONTRACT_CAPPED: tarif Rp2.940.000 (+5,00%). Margin 23,03% (target 24,00%). Proyeksi 56,7 trip/bulan, laba kotor Rp38.385.900/bulan, dibanding Rp32.220.000 bila tarif ditahan. FULL_RECOVERY (Rp2.978.000, +6,36%) melewati batas kontrak 5,00% dan menurunkan laba menjadi Rp27.217.544/bulan.",
+      "agent_note": "Tidak ada isu hubungan dengan klien. Kenaikan sampai batas kontrak cukup aman; jelaskan dampak kenaikan solar dan tol pada biaya pengiriman rutin.",
+      "agent_note_rejected": false,
+      "status": "PENDING_APPROVAL",
+      "created_at": "2026-12-27T03:15:17.900Z",
+      "resolved_at": null
+    },
+    {
+      "staging_id": "5d0e8f2a-3c71-4b9e-8a52-0c6f1e9b7003",
+      "batch_id": "BATCH-20261227-101500",
+      "simulation_id": "sim-20261227-101500-demo",
+      "route_id": "RT-03",
+      "cost_shocks": {
+        "fuel_pct": 20,
+        "toll_pct": 15,
+        "driver_maintenance_pct": 0,
+        "other_pct": 0
+      },
+      "default_option": "CONTRACT_CAPPED",
+      "selected_option": "CONTRACT_CAPPED",
+      "is_agent_override": false,
+      "evaluated_options": [
+        {
+          "option": "FULL_RECOVERY",
+          "rate": 5548000,
+          "rate_change_bp": 669,
+          "margin_bp": 2601,
+          "projected_trips": 19.0264,
+          "monthly_gross_profit": 27455120,
+          "risk_reasons": [
+            "EXCEEDS_CONTRACT_CAP",
+            "RATE_CHANGE_EXCEEDS_5_PCT",
+            "PROFIT_WORSE_THAN_NO_ACTION"
+          ]
+        },
+        {
+          "option": "CONTRACT_CAPPED",
+          "rate": 5460000,
+          "rate_change_bp": 500,
+          "margin_bp": 2482,
+          "projected_trips": 28.95,
+          "monthly_gross_profit": 39227250,
+          "risk_reasons": [
+            "BELOW_MIN_MARGIN_TARGET"
+          ]
+        },
+        {
+          "option": "HOLD_CURRENT",
+          "rate": 5200000,
+          "rate_change_bp": 0,
+          "margin_bp": 2106,
+          "projected_trips": 30,
+          "monthly_gross_profit": 32850000,
+          "risk_reasons": [
+            "BELOW_MIN_MARGIN_TARGET"
+          ]
+        }
+      ],
+      "old_rate": 5200000,
+      "projected_cost_per_trip": 4105000,
+      "proposed_rate": 5460000,
+      "stressed_margin_pct": 21.06,
+      "proposed_margin_pct": 24.82,
+      "rate_change_pct": 5,
+      "baseline_monthly_trips": 30,
+      "projected_monthly_trips": 28.95,
+      "baseline_monthly_gross_profit": 45000000,
+      "stressed_monthly_gross_profit": 32850000,
+      "projected_monthly_gross_profit": 39227250,
+      "risk_level": "HIGH_RISK",
+      "risk_reasons": [
+        "BELOW_MIN_MARGIN_TARGET"
+      ],
+      "rationale_template": "Rekomendasi CONTRACT_CAPPED: tarif Rp5.460.000 (+5,00%). Margin 24,82% (target 26,00%). Proyeksi 29,0 trip/bulan, laba kotor Rp39.227.250/bulan, dibanding Rp32.850.000 bila tarif ditahan. FULL_RECOVERY (Rp5.548.000, +6,69%) melewati batas kontrak 5,00% dan menurunkan laba menjadi Rp27.455.120/bulan.",
+      "agent_note": "Kontrak memuat klausul penyesuaian tarif saat biaya BBM naik dalam batas kontrak, jadi kenaikan ini punya dasar tertulis. Rujuk klausul tersebut saat menyampaikan ke klien.",
+      "agent_note_rejected": false,
+      "status": "PENDING_APPROVAL",
+      "created_at": "2026-12-27T03:15:17.900Z",
+      "resolved_at": null
+    },
+    {
+      "staging_id": "5d0e8f2a-3c71-4b9e-8a52-0c6f1e9b7004",
+      "batch_id": "BATCH-20261227-101500",
+      "simulation_id": "sim-20261227-101500-demo",
+      "route_id": "RT-04",
+      "cost_shocks": {
+        "fuel_pct": 20,
+        "toll_pct": 15,
+        "driver_maintenance_pct": 0,
+        "other_pct": 0
+      },
+      "default_option": "FULL_RECOVERY",
+      "selected_option": "FULL_RECOVERY",
+      "is_agent_override": false,
+      "evaluated_options": [
+        {
+          "option": "FULL_RECOVERY",
+          "rate": 1961000,
+          "rate_change_bp": 321,
+          "margin_bp": 2203,
+          "projected_trips": 76.6611,
+          "monthly_gross_profit": 33117575,
+          "risk_reasons": []
+        },
+        {
+          "option": "CONTRACT_CAPPED",
+          "rate": 1995000,
+          "rate_change_bp": 500,
+          "margin_bp": 2336,
+          "projected_trips": 74.8,
+          "monthly_gross_profit": 34856800,
+          "risk_reasons": []
+        },
+        {
+          "option": "HOLD_CURRENT",
+          "rate": 1900000,
+          "rate_change_bp": 0,
+          "margin_bp": 1953,
+          "projected_trips": 80,
+          "monthly_gross_profit": 29680000,
+          "risk_reasons": [
+            "BELOW_MIN_MARGIN_TARGET"
+          ]
+        }
+      ],
+      "old_rate": 1900000,
+      "projected_cost_per_trip": 1529000,
+      "proposed_rate": 1961000,
+      "stressed_margin_pct": 19.53,
+      "proposed_margin_pct": 22.03,
+      "rate_change_pct": 3.21,
+      "baseline_monthly_trips": 80,
+      "projected_monthly_trips": 76.6611,
+      "baseline_monthly_gross_profit": 40000000,
+      "stressed_monthly_gross_profit": 29680000,
+      "projected_monthly_gross_profit": 33117575,
+      "risk_level": "LOW_RISK",
+      "risk_reasons": [],
+      "rationale_template": "Rekomendasi FULL_RECOVERY: tarif Rp1.961.000 (+3,21%). Margin 22,03% (target 22,00%). Proyeksi 76,7 trip/bulan, laba kotor Rp33.117.575/bulan, dibanding Rp29.680.000 bila tarif ditahan.",
+      "agent_note": "Klien terbiasa menerima penyesuaian tarif kecil setiap tahun. Kenaikan ini memulihkan margin minimum tanpa melewati batas kontrak.",
+      "agent_note_rejected": false,
+      "status": "PENDING_APPROVAL",
+      "created_at": "2026-12-27T03:15:17.900Z",
+      "resolved_at": null
+    },
+    {
+      "staging_id": "5d0e8f2a-3c71-4b9e-8a52-0c6f1e9b7005",
+      "batch_id": "BATCH-20261227-101500",
+      "simulation_id": "sim-20261227-101500-demo",
+      "route_id": "RT-05",
+      "cost_shocks": {
+        "fuel_pct": 20,
+        "toll_pct": 15,
+        "driver_maintenance_pct": 0,
+        "other_pct": 0
+      },
+      "default_option": "FULL_RECOVERY",
+      "selected_option": "HOLD_CURRENT",
+      "is_agent_override": true,
+      "evaluated_options": [
+        {
+          "option": "FULL_RECOVERY",
+          "rate": 1522000,
+          "rate_change_bp": 147,
+          "margin_bp": 2004,
+          "projected_trips": 97.9467,
+          "monthly_gross_profit": 29873733,
+          "risk_reasons": []
+        },
+        {
+          "option": "CONTRACT_CAPPED",
+          "rate": 1560000,
+          "rate_change_bp": 400,
+          "margin_bp": 2199,
+          "projected_trips": 94.4,
+          "monthly_gross_profit": 32379200,
+          "risk_reasons": []
+        },
+        {
+          "option": "HOLD_CURRENT",
+          "rate": 1500000,
+          "rate_change_bp": 0,
+          "margin_bp": 1887,
+          "projected_trips": 100,
+          "monthly_gross_profit": 28300000,
+          "risk_reasons": [
+            "BELOW_MIN_MARGIN_TARGET"
+          ]
+        }
+      ],
+      "old_rate": 1500000,
+      "projected_cost_per_trip": 1217000,
+      "proposed_rate": 1500000,
+      "stressed_margin_pct": 18.87,
+      "proposed_margin_pct": 18.87,
+      "rate_change_pct": 0,
+      "baseline_monthly_trips": 100,
+      "projected_monthly_trips": 100,
+      "baseline_monthly_gross_profit": 38000000,
+      "stressed_monthly_gross_profit": 28300000,
+      "projected_monthly_gross_profit": 28300000,
+      "risk_level": "HIGH_RISK",
+      "risk_reasons": [
+        "BELOW_MIN_MARGIN_TARGET",
+        "AGENT_OVERRIDE_DEFAULT"
+      ],
+      "rationale_template": "Agen memilih HOLD_CURRENT menggantikan default FULL_RECOVERY. Tarif tetap Rp1.500.000. Margin 18,87% (target 20,00%). Laba kotor Rp28.300.000/bulan, dibanding Rp29.873.733/bulan pada FULL_RECOVERY (selisih Rp1.573.733/bulan).",
+      "agent_note": "Klien sedang membuka tender vendor dan pengadaan meminta tarif tidak berubah sampai tender selesai. Menahan tarif menjaga peluang memenangkan kontrak berikutnya; ajukan penyesuaian setelah tender diputuskan.",
+      "agent_note_rejected": false,
+      "status": "PENDING_APPROVAL",
+      "created_at": "2026-12-27T03:15:17.900Z",
+      "resolved_at": null
+    },
+    {
+      "staging_id": "5d0e8f2a-3c71-4b9e-8a52-0c6f1e9b7006",
+      "batch_id": "BATCH-20261227-101500",
+      "simulation_id": "sim-20261227-101500-demo",
+      "route_id": "RT-06",
+      "cost_shocks": {
+        "fuel_pct": 20,
+        "toll_pct": 15,
+        "driver_maintenance_pct": 0,
+        "other_pct": 0
+      },
+      "default_option": "FULL_RECOVERY",
+      "selected_option": "FULL_RECOVERY",
+      "is_agent_override": false,
+      "evaluated_options": [
+        {
+          "option": "FULL_RECOVERY",
+          "rate": 1730000,
+          "rate_change_bp": 485,
+          "margin_bp": 2303,
+          "projected_trips": 66.6061,
+          "monthly_gross_profit": 26542515,
+          "risk_reasons": []
+        },
+        {
+          "option": "CONTRACT_CAPPED",
+          "rate": 1732000,
+          "rate_change_bp": 497,
+          "margin_bp": 2312,
+          "projected_trips": 66.5212,
+          "monthly_gross_profit": 26641745,
+          "risk_reasons": []
+        },
+        {
+          "option": "HOLD_CURRENT",
+          "rate": 1650000,
+          "rate_change_bp": 0,
+          "margin_bp": 1930,
+          "projected_trips": 70,
+          "monthly_gross_profit": 22295000,
+          "risk_reasons": [
+            "BELOW_MIN_MARGIN_TARGET"
+          ]
+        }
+      ],
+      "old_rate": 1650000,
+      "projected_cost_per_trip": 1331500,
+      "proposed_rate": 1730000,
+      "stressed_margin_pct": 19.3,
+      "proposed_margin_pct": 23.03,
+      "rate_change_pct": 4.85,
+      "baseline_monthly_trips": 70,
+      "projected_monthly_trips": 66.6061,
+      "baseline_monthly_gross_profit": 29750000,
+      "stressed_monthly_gross_profit": 22295000,
+      "projected_monthly_gross_profit": 26542515,
+      "risk_level": "LOW_RISK",
+      "risk_reasons": [],
+      "rationale_template": "Rekomendasi FULL_RECOVERY: tarif Rp1.730.000 (+4,85%). Margin 23,03% (target 23,00%). Proyeksi 66,6 trip/bulan, laba kotor Rp26.542.515/bulan, dibanding Rp22.295.000 bila tarif ditahan.",
+      "agent_note": "Distribusi ritel harian tanpa isu hubungan. Kenaikan kecil ini memulihkan margin minimum dan tetap di dalam batas kontrak.",
+      "agent_note_rejected": false,
+      "status": "PENDING_APPROVAL",
+      "created_at": "2026-12-27T03:15:17.900Z",
+      "resolved_at": null
+    }
+  ]
+}
