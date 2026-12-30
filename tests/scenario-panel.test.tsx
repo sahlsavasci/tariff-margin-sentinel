@@ -26,6 +26,22 @@ describe("ScenarioPanel sebelum diisi", () => {
     }
   });
 
+  it("empat slider 0 sampai 50 dengan label yang benar", () => {
+    const labelText = (id: string | undefined) => html.match(new RegExp(`id="${id}"[^>]*>([^<]*)<`))?.[1];
+    const ranges = html.match(/<input[^>]*type="range"[^>]*>/g) ?? [];
+    expect(ranges.map((tag) => labelText(tag.match(/aria-labelledby="([^"]*)"/)?.[1]))).toEqual([
+      "Solar",
+      "Tol dan pelabuhan",
+      "Kru dan perawatan",
+      "Biaya lain",
+    ]);
+    for (const tag of ranges) {
+      expect(tag).toContain('min="0"');
+      expect(tag).toContain('max="50"');
+      expect(tag).toContain('aria-valuetext="0%"');
+    }
+  });
+
   it("tombol Jalankan Simulasi nonaktif", () => {
     expect(isDisabled(button("Jalankan Simulasi"))).toBe(true);
   });
