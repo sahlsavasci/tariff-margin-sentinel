@@ -55,9 +55,10 @@ export function KpiCards({ kpis, routes }: { kpis: Kpis; routes: RouteRow[] }) {
     <dl className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-[1fr_1fr_auto_1fr]">
       {cards.map(({ label, value, note, Icon, accent }) => (
         // dt tetap pertama di HTML; order-first hanya memindahkan angka ke atas secara visual.
+        // flex-wrap dan 7vw baru bekerja saat teks browser diperbesar, supaya Rupiah tidak terpotong.
         <div key={label} className={`flex flex-col rounded-md border-b-2 border-current bg-white p-4 shadow-sm ${accent}`}>
           <dt className="mt-3 text-sm text-[#0F2942]">{label}</dt>
-          <dd className="order-first flex items-center gap-3 text-xl font-medium whitespace-nowrap text-[#0F2942] tabular-nums">
+          <dd className="order-first flex flex-wrap items-center gap-x-3 gap-y-2 text-[min(1.25rem,7vw)] leading-7 font-medium whitespace-nowrap text-[#0F2942] tabular-nums">
             <span className={`flex size-10 shrink-0 items-center justify-center rounded-md bg-current/10 ${accent}`}>
               <Icon aria-hidden="true" className="size-5" />
             </span>
