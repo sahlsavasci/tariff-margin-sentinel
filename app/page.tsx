@@ -6,7 +6,7 @@ import { ScenarioPanel } from "@/components/dashboard/scenario-panel";
 
 function Section({ id, title, children }: { id: string; title: string; children: ReactNode }) {
   return (
-    <section aria-labelledby={id} className="mt-4 rounded-lg border border-[#CBD5E1] bg-white p-4">
+    <section aria-labelledby={id} className="mt-6 rounded-lg border border-[#CBD5E1] bg-white p-4">
       <h2 id={id} className="mb-2 text-lg font-medium">
         {title}
       </h2>
@@ -26,9 +26,13 @@ export default function Home() {
       <header className="border-b border-[#CBD5E1] pb-4">
         <h1 className="text-2xl font-medium">Tariff &amp; Margin Sentinel</h1>
       </header>
-      <Section id="ringkasan" title="Ringkasan">
-        <KpiCards kpis={kpis} />
-      </Section>
+      {/* Tanpa Section: kartu KPI berdiri langsung di atas latar halaman. */}
+      <section aria-labelledby="ringkasan" className="mt-6">
+        <h2 id="ringkasan" className="sr-only">
+          Ringkasan
+        </h2>
+        <KpiCards kpis={kpis} routes={routes} />
+      </section>
       <Section id="skenario" title="Skenario Biaya">
         <ScenarioPanel />
       </Section>
