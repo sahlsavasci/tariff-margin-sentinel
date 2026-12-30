@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
-import { getDashboardData } from "@/components/dashboard/data";
+import { ApprovalGate } from "@/components/dashboard/approval-gate";
+import { getDashboardData, getPendingStaging } from "@/components/dashboard/data";
 import { KpiCards } from "@/components/dashboard/kpi-cards";
 import { RouteTable } from "@/components/dashboard/route-table";
 import { ScenarioPanel } from "@/components/dashboard/scenario-panel";
@@ -20,6 +21,7 @@ const Placeholder = ({ text }: { text: string }) => <p className="text-sm text-[
 // Urutan mengikuti PRD Bagian 11.
 export default function Home() {
   const { kpis, routes } = getDashboardData();
+  const staging = getPendingStaging();
 
   return (
     <main className="mx-auto w-full max-w-5xl px-4 py-6 sm:px-6">
@@ -31,7 +33,8 @@ export default function Home() {
         <h2 id="ringkasan" className="sr-only">
           Ringkasan
         </h2>
-        <KpiCards kpis={kpis} routes={routes} />
+        {/* Fixture rute dan staging terpisah: tanpa ini KPI bilang 0 di atas daftar usulan. */}
+        <KpiCards kpis={{ ...kpis, pending_approvals_count: staging.length }} routes={routes} />
       </section>
       <Section id="skenario" title="Skenario Biaya">
         <ScenarioPanel />
@@ -40,7 +43,7 @@ export default function Home() {
         <Placeholder text="Jejak agen akan tampil setelah simulasi berjalan." />
       </Section>
       <Section id="approval" title="Approval Gate">
-        <Placeholder text="Belum ada usulan tarif yang menunggu persetujuan." />
+        <ApprovalGate staging={staging} routes={routes} />
       </Section>
       <Section id="rute" title="Tabel Rute">
         <RouteTable routes={routes} />
