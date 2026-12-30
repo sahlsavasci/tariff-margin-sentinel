@@ -151,7 +151,12 @@ describe('runAgentLoop', () => {
       'summary',
       'run_completed',
     ]);
-    expect(requests).toHaveLength(4);
+    expect(events.every((e) => Object.keys(e).sort().join(',') === 'data,event')).toBe(true);
+    expect(events[0]).toMatchObject({
+      event: 'run_started',
+      data: { run_id: 'run-1', batch_id: 'batch-1' },
+    });
+    expect(requests).toHaveLength(3);
     expect(requests[0]?.tools.map((t) => t.name)).toEqual([
       'get_route_cost_data',
       'evaluate_route_options',
@@ -161,6 +166,51 @@ describe('runAgentLoop', () => {
     expect(assistantAfterFirst?.role === 'assistant' && assistantAfterFirst.rawContent).toBe(
       rawContent,
     );
+  });
+
+  it('menutup run langsung setelah staging_created tanpa memanggil model lagi', async () => {
+    const requests: LlmGenerateRequest[] = [];
+    let call = 0;
+    const client: LlmClient = {
+      provider: 'fake',
+      model: 'fake-model',
+      async generate(request) {
+        requests.push(request);
+        call += 1;
+        if (call === 1) return GET_ROUTE_RESPONSE;
+        if (call === 2) return EVALUATE_RESPONSE;
+        if (call === 3) {
+          return stagingResponse({
+            simulation_id: 'sim-1',
+            selections: [
+              {
+                route_id: 'RT-01',
+                selected_option: 'CONTRACT_CAPPED',
+                agent_note: VALID_AGENT_NOTE,
+              },
+            ],
+            summary_note: VALID_SUMMARY_NOTE,
+          });
+        }
+        throw new Error('model tidak boleh dipanggil setelah staging_created');
+      },
+    };
+    const events: SseEvent[] = [];
+    const result = await runAgentLoop({
+      runId: 'run-1b',
+      batchId: 'batch-1b',
+      instruction: 'Solar naik 20% dan tol naik 15% di semua rute.',
+      client,
+      executor: fakeExecutor(),
+      onEvent: (event) => {
+        events.push(event);
+      },
+    });
+
+    expect(result.status, JSON.stringify(result)).toBe('COMPLETED');
+    expect(requests).toHaveLength(3);
+    expect(events.at(-2)?.event).toBe('summary');
+    expect(events.at(-1)?.event).toBe('run_completed');
   });
 
   it('menolak tool di luar tiga tool resmi dan urutan yang salah', async () => {
@@ -270,6 +320,7 @@ describe('runAgentLoop', () => {
 
   it('mengganti agent_note dengan kalimat netral setelah gagal dua kali', async () => {
     const received: string[] = [];
+    const events: SseEvent[] = [];
     const executor = fakeExecutor({
       async createStagingRateProposal(args) {
         received.push(args.selections[0]?.agent_note ?? '');
@@ -307,7 +358,9 @@ describe('runAgentLoop', () => {
       instruction: 'Solar naik 20%.',
       client,
       executor,
-      onEvent: () => {},
+      onEvent: (event) => {
+        events.push(event);
+      },
     });
 
     expect(result.status).toBe('COMPLETED');
@@ -317,6 +370,16 @@ describe('runAgentLoop', () => {
       (m) => m.role === 'tool' && m.content.includes('Validasi teks gagal'),
     );
     expect(firstError?.content).toContain('Validasi teks gagal');
+    const stagingToolCalls = events.filter(
+      (event) =>
+        event.event === 'tool_call' &&
+        event.data.tool_name === 'create_staging_rate_proposal',
+    );
+    expect(stagingToolCalls).toHaveLength(2);
+    for (const event of stagingToolCalls) {
+      expect(JSON.stringify(event)).not.toContain(BAD_NOTE_WITH_WORD);
+      expect(JSON.stringify(event)).toContain('[ditolak validator]');
+    }
   });
 
   it('membuang summary_note setelah gagal dua kali dan mencatat trace summary_note_rejected', async () => {
@@ -352,13 +415,16 @@ describe('runAgentLoop', () => {
       DONE_RESPONSE,
     ]);
     const traceEvents: AgentTraceEvent[] = [];
+    const events: SseEvent[] = [];
     const result = await runAgentLoop({
       runId: 'run-3b',
       batchId: 'batch-3b',
       instruction: 'Solar naik 20%.',
       client,
       executor,
-      onEvent: () => {},
+      onEvent: (event) => {
+        events.push(event);
+      },
       onTraceEvent: (event) => {
         traceEvents.push(event);
       },
@@ -370,6 +436,19 @@ describe('runAgentLoop', () => {
     expect(result.executiveSummary).not.toContain(BAD_SUMMARY_WITH_WORD);
     expect(result.executiveSummary).toContain('Sentinel menyiapkan usulan');
     expect(traceEvents.map((e) => e.event)).toContain('summary_note_rejected');
+    expect(
+      traceEvents.find((e) => e.event === 'summary_note_rejected')?.data,
+    ).toMatchObject({ message: expect.any(String) });
+    const stagingToolCalls = events.filter(
+      (event) =>
+        event.event === 'tool_call' &&
+        event.data.tool_name === 'create_staging_rate_proposal',
+    );
+    expect(stagingToolCalls).toHaveLength(2);
+    for (const event of stagingToolCalls) {
+      expect(JSON.stringify(event)).not.toContain(BAD_SUMMARY_WITH_WORD);
+      expect(JSON.stringify(event)).toContain('[ditolak validator]');
+    }
   });
 
 
@@ -450,6 +529,112 @@ describe('runAgentLoop', () => {
     });
     expect(result.status).toBe('FAILED');
     expect(result.errorCode).toBe('INSTRUCTION_MISSING_SHOCK');
+  });
+
+  it('memberi satu pengingat bila model hanya menulis narasi setelah ambil data rute', async () => {
+    const { client, requests } = fakeClient([
+      GET_ROUTE_RESPONSE,
+      { text: 'Data rute sudah saya baca.', toolCalls: [], model: 'fake-model' },
+      EVALUATE_RESPONSE,
+      stagingResponse({
+        simulation_id: 'sim-1',
+        selections: [
+          {
+            route_id: 'RT-01',
+            selected_option: 'CONTRACT_CAPPED',
+            agent_note: VALID_AGENT_NOTE,
+          },
+        ],
+        summary_note: VALID_SUMMARY_NOTE,
+      }),
+    ]);
+    const result = await runAgentLoop({
+      runId: 'run-4b',
+      batchId: 'batch-4b',
+      instruction: 'Solar naik 20% dan tol naik 15% di semua rute.',
+      client,
+      executor: fakeExecutor(),
+      onEvent: () => {},
+    });
+
+    expect(result.status, JSON.stringify(result)).toBe('COMPLETED');
+    expect(result.parsedCostShocks).toEqual(SHOCKS);
+    expect(requests).toHaveLength(4);
+    const nudges = requests[0]?.messages.filter(
+      (message) =>
+        message.role === 'user' && message.content.includes('evaluate_route_options'),
+    );
+    expect(nudges).toHaveLength(1);
+  });
+
+  it('gagal INSTRUCTION_MISSING_SHOCK bila tetap tanpa evaluate setelah pengingat', async () => {
+    const { client, requests } = fakeClient([
+      GET_ROUTE_RESPONSE,
+      { text: 'Data rute sudah saya baca.', toolCalls: [], model: 'fake-model' },
+      { text: 'Saya belum menyebut besaran biaya.', toolCalls: [], model: 'fake-model' },
+    ]);
+    const result = await runAgentLoop({
+      runId: 'run-4c',
+      batchId: 'batch-4c',
+      instruction: 'Solar naik 20% dan tol naik 15% di semua rute.',
+      client,
+      executor: fakeExecutor(),
+      onEvent: () => {},
+    });
+
+    expect(result.status).toBe('FAILED');
+    expect(result.errorCode).toBe('INSTRUCTION_MISSING_SHOCK');
+    expect(requests).toHaveLength(3);
+  });
+
+  it('menolak evaluate_route_options dengan semua cost_shocks nol', async () => {
+    let evaluateCalls = 0;
+    const executor = fakeExecutor({
+      async evaluateRouteOptions() {
+        evaluateCalls += 1;
+        throw new Error('evaluate tidak boleh dipanggil');
+      },
+    });
+    const { client } = fakeClient([
+      GET_ROUTE_RESPONSE,
+      {
+        text: null,
+        toolCalls: [
+          {
+            id: 'c2',
+            name: 'evaluate_route_options',
+            arguments: {
+              cost_shocks: {
+                fuel_pct: 0,
+                toll_pct: 0,
+                driver_maintenance_pct: 0,
+                other_pct: 0,
+              },
+            },
+          },
+        ],
+        model: 'fake-model',
+      },
+    ]);
+    const events: SseEvent[] = [];
+    const result = await runAgentLoop({
+      runId: 'run-4d',
+      batchId: 'batch-4d',
+      instruction: 'Solar naik 20% dan tol naik 15% di semua rute.',
+      client,
+      executor,
+      onEvent: (event) => {
+        events.push(event);
+      },
+    });
+
+    expect(result.status).toBe('FAILED');
+    expect(result.errorCode).toBe('INSTRUCTION_MISSING_SHOCK');
+    expect(evaluateCalls).toBe(0);
+    expect(events.at(-1)).toMatchObject({
+      event: 'run_failed',
+      data: { error_code: 'INSTRUCTION_MISSING_SHOCK' },
+    });
   });
 
   it('berhenti setelah maksimal 6 putaran', async () => {

@@ -52,12 +52,7 @@ export type {
 export const AGENT_TIMEOUT_MS = 50_000;
 export const AGENT_MAX_ROUNDS = 6;
 
-export interface SummaryNoteRejectedTraceEvent {
-  event: 'summary_note_rejected';
-  message?: string;
-}
-
-export type AgentTraceEvent = SseEvent | SummaryNoteRejectedTraceEvent;
+export type AgentTraceEvent = SseEvent;
 
 export type AgentToolExecutor = ToolExecutor;
 export type CreateStagingContext = StagingToolContext;
@@ -78,6 +73,9 @@ const MISSING_SHOCK_MESSAGE =
  */
 const REJECTED_SUMMARY_PLACEHOLDER =
   'Ringkasan agen dibuang karena tidak lolos validasi server.';
+
+/** Pengganti catatan yang ditolak validator di event trace (tidak pernah disimpan). */
+const REDACTED_NOTE = '[ditolak validator]';
 
 /**
  * Ganti kolom catatan yang berupa string dengan placeholder valid agar
@@ -200,7 +198,7 @@ function appendToolSuccess(
   });
 }
 
-type Stage = 0 | 1 | 2 | 3;
+type Stage = 0 | 1 | 2;
 
 export async function runAgentLoop(options: AgentLoopOptions): Promise<AgentLoopResult> {
   const {
@@ -253,7 +251,7 @@ export async function runAgentLoop(options: AgentLoopOptions): Promise<AgentLoop
     }
     // Kompatibilitas pemanggil lama: bila onTraceEvent tidak diberikan,
     // event trace tambahan tetap diteruskan ke callback utama.
-    await (onEvent as unknown as (event: AgentTraceEvent) => void | Promise<void>)(event);
+    await onEvent(event);
   };
 
   const makeBaseResult = () => ({
@@ -272,15 +270,40 @@ export async function runAgentLoop(options: AgentLoopOptions): Promise<AgentLoop
   ): Promise<AgentLoopResult> => {
     await emit({
       event: 'run_failed',
-      run_id: runId,
-      error_code: errorCode,
-      message,
+      data: { run_id: runId, error_code: errorCode, message },
     });
     return {
       status: 'FAILED',
       errorCode,
       errorMessage: message,
       ...makeBaseResult(),
+    };
+  };
+
+  const completeRun = async (): Promise<AgentLoopResult> => {
+    const template = buildExecutiveSummaryTemplate(
+      lowRiskCount,
+      highRiskCount,
+      stagedRouteIds,
+    );
+    const executiveSummary =
+      !summaryNoteRejected && finalSummaryNote
+        ? `${template} ${finalSummaryNote}`
+        : template;
+    await emit({
+      event: 'summary',
+      data: { executive_summary: executiveSummary },
+    });
+    const durationMs = Math.max(0, now() - startedAt);
+    await emit({
+      event: 'run_completed',
+      data: { run_id: runId, duration_ms: durationMs },
+    });
+    return {
+      status: 'COMPLETED',
+      executiveSummary,
+      ...makeBaseResult(),
+      durationMs,
     };
   };
 
@@ -335,7 +358,10 @@ export async function runAgentLoop(options: AgentLoopOptions): Promise<AgentLoop
     }
   };
 
-  await emit({ event: 'run_started', run_id: runId, batch_id: batchId });
+  await emit({
+    event: 'run_started',
+    data: { run_id: runId, batch_id: batchId },
+  });
 
   try {
     for (let round = 1; round <= maxRounds; round += 1) {
@@ -344,30 +370,9 @@ export async function runAgentLoop(options: AgentLoopOptions): Promise<AgentLoop
 
       if (response.toolCalls.length === 0) {
         const text = response.text?.trim() ?? '';
-        if (text.length > 0 && !planEmitted && stage < 3) {
-          await emit({ event: 'plan', text });
+        if (text.length > 0 && !planEmitted) {
+          await emit({ event: 'plan', data: { text } });
           planEmitted = true;
-        }
-
-        if (stage === 3) {
-          const template = buildExecutiveSummaryTemplate(
-            lowRiskCount,
-            highRiskCount,
-            stagedRouteIds,
-          );
-          const executiveSummary =
-            !summaryNoteRejected && finalSummaryNote
-              ? `${template} ${finalSummaryNote}`
-              : template;
-          await emit({ event: 'summary', executive_summary: executiveSummary });
-          const durationMs = Math.max(0, now() - startedAt);
-          await emit({ event: 'run_completed', run_id: runId, duration_ms: durationMs });
-          return {
-            status: 'COMPLETED',
-            executiveSummary,
-            ...makeBaseResult(),
-            durationMs,
-          };
         }
 
         if (stage === 0) {
@@ -389,7 +394,22 @@ export async function runAgentLoop(options: AgentLoopOptions): Promise<AgentLoop
         }
 
         if (stage === 1) {
-          return fail('INSTRUCTION_MISSING_SHOCK', MISSING_SHOCK_MESSAGE);
+          if (nudgedStages.has(1)) {
+            return fail('INSTRUCTION_MISSING_SHOCK', MISSING_SHOCK_MESSAGE);
+          }
+          nudgedStages.add(1);
+          messages.push({
+            role: 'assistant',
+            content: response.text,
+            toolCalls: [],
+            ...(response.rawContent !== undefined ? { rawContent: response.rawContent } : {}),
+          });
+          messages.push({
+            role: 'user',
+            content:
+              'Panggil evaluate_route_options dengan cost_shocks sesuai besaran pada instruksi.',
+          });
+          continue;
         }
 
         if (nudgedStages.has(2)) {
@@ -412,8 +432,8 @@ export async function runAgentLoop(options: AgentLoopOptions): Promise<AgentLoop
         continue;
       }
 
-      if (response.text && response.text.trim().length > 0 && !planEmitted && stage < 3) {
-        await emit({ event: 'plan', text: response.text.trim() });
+      if (response.text && response.text.trim().length > 0 && !planEmitted) {
+        await emit({ event: 'plan', data: { text: response.text.trim() } });
         planEmitted = true;
       }
       messages.push({
@@ -467,9 +487,11 @@ export async function runAgentLoop(options: AgentLoopOptions): Promise<AgentLoop
           const step = toolCallsCount;
           await emit({
             event: 'tool_call',
-            step,
-            tool_name: toolName,
-            args: asArgsRecord(parsedArgs.data),
+            data: {
+              step,
+              tool_name: toolName,
+              args: asArgsRecord(parsedArgs.data),
+            },
           });
           let result: AgentToolResult;
           try {
@@ -478,9 +500,11 @@ export async function runAgentLoop(options: AgentLoopOptions): Promise<AgentLoop
             if (error instanceof AgentToolError) {
               await emit({
                 event: 'tool_result',
-                step,
-                tool_name: toolName,
-                summary: `Gagal: ${error.message}`,
+                data: {
+                  step,
+                  tool_name: toolName,
+                  summary: `Gagal: ${error.message}`,
+                },
               });
               appendToolError(messages, call, error.message);
               continue;
@@ -489,9 +513,7 @@ export async function runAgentLoop(options: AgentLoopOptions): Promise<AgentLoop
           }
           await emit({
             event: 'tool_result',
-            step,
-            tool_name: toolName,
-            summary: result.summary,
+            data: { step, tool_name: toolName, summary: result.summary },
           });
           appendToolSuccess(messages, call, result);
           if (parsedArgs.data.route_filter !== undefined) {
@@ -511,13 +533,18 @@ export async function runAgentLoop(options: AgentLoopOptions): Promise<AgentLoop
             );
             continue;
           }
+          if (Object.values(parsedArgs.data.cost_shocks).every((value) => value === 0)) {
+            return fail('INSTRUCTION_MISSING_SHOCK', MISSING_SHOCK_MESSAGE);
+          }
           toolCallsCount += 1;
           const step = toolCallsCount;
           await emit({
             event: 'tool_call',
-            step,
-            tool_name: toolName,
-            args: asArgsRecord(parsedArgs.data),
+            data: {
+              step,
+              tool_name: toolName,
+              args: asArgsRecord(parsedArgs.data),
+            },
           });
           let result: EvaluateRouteOptionsResult;
           try {
@@ -526,9 +553,11 @@ export async function runAgentLoop(options: AgentLoopOptions): Promise<AgentLoop
             if (error instanceof AgentToolError) {
               await emit({
                 event: 'tool_result',
-                step,
-                tool_name: toolName,
-                summary: `Gagal: ${error.message}`,
+                data: {
+                  step,
+                  tool_name: toolName,
+                  summary: `Gagal: ${error.message}`,
+                },
               });
               appendToolError(messages, call, error.message);
               continue;
@@ -537,9 +566,7 @@ export async function runAgentLoop(options: AgentLoopOptions): Promise<AgentLoop
           }
           await emit({
             event: 'tool_result',
-            step,
-            tool_name: toolName,
-            summary: result.summary,
+            data: { step, tool_name: toolName, summary: result.summary },
           });
           appendToolSuccess(messages, call, result);
           simulationId = result.simulationId;
@@ -584,11 +611,13 @@ export async function runAgentLoop(options: AgentLoopOptions): Promise<AgentLoop
             ? rawArgs.summary_note
             : args.summary_note;
         const rejectionMessages: string[] = [];
+        const rejectedAgentNoteIndexes = new Set<number>();
 
         for (let i = 0; i < selections.length; i += 1) {
           const selection = selections[i];
           const validation = validateAgentNote(selection.agent_note);
           if (validation.ok) continue;
+          rejectedAgentNoteIndexes.add(i);
           const failures = (agentNoteFailures.get(selection.route_id) ?? 0) + 1;
           agentNoteFailures.set(selection.route_id, failures);
           if (failures >= 2) {
@@ -613,7 +642,7 @@ export async function runAgentLoop(options: AgentLoopOptions): Promise<AgentLoop
           summaryRejectionLogged = true;
           await emitTrace({
             event: 'summary_note_rejected',
-            message: 'summary_note gagal validasi dua kali dan dibuang.',
+            data: { message: 'summary_note gagal validasi dua kali dan dibuang.' },
           });
         }
 
@@ -621,22 +650,34 @@ export async function runAgentLoop(options: AgentLoopOptions): Promise<AgentLoop
         const step = toolCallsCount;
         await emit({
           event: 'tool_call',
-          step,
-          tool_name: toolName,
-          args: asArgsRecord({
-            simulation_id: args.simulation_id,
-            selections,
-            summary_note: rawSummaryNote,
-          }),
+          data: {
+            step,
+            tool_name: toolName,
+            args: asArgsRecord({
+              simulation_id: args.simulation_id,
+              selections: selections.map((selection, index) => ({
+                ...selection,
+                agent_note: rejectedAgentNoteIndexes.has(index)
+                  ? REDACTED_NOTE
+                  : selection.agent_note,
+              })),
+              summary_note:
+                summaryNoteRejected || !summaryValidation.ok
+                  ? REDACTED_NOTE
+                  : rawSummaryNote,
+            }),
+          },
         });
 
         if (rejectionMessages.length > 0) {
           const message = `Validasi teks gagal: ${rejectionMessages.join(' | ')}`;
           await emit({
             event: 'tool_result',
-            step,
-            tool_name: toolName,
-            summary: 'Validasi teks gagal; perbaiki agent_note/summary_note tanpa angka.',
+            data: {
+              step,
+              tool_name: toolName,
+              summary: 'Validasi teks gagal; perbaiki agent_note/summary_note tanpa angka.',
+            },
           });
           appendToolError(messages, call, message);
           continue;
@@ -665,9 +706,11 @@ export async function runAgentLoop(options: AgentLoopOptions): Promise<AgentLoop
           if (error instanceof AgentToolError) {
             await emit({
               event: 'tool_result',
-              step,
-              tool_name: toolName,
-              summary: `Gagal: ${error.message}`,
+              data: {
+                step,
+                tool_name: toolName,
+                summary: `Gagal: ${error.message}`,
+              },
             });
             appendToolError(messages, call, error.message);
             continue;
@@ -677,9 +720,7 @@ export async function runAgentLoop(options: AgentLoopOptions): Promise<AgentLoop
 
         await emit({
           event: 'tool_result',
-          step,
-          tool_name: toolName,
-          summary: result.summary,
+          data: { step, tool_name: toolName, summary: result.summary },
         });
         appendToolSuccess(messages, call, result);
         simulationId = result.simulationId;
@@ -688,11 +729,13 @@ export async function runAgentLoop(options: AgentLoopOptions): Promise<AgentLoop
         stagedRouteIds = selections.map((selection) => selection.route_id);
         await emit({
           event: 'staging_created',
-          simulation_id: result.simulationId,
-          low_risk_count: result.lowRiskCount,
-          high_risk_count: result.highRiskCount,
+          data: {
+            simulation_id: result.simulationId,
+            low_risk_count: result.lowRiskCount,
+            high_risk_count: result.highRiskCount,
+          },
         });
-        stage = 3;
+        return completeRun();
       }
     }
 
