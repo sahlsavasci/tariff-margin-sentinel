@@ -15,14 +15,18 @@ function sourceFiles(dir: string): string[] {
 }
 
 describe("rahasia tetap di server (Invariant 7)", () => {
-  it(".env.example tanpa NEXT_PUBLIC_ dan memuat tepat 6 nama", () => {
+  it(".env.example tanpa NEXT_PUBLIC_ dan memuat nama env resmi", () => {
     const names = envNames(read(".env.example"));
     expect(names.filter(hasNextPublic)).toEqual([]);
     expect([...names].sort()).toEqual(
       [
+        "AI_PROVIDER",
         "CRON_SECRET",
         "GEMINI_API_KEY",
         "GEMINI_MODEL",
+        "OPENROUTER_API_KEY",
+        "OPENROUTER_BASE_URL",
+        "OPENROUTER_MODEL",
         "RATE_LIMIT_SALT",
         "SUPABASE_SERVICE_ROLE_KEY",
         "SUPABASE_URL",
