@@ -1,3 +1,4 @@
+import { AgentRunPoller } from "@/components/agent-run-poller";
 import { Button } from "@/components/ui/button";
 
 // Urutan mengikuti PRD Bagian 11. Placeholder saja; data menyusul di fase berikutnya.
@@ -25,7 +26,11 @@ export default function Home() {
           <h2 id={s.id} className="text-lg font-semibold">
             {s.title}
           </h2>
-          <p className="mt-1 text-sm text-[#475569]">{s.text}</p>
+          {s.id === "jejak" ? (
+            <AgentRunPoller />
+          ) : (
+            <p className="mt-1 text-sm text-[#475569]">{s.text}</p>
+          )}
         </section>
       ))}
     </main>
