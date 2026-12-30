@@ -1,6 +1,6 @@
 # Project Context: Tariff & Margin Sentinel
 
-**Versi:** 1.4 · **Diperbarui:** 27 Desember 2026 · **Pasangan dokumen:** `PRD.md` v1.8 · aturan Git: `GIT_WORKFLOW.md` v1.2\
+**Versi:** 1.4 · **Diperbarui:** 29 Desember 2026 · **Pasangan dokumen:** `PRD.md` v1.8 · aturan Git: `GIT_WORKFLOW.md` v1.2\
 **Kompetisi:** Tech League 2026 (GDG on Campus IPB University), cabang Software Development\
 **Tema:** *Agentic Era: Human-AI Collaboration in the Digital Economy*
 
@@ -24,7 +24,7 @@
 
 | Tanggal | Peristiwa | Implikasi |
 | :--- | :--- | :--- |
-| **29 Des 2026** | Smoke test publik | Aplikasi live di Vercel dan diuji dari HP + jaringan luar |
+| **2 Jan 2027** (semula 29 Des) | Smoke test publik (CP-4) | Aplikasi live di Vercel dan diuji dari HP + jaringan luar |
 | **5 Jan 2027** | Target unggah tim (H-1) | Semua berkas dan tautan final |
 | **6 Jan 2027, 23.59 WIB** | Batas unggah Preliminary + **code freeze** | Terlambat 1 menit = ditolak; kode tidak boleh diubah setelahnya |
 | **11 Jan 2027** | Pengumuman 5 finalis | Finalis konfirmasi kehadiran paling lambat 11 Jan 23.59 WIB |
@@ -158,11 +158,11 @@ Berlaku untuk semua kode, termasuk kode yang ditulis dengan bantuan AI coding as
   api/
     routes/route.ts             # Array
     agent/simulate/route.ts     # Dzulqarnain (SSE)
-    agent/fallback/route.ts     # Array (memanggil fungsi bersama milik Dzulqarnain)
+    agent/fallback/route.ts     # Dzulqarnain (dari Array, 29 Des; memanggil fungsi bersama)
     agent-runs/latest/route.ts  # Array
     staging/route.ts            # Array
-    staging/bulk-approve/route.ts       # Array (RPC SQL: Dzulqarnain)
-    staging/[stagingId]/decide/route.ts # Array (RPC SQL: Dzulqarnain)
+    staging/bulk-approve/route.ts       # Sahl (dari Array, 29 Des; RPC SQL: Dzulqarnain)
+    staging/[stagingId]/decide/route.ts # Sahl (dari Array, 29 Des; RPC SQL: Dzulqarnain)
     audit-logs/route.ts         # Array
     demo/reset/route.ts         # Array
     cron/daily/route.ts         # Array
@@ -190,9 +190,9 @@ TASKS.md · README.md · AGENTS.md · .env.example · LICENSE
 
 | Anggota | Peran | Memiliki | Wajib Bisa Menjelaskan Saat Q&A |
 | :--- | :--- | :--- | :--- |
-| **Sahl** | Product Lead | PRD, golden values, `seed.sql`, validator `agent_note` + unit test, system prompt (bersama), agent eval, semua aset lomba, video, proyek Vercel (impor, env, Cron di dasbor), `lib/format.ts`, fixtures staging dan run agen, `vercel.json` | Masalah bisnis, persona, rumus & kebijakan default, alasan override RT-05, sensitivitas churn cliff |
-| **Dzulqarnain** | AI Agent & Core Backend | `lib/calc`, `lib/agent` (loop, tool, fungsi bersama), `lib/schemas.ts`, migrasi & SQL RPC, endpoint simulate | Loop agen, kenapa LLM tidak memegang angka, transaksi atomik, staleness, pembatasan privilege database |
-| **Array** | Frontend & Deployment | UI, endpoint pendukung, handler decide/bulk-approve/fallback, endpoint cron, rate limit wiring | Alur UI Approval Gate, alur handler decide (validasi → hitung ulang metrik → RPC), kurva laba, deployment, keamanan publik |
+| **Sahl** | Product Lead | PRD, golden values, `seed.sql`, validator `agent_note` + unit test, system prompt (bersama), agent eval, semua aset lomba, video, proyek Vercel (impor, env, Cron di dasbor), `lib/format.ts`, fixtures staging dan run agen, `vercel.json`, handler decide/bulk-approve (29 Des) | Masalah bisnis, persona, rumus & kebijakan default, alasan override RT-05, sensitivitas churn cliff |
+| **Dzulqarnain** | AI Agent & Core Backend | `lib/calc`, `lib/agent` (loop, tool, fungsi bersama), `lib/schemas.ts`, migrasi & SQL RPC, endpoint simulate, handler fallback (29 Des) | Loop agen, kenapa LLM tidak memegang angka, transaksi atomik, staleness, pembatasan privilege database |
+| **Array** | Frontend & Deployment | UI, endpoint pendukung, endpoint cron, rate limit wiring | Alur UI Approval Gate, kurva laba, deployment, keamanan publik |
 
 **Semua anggota** wajib bisa menjelaskan rumus RT-01 dan alur dari instruksi sampai audit log. Latihan Q&A dilakukan minimal 2 kali sebelum 17 Jan.
 
@@ -208,7 +208,7 @@ Aturan lengkap ada di **`docs/GIT_WORKFLOW.md`**. Ringkasan:
 * Pesan commit dan judul PR memakai Conventional Commits (`feat(calc): ...`, `fix(api): ...`), Bahasa Indonesia atau Inggris, konsisten per orang.
 * Setiap PR satu tujuan, di-review minimal 1 anggota lain, lolos CI (lint, `tsc`, `vitest`), dan mendapat Vercel Preview otomatis. Perubahan `PRD.md` dan `PROJECT_CONTEXT.md` disetujui **kedua** anggota lain.
 * PR yang menyentuh `lib/calc` wajib lulus `vitest`; golden values tidak diubah demi meluluskan tes.
-* Mulai 30 Des hanya perbaikan bug dan pemenuhan AC; `main` dikunci setelah 6 Jan 23.59 WIB.
+* Setelah smoke test publik (CP-4, 2 Jan) hanya perbaikan bug dan pemenuhan AC; `main` dikunci setelah 6 Jan 23.59 WIB.
 
 ### 8.2 Definition of Done
 
@@ -291,11 +291,11 @@ Semua nilai di Vercel diisi oleh **Sahl** (pemilik proyek Vercel, 25 Des). Pemil
 | Validator menolak catatan agen secara keliru (mis. pencocokan potongan kata) | Catatan override RT-05 diganti kalimat netral di video | Pencocokan kata utuh, unit test validator, agent eval memeriksa `agent_note_rejected = false` (PRD 7.4 dan 10.3) | Dzulqarnain & Sahl |
 | Seluruh pekerjaan baru dimulai 20 Des (jadwal awal 12–19 Des tidak berjalan) | Fondasi dan integrasi harus muat dalam 9 hari; terlambat berarti tidak sempat smoke test | Jalur deterministik dibangun lebih dulu (juga menjadi fallback), UI di atas fixtures sejak 21 Des, empat titik periksa (CP-1 s.d. CP-4) dan rencana pemangkasan di `TASKS.md` Bagian 3 | Semua |
 | Integrasi SSE + Gemini bermasalah di Vercel (libur akhir tahun) | Trace putus atau run terhenti saat demo | Spike dengan loop dummy di Preview paling lambat 22 Des (termasuk `maxDuration`), uji penuh paling lambat 27 Des | Array & Dzulqarnain |
-| Dzulqarnain jadi bottleneck | Jadwal mundur | Endpoint pendukung serta handler decide/bulk-approve/fallback dipegang Array; Sahl memegang `seed.sql` dan validator `agent_note`. Titik periksa 26 Des: bila UI Array belum siap, handler kembali ke Dzulqarnain | Semua |
+| Dzulqarnain jadi bottleneck | Jadwal mundur | Endpoint pendukung serta handler decide/bulk-approve/fallback dipegang Array; Sahl memegang `seed.sql` dan validator `agent_note`. Titik periksa 26 Des: bila UI Array belum siap, handler pindah. Diterapkan 29 Des: decide dan bulk-approve ke Sahl, fallback ke Dzulqarnain | Semua |
 | Juri saling bertabrakan memakai state bersama | Draf berubah tiba-tiba | `SUPERSEDED` + pesan jelas di UI + reset harian | Array |
 | Pengunjung publik mengganggu live demo final (17 Jan, voting masih berjalan) | Draf berubah atau reset di tengah presentasi | Deployment kedua dengan proyek Supabase terpisah khusus demo final (tautan tidak dipublikasikan), diuji sebelum 15 Jan; bila kuota proyek gratis tidak cukup, jalankan reset tepat sebelum sesi dan pantau trafik selama demo | Sahl (proyek Vercel) & Array (uji) |
 | Rahasia (API key) atau state demo tercampur karena Preview memakai database Production | Kunci bocor di repo publik atau demo publik berubah saat pengujian | Secret scanning + push protection, `.env.example` saja yang di-commit, env Preview dipisah dengan Supabase dev, prosedur rotasi di `GIT_WORKFLOW.md` Bagian 9–10 | Sahl & Array |
-| Bug setelah code freeze | Tidak bisa diperbaiki | Bug bash 30 Des–3 Jan, smoke test ulang 5 Jan | Semua |
+| Bug setelah code freeze | Tidak bisa diperbaiki | Bug bash setelah CP-4 (2–3 Jan), smoke test ulang 5 Jan | Semua |
 
 ---
 
@@ -326,6 +326,6 @@ Semua nilai di Vercel diisi oleh **Sahl** (pemilik proyek Vercel, 25 Des). Pemil
 
 ## 13. Prinsip Ruang Lingkup
 
-Proyek ini sengaja ramping (*lean MVP*) agar selesai tepat waktu tanpa mengorbankan jadwal belajar harian anggota tim. Setiap ide fitur baru setelah 29 Desember (smoke test publik) masuk ke daftar "Setelah Lomba" di `TASKS.md`, kecuali memperbaiki bug atau memenuhi acceptance criteria.
+Proyek ini sengaja ramping (*lean MVP*) agar selesai tepat waktu tanpa mengorbankan jadwal belajar harian anggota tim. Setiap ide fitur baru setelah 2 Januari (smoke test publik, CP-4; semula 29 Desember) masuk ke daftar "Setelah Lomba" di `TASKS.md`, kecuali memperbaiki bug atau memenuhi acceptance criteria.
 
 **Hierarki sumber kebenaran:** `PRD.md` > `PROJECT_CONTEXT.md` > `TASKS.md` > percakapan chat.

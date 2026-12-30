@@ -1,6 +1,6 @@
 # GIT_WORKFLOW.md — Aturan Kerja Git Tim Sentinel
 
-**Versi:** 1.2 · **Diperbarui:** 27 Desember 2026
+**Versi:** 1.2 · **Diperbarui:** 29 Desember 2026
 **Berlaku untuk:** Sahl, Dzulqarnain, Array, dan semua AI coding assistant yang bekerja di repositori ini
 **Kedudukan:** menjabarkan `PROJECT_CONTEXT.md` Bagian 8.1. Untuk urusan Git dokumen ini yang dipakai; bila bertentangan dengan `PRD.md` atau `PROJECT_CONTEXT.md`, keduanya yang berlaku.
 
@@ -144,7 +144,9 @@ Aturan tambahan:
 | `lib/calc/`, `lib/schemas.ts`, `lib/agent/` (kecuali `validate-note.ts`), `lib/db/`, `supabase/migrations/`, `app/api/agent/simulate/` | Dzulqarnain | Array | **Sahl wajib** bila menyentuh golden values atau `system-prompt.ts` |
 | `lib/agent/validate-note.ts` (+ tes), `supabase/seed.sql`, `scripts/agent-eval.ts` | Sahl | Dzulqarnain | Nilai `seed.sql` dicocokkan dengan PRD Bagian 10.1 |
 | `lib/format.ts` (+ tes), fixtures staging dan run agen, `vercel.json` (dari Array, 27 Des) | Sahl | Array | Array memeriksa kecocokan dengan kebutuhan UI |
-| `app/` (halaman), `components/`, endpoint pendukung, handler `decide`, `bulk-approve`, `fallback`, cron, `.github/` | Array | Dzulqarnain | Handler `decide`/`bulk-approve`/`fallback`: Dzulqarnain memeriksa pemakaian RPC dan fungsi bersama |
+| `app/` (halaman), `components/`, endpoint pendukung, cron, `.github/` | Array | Dzulqarnain | |
+| Handler `decide` dan `bulk-approve` (dari Array, 29 Des) | Sahl | Dzulqarnain | Dzulqarnain memeriksa pemakaian RPC |
+| Handler `agent/fallback` (dari Array, 29 Des) | Dzulqarnain | Sahl | Memakai fungsi evaluasi dan pembuat staging bersama, bukan salinan |
 | `PRD.md`, `PROJECT_CONTEXT.md`, `TASKS.md`, `README.md`, `AGENTS.md`, `GIT_WORKFLOW.md` | Sahl | Dzulqarnain atau Array | `PRD.md` dan `PROJECT_CONTEXT.md`: **kedua** anggota lain |
 
 ### 6.3 Aturan review
@@ -220,8 +222,8 @@ Repo ini publik, jadi **anggap apa pun yang ter-push sudah bocor**.
 
 | Periode | Aturan merge |
 | :--- | :--- |
-| Sampai 29 Des | Alur normal: PR + 1 approval + CI dan Preview hijau |
-| 30 Des – 3 Jan (bug bash) | Hanya perbaikan bug dan pemenuhan AC. PR berlabel `bug` atau menyebut AC yang dipenuhi. Fitur baru ditolak dan masuk **Setelah Lomba** (`TASKS.md`). Video direkam **setelah merge terakhir** (3 Jan), karena guidebook mewajibkan versi yang sama dengan deployment dan repo. |
+| Sampai 2 Jan (CP-4; semula 29 Des) | Alur normal: PR + 1 approval + CI dan Preview hijau |
+| Setelah CP-4 – 3 Jan (bug bash) | Hanya perbaikan bug dan pemenuhan AC. PR berlabel `bug` atau menyebut AC yang dipenuhi. Fitur baru ditolak dan masuk **Setelah Lomba** (`TASKS.md`). Video direkam **setelah merge terakhir** (3 Jan), karena guidebook mewajibkan versi yang sama dengan deployment dan repo. |
 | 4 – 5 Jan | Hanya **blocker** (build gagal, tautan atau QR rusak, bug kritis pada alur demo). Ketiga anggota setuju di grup sebelum merge. Smoke test ulang setelah merge terakhir, dan periksa apakah video masih sesuai dengan versi yang di-deploy. |
 | 5 Jan | Beri tag pada commit yang diunggah: `git tag -a v1.0.0-preliminary -m "Versi yang diunggah ke Tech League 2026" <sha>` lalu `git push origin v1.0.0-preliminary`. |
 | 6 Jan, 23.59 WIB | **Freeze.** Kunci `main` (*Lock branch*, atau aturan *Restrict updates* pada ruleset). Pastikan tidak ada bot yang membuka PR. Tidak ada PR kode lagi. |
