@@ -168,6 +168,59 @@ describe('runAgentLoop', () => {
     );
   });
 
+  it('menolak tool call sebelum rencana ditulis lalu melanjutkan setelah rencana muncul', async () => {
+    let getRouteCalls = 0;
+    const executor = fakeExecutor({
+      async getRouteCostData() {
+        getRouteCalls += 1;
+        return { summary: '6 rute ditemukan.', data: [{ route_id: 'RT-01' }] };
+      },
+    });
+    const { client, requests } = fakeClient([
+      {
+        text: null,
+        toolCalls: [{ id: 'c0', name: 'get_route_cost_data', arguments: {} }],
+        model: 'fake-model',
+      },
+      GET_ROUTE_RESPONSE,
+      EVALUATE_RESPONSE,
+      stagingResponse({
+        simulation_id: 'sim-1',
+        selections: [
+          {
+            route_id: 'RT-01',
+            selected_option: 'CONTRACT_CAPPED',
+            agent_note: VALID_AGENT_NOTE,
+          },
+        ],
+        summary_note: VALID_SUMMARY_NOTE,
+      }),
+    ]);
+    const events: SseEvent[] = [];
+    const result = await runAgentLoop({
+      runId: 'run-1c',
+      batchId: 'batch-1c',
+      instruction: 'Solar naik 20% dan tol naik 15% di semua rute.',
+      client,
+      executor,
+      onEvent: (event) => {
+        events.push(event);
+      },
+    });
+
+    expect(result.status, JSON.stringify(result)).toBe('COMPLETED');
+    expect(getRouteCalls).toBe(1);
+    const planError = requests[1]?.messages.find(
+      (message) =>
+        message.role === 'tool' && message.content.includes('Rencana kerja belum ditulis'),
+    );
+    expect(planError).toBeDefined();
+    const planIndex = events.findIndex((event) => event.event === 'plan');
+    const firstToolCallIndex = events.findIndex((event) => event.event === 'tool_call');
+    expect(planIndex).toBeGreaterThanOrEqual(0);
+    expect(planIndex).toBeLessThan(firstToolCallIndex);
+  });
+
   it('menutup run langsung setelah staging_created tanpa memanggil model lagi', async () => {
     const requests: LlmGenerateRequest[] = [];
     let call = 0;
@@ -223,7 +276,7 @@ describe('runAgentLoop', () => {
     });
     const { client, requests } = fakeClient([
       {
-        text: null,
+        text: 'Rencana: ambil data, evaluasi, usulkan.',
         toolCalls: [{ id: 'c1', name: 'resolve_staging_decision', arguments: {} }],
         model: 'fake-model',
       },

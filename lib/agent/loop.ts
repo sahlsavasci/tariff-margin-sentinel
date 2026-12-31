@@ -65,6 +65,12 @@ type ExpectedToolName =
 const MISSING_SHOCK_MESSAGE =
   'Instruksi belum menyebut besaran kenaikan biaya, misalnya "solar naik 20%". Tambahkan besarannya lalu jalankan lagi.';
 
+const MISSING_SHOCK_REMINDER =
+  'Jika instruksi tidak menyebut besaran kenaikan biaya, jangan panggil evaluate_route_options dan jangan menebak. Jika ada, lanjutkan.';
+
+const PLAN_REQUIRED_MESSAGE =
+  'Rencana kerja belum ditulis. Tulis rencana 3-5 langkah terlebih dahulu sebelum memanggil tool apa pun.';
+
 /**
  * Placeholder yang lolos skema panjang `create_staging_rate_proposal` saat
  * `summary_note` sudah ditolak dua kali. Nilai ini tidak pernah ditampilkan
@@ -388,7 +394,7 @@ export async function runAgentLoop(options: AgentLoopOptions): Promise<AgentLoop
           });
           messages.push({
             role: 'user',
-            content: 'Lanjutkan ke langkah tool berikutnya sesuai rencana.',
+            content: MISSING_SHOCK_REMINDER,
           });
           continue;
         }
@@ -406,8 +412,7 @@ export async function runAgentLoop(options: AgentLoopOptions): Promise<AgentLoop
           });
           messages.push({
             role: 'user',
-            content:
-              'Panggil evaluate_route_options dengan cost_shocks sesuai besaran pada instruksi.',
+            content: MISSING_SHOCK_REMINDER,
           });
           continue;
         }
@@ -432,8 +437,9 @@ export async function runAgentLoop(options: AgentLoopOptions): Promise<AgentLoop
         continue;
       }
 
-      if (response.text && response.text.trim().length > 0 && !planEmitted) {
-        await emit({ event: 'plan', data: { text: response.text.trim() } });
+      const responseText = response.text?.trim() ?? '';
+      if (responseText.length > 0 && !planEmitted) {
+        await emit({ event: 'plan', data: { text: responseText } });
         planEmitted = true;
       }
       messages.push({
@@ -442,6 +448,13 @@ export async function runAgentLoop(options: AgentLoopOptions): Promise<AgentLoop
         toolCalls: response.toolCalls,
         ...(response.rawContent !== undefined ? { rawContent: response.rawContent } : {}),
       });
+
+      if (!planEmitted) {
+        for (const call of response.toolCalls) {
+          appendToolError(messages, call, PLAN_REQUIRED_MESSAGE);
+        }
+        continue;
+      }
 
       for (const call of response.toolCalls) {
         const parsedTool = ToolNameSchema.safeParse(call.name);
