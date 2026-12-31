@@ -5,6 +5,7 @@ import {
   RATE_LIMITS,
   checkRateLimits,
   getClientIp,
+  getIpHash,
   hashIp,
   rateLimitKey,
   secondsUntilWindowEnd,
@@ -40,6 +41,28 @@ describe('rate limit helpers', () => {
   it('menghitung sisa waktu jendela tetap', () => {
     expect(secondsUntilWindowEnd(600, 600_000)).toBe(600);
     expect(secondsUntilWindowEnd(600, 600_000 + 60_000)).toBe(540);
+  });
+
+  it('getIpHash menolak RATE_LIMIT_SALT kosong', () => {
+    const previous = process.env.RATE_LIMIT_SALT;
+    delete process.env.RATE_LIMIT_SALT;
+    try {
+      const request = new Request('http://localhost', {
+        headers: { 'x-forwarded-for': '203.0.113.5' },
+      });
+      expect(() => getIpHash(request)).toThrow(/RATE_LIMIT_SALT/);
+      expect(() => getIpHash(request, '   ')).toThrow(/RATE_LIMIT_SALT/);
+    } finally {
+      if (previous === undefined) delete process.env.RATE_LIMIT_SALT;
+      else process.env.RATE_LIMIT_SALT = previous;
+    }
+  });
+
+  it('getIpHash memakai salt eksplisit', () => {
+    const request = new Request('http://localhost', {
+      headers: { 'x-forwarded-for': '203.0.113.5' },
+    });
+    expect(getIpHash(request, 'rahasia')).toBe(hashIp('203.0.113.5', 'rahasia'));
   });
 
   it('memanggil hit_rate_limit untuk setiap jendela dan mengembalikan 429 saat salah satu penuh', async () => {

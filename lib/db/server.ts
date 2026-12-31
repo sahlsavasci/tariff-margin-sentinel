@@ -11,6 +11,8 @@
  *   diserialisasi per run_id lewat antrian promise di memori proses.
  */
 
+import 'server-only';
+
 import { createClient, type SupabaseClient } from '@supabase/supabase-js';
 
 import type { SseEvent } from '../schemas';
@@ -55,6 +57,37 @@ function requireEnv(name: 'SUPABASE_URL' | 'SUPABASE_SERVICE_ROLE_KEY'): string 
   return value;
 }
 
+function isLegacyAnonJwt(key: string): boolean {
+  const parts = key.split('.');
+  if (parts.length !== 3) return false;
+  try {
+    const payload = JSON.parse(
+      Buffer.from(parts[1], 'base64url').toString('utf8'),
+    ) as { role?: unknown };
+    return payload.role === 'anon';
+  } catch {
+    return false;
+  }
+}
+
+/**
+ * Supabase key baru memisahkan publishable (`sb_publishable_...`) dan secret
+ * (`sb_secret_...`). Key publishable/anon berjalan sebagai role anon sehingga
+ * dengan RLS tanpa policy publik hasilnya selalu kosong. Tolak lebih awal agar
+ * salah konfigurasi tidak terlihat seperti tabel kosong.
+ */
+function assertServiceRoleKey(key: string): void {
+  if (
+    key.startsWith('sb_publishable_') ||
+    key.startsWith('sb_anon_') ||
+    isLegacyAnonJwt(key)
+  ) {
+    throw new Error(
+      'SUPABASE_SERVICE_ROLE_KEY berisi publishable/anon key. Gunakan secret/service-role key dari dashboard Supabase (Project Settings -> API Keys).',
+    );
+  }
+}
+
 type GlobalWithSupabase = typeof globalThis & {
   __tariffMarginSentinelSupabaseAdmin?: SupabaseClient;
 };
@@ -69,6 +102,7 @@ export function getSupabaseAdmin(): SupabaseClient {
 
   const url = normalizeSupabaseUrl(requireEnv('SUPABASE_URL'));
   const serviceRoleKey = requireEnv('SUPABASE_SERVICE_ROLE_KEY');
+  assertServiceRoleKey(serviceRoleKey);
 
   const client = createClient(url, serviceRoleKey, {
     auth: {

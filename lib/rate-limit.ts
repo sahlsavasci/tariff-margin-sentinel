@@ -48,8 +48,17 @@ export function hashIp(ip: string, salt: string): string {
   return createHash('sha256').update(`${salt}:${ip}`).digest('hex');
 }
 
-export function getIpHash(request: Request, salt: string = process.env.RATE_LIMIT_SALT ?? ''): string {
-  return hashIp(getClientIp(request), salt);
+export function getIpHash(
+  request: Request,
+  salt: string | undefined = process.env.RATE_LIMIT_SALT,
+): string {
+  const resolvedSalt = salt?.trim();
+  if (!resolvedSalt) {
+    throw new Error(
+      'RATE_LIMIT_SALT belum diisi. Isi env RATE_LIMIT_SALT dengan nilai rahasia acak sebelum memakai rate limit.',
+    );
+  }
+  return hashIp(getClientIp(request), resolvedSalt);
 }
 
 export function rateLimitKey(ipHash: string, endpoint: string, windowSeconds: number): string {

@@ -13,6 +13,12 @@ async function loadModule() {
   return import('./server');
 }
 
+function fakeJwt(payload: Record<string, unknown>): string {
+  const encode = (value: unknown) =>
+    Buffer.from(JSON.stringify(value)).toString('base64url');
+  return `${encode({ alg: 'HS256', typ: 'JWT' })}.${encode(payload)}.signature`;
+}
+
 function makeFakeClient(initialTrace: SseEvent[] = []) {
   let trace = [...initialTrace];
   const updates: Record<string, unknown>[] = [];
@@ -122,6 +128,20 @@ describe('validasi env & singleton', () => {
     expect(getSupabaseAdmin()).toBe(first);
     expect(supabaseAdmin.from).toBeTypeOf('function');
   });
+
+  it('menolak publishable key sebagai SUPABASE_SERVICE_ROLE_KEY', async () => {
+    process.env.SUPABASE_URL = 'https://abc.supabase.co';
+    process.env.SUPABASE_SERVICE_ROLE_KEY = 'sb_publishable_contoh';
+    const { getSupabaseAdmin } = await loadModule();
+    expect(() => getSupabaseAdmin()).toThrow(/publishable\/anon key/);
+  });
+
+  it('menolak legacy anon JWT sebagai SUPABASE_SERVICE_ROLE_KEY', async () => {
+    process.env.SUPABASE_URL = 'https://abc.supabase.co';
+    process.env.SUPABASE_SERVICE_ROLE_KEY = fakeJwt({ role: 'anon' });
+    const { getSupabaseAdmin } = await loadModule();
+    expect(() => getSupabaseAdmin()).toThrow(/publishable\/anon key/);
+  });
 });
 
 describe('appendAgentRunTrace', () => {
@@ -175,6 +195,32 @@ describe('appendAgentRunTrace', () => {
     await expect(
       appendAgentRunTrace('run-1', { event: 'plan', text: 'x' }),
     ).rejects.toThrow(/bukan array JSONB/);
+  });
+});
+
+describe('finishAgentRun', () => {
+  it('memperbarui status akhir dan kolom ringkasan tanpa menambah trace', async () => {
+    const fake = makeFakeClient();
+    g.__tariffMarginSentinelSupabaseAdmin = fake.client;
+    const { finishAgentRun } = await loadModule();
+
+    await finishAgentRun('run-1', {
+      status: 'COMPLETED',
+      durationMs: 42,
+      executiveSummary: 'ringkasan akhir',
+      simulationId: 'sim-1',
+      toolCallsCount: 3,
+    });
+
+    expect(fake.updates).toHaveLength(1);
+    expect(fake.getLastUpdate()).toMatchObject({
+      status: 'COMPLETED',
+      duration_ms: 42,
+      executive_summary: 'ringkasan akhir',
+      simulation_id: 'sim-1',
+      tool_calls_count: 3,
+    });
+    expect(fake.getLastUpdate().finished_at).toEqual(expect.any(String));
   });
 });
 
