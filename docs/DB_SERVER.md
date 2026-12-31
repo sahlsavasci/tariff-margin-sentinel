@@ -26,10 +26,13 @@ oleh endpoint agent (`POST /api/agent/simulate`, `POST /api/agent/fallback`,
 - **Lazy init.** Env baru divalidasi saat client pertama kali dipakai, bukan saat
   modul diimpor, agar `next build` tanpa secret tidak ikut gagal.
 - **Privilege database.** Migrasi `20261230000005_service_role_grants.sql`
-  memberi `service_role` hanya hak yang dibutuhkan aplikasi. Role aplikasi tidak
-  punya `UPDATE`/`DELETE` pada `routes`/`route_costs`, tidak punya tulis pada
-  `audit_logs`, dan tidak punya `DELETE` pada `agent_runs`, `simulations`, atau
-  `rate_staging`. Perubahan tarif hanya lewat RPC `SECURITY DEFINER`.
+  memberi `service_role` hak yang dibutuhkan aplikasi, lalu
+  `20261231000006_revoke_default_service_role_grants.sql` mencabut sisa default
+  grant Supabase yang lebih luas dan memberi ulang hanya hak minimal. Role
+  aplikasi tidak punya `UPDATE`/`DELETE` pada `routes`/`route_costs`, tidak punya
+  tulis pada `audit_logs`, tidak punya `DELETE` pada `agent_runs`, `simulations`,
+  atau `rate_staging`, dan tidak punya akses langsung ke `rate_limits` (hanya
+  lewat RPC `hit_rate_limit`). Perubahan tarif hanya lewat RPC `SECURITY DEFINER`.
 
 ## Export
 
