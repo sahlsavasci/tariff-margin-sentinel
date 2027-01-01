@@ -150,11 +150,13 @@ describe('appendAgentRunTrace', () => {
     g.__tariffMarginSentinelSupabaseAdmin = fake.client;
     const { appendAgentRunTrace } = await loadModule();
 
-    const first: SseEvent = { event: 'plan', text: 'langkah pertama' };
+    const first: SseEvent = {
+      event: 'plan',
+      data: { text: 'langkah pertama' },
+    };
     const second: SseEvent = {
       event: 'run_completed',
-      run_id: 'run-1',
-      duration_ms: 10,
+      data: { run_id: 'run-1', duration_ms: 10 },
     };
 
     // Sengaja dipanggil tanpa await berurutan (seperti loop cepat).
@@ -169,6 +171,20 @@ describe('appendAgentRunTrace', () => {
       duration_ms: 10,
     });
     expect(fake.getLastUpdate().finished_at).toEqual(expect.any(String));
+  });
+
+  it('menerima event trace-only summary_note_rejected dengan amplop { event, data }', async () => {
+    const fake = makeFakeClient();
+    g.__tariffMarginSentinelSupabaseAdmin = fake.client;
+    const { appendAgentRunTrace } = await loadModule();
+
+    const entry: SseEvent = {
+      event: 'summary_note_rejected',
+      data: { message: 'catatan ringkasan ditolak' },
+    };
+    await appendAgentRunTrace('run-1', entry);
+
+    expect(fake.getTrace()).toEqual([entry]);
   });
 
   it('menolak menimpa trace yang bukan array', async () => {
@@ -193,7 +209,10 @@ describe('appendAgentRunTrace', () => {
     const { appendAgentRunTrace } = await loadModule();
 
     await expect(
-      appendAgentRunTrace('run-1', { event: 'plan', text: 'x' }),
+      appendAgentRunTrace('run-1', {
+        event: 'plan',
+        data: { text: 'x' },
+      }),
     ).rejects.toThrow(/bukan array JSONB/);
   });
 });

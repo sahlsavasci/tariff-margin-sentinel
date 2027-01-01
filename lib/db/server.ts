@@ -137,12 +137,7 @@ export const supabaseAdmin: SupabaseClient = new Proxy({} as SupabaseClient, {
 export type AgentMode = 'AGENT' | 'FALLBACK';
 export type AgentRunStatus = 'RUNNING' | 'COMPLETED' | 'FAILED';
 
-export interface SummaryNoteRejectedTraceEvent {
-  event: 'summary_note_rejected';
-  message?: string;
-}
-
-export type AgentTraceEntry = SseEvent | SummaryNoteRejectedTraceEvent;
+export type AgentTraceEntry = SseEvent;
 
 export interface AgentRunRow {
   run_id: string;

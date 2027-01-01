@@ -51,7 +51,7 @@ oleh endpoint agent (`POST /api/agent/simulate`, `POST /api/agent/fallback`,
 
 Tipe pendukung: `AgentMode` (`AGENT` | `FALLBACK`), `AgentRunStatus`
 (`RUNNING` | `COMPLETED` | `FAILED`), `AgentRunRow`, `PublicAgentRunRow`,
-`AgentTraceEntry`, `SummaryNoteRejectedTraceEvent`, `CreateAgentRunInput`,
+`AgentTraceEntry` (alias `SseEvent`), `CreateAgentRunInput`,
 `EnsureAgentRunInput`, `AgentRunFinish`, `RunningRunLock`.
 
 ### Bentuk input `createAgentRun` / `ensureAgentRun`
@@ -90,10 +90,10 @@ Tipe pendukung: `AgentMode` (`AGENT` | `FALLBACK`), `AgentRunStatus`
 
 - Kolom `trace` adalah **`JSONB` array** event SSE (PRD 8.3/9.3), default `'[]'`.
   Bukan objek.
-- Isi event mengikuti `AgentTraceEntry` (`SseEvent` di `lib/schemas.ts`), dengan
-  tambahan event trace-only `summary_note_rejected`. Setelah perubahan amplop
-  event `{ event, data }` dari PR loop agen masuk `main`, tipe ini diselaraskan
-  menjadi `SseEvent` dengan amplop penuh.
+- `AgentTraceEntry` adalah alias langsung dari `SseEvent` di `lib/schemas.ts`.
+  Setiap elemen memakai amplop penuh `{ event, data }`, termasuk event trace-only
+  `summary_note_rejected` (`data.message` opsional) yang hanya ditulis ke trace
+  dan tidak di-stream ke klien.
 - `appendAgentRunTrace` membaca array terbaru, menambah entry di akhir, lalu
   menulis array baru. Bila `trace` di DB ternyata bukan array, helper melempar
   error dan **tidak** menimpa data.
