@@ -44,9 +44,9 @@ Sesuai Bagian 3, rencana pemangkasan perlu dibahas bertiga; **belum berlaku** se
 
 **Urutan merge yang tersisa**
 
-1. `feat/db-agent-runtime` (D): belum ada PR. Tiga objek trace di `lib/db/server.test.ts` perlu mengikuti bentuk `{ event, data }`.
+1. `feat/db-agent-runtime` (D): PR #19, CI hijau, menunggu review.
 2. `feat/api-agent-simulate`, `feat/api-agent-fallback`, `feat/api-agent-runs-latest` (D), dan `feat/api-staging-decisions` (S). `simulate` dan `fallback` juga perlu penyesuaian trace yang sama.
-3. PR #17 Approval Gate (A) dan PR #18 perbaikan skrip eval (S): tidak bergantung pada nomor 1 dan 2; menunggu review dan *Update branch*.
+3. PR #17 Approval Gate (A): sudah di-approve, tinggal *Update branch* dan merge. PR #18 perbaikan skrip eval (S): menunggu review. Keduanya tidak bergantung pada nomor 1 dan 2.
 4. Endpoint `routes`, `staging`, `audit-logs`, `demo/reset`, `cron/daily`; halaman `/audit`; panel trace; UI tersambung ke API (A): belum ada kode yang di-push.
 
 Semua branch di nomor 1–3 sudah dicoba digabung di atas `main` (1 Jan): dengan penyesuaian trace, typecheck bersih dan 339 tes lulus.
@@ -131,7 +131,7 @@ Semua branch di nomor 1–3 sudah dicoba digabung di atas `main` (1 Jan): dengan
 **Dzulqarnain**
 - [x] **21–23 Des** `lib/schemas.ts` (Zod) dan `lib/calc` + golden tests hijau (seluruh baris Lampiran A.1–A.4) → **CP-1**. Selesai 28 Des: PR #8 dan #10 di-merge
 - ~~**22 Des** Spike SSE + Gemini dengan loop dummy~~ — Diganti uji penuh dengan loop sungguhan (T-03)
-- [ ] **Mendesak** PR `feat/db-agent-runtime`: klien Supabase server, helper `agent_runs`, rate limit, migrasi 5 dan 6
+- [ ] **Mendesak** PR #19 `feat/db-agent-runtime`: klien Supabase server, helper `agent_runs`, rate limit, migrasi 5 dan 6
 - [x] **23–25 Des** Migrasi 7 tabel, trigger audit (UPDATE/DELETE per baris + TRUNCATE), pencabutan privilege tulis, 4 RPC; memuat `seed.sql` dari Sahl. Selesai 28 Des: PR #9 di-merge
 - [x] **25 Des** `evaluate_route_options` + fungsi evaluasi dan pembuat staging bersama di `lib/agent/`. Selesai 30 Des: PR #15 di-merge
 - [x] **26–27 Des** Loop Gemini dengan tiga tool dan validasi catatan. Selesai 31 Des: PR #16 di-merge
@@ -146,7 +146,7 @@ Semua branch di nomor 1–3 sudah dicoba digabung di atas `main` (1 Jan): dengan
 - [x] **20–21 Des** Skeleton Next.js (PR) dan `fixtures/*.json` sesuai PRD Bagian 9.5. Selesai: PR #6 di-merge 25 Des (deploy Vercel pindah ke Sahl, T-12)
 - [x] **28 Des** Review PR #11 (`lib/format.ts`, fixtures, `vercel.json`). Selesai: di-approve 28 Des
 - [x] **22–23 Des** KPI, tabel rute, panel skenario di atas fixtures. Selesai 31 Des: PR #14 di-merge
-- [ ] **24 Des** Approval Gate + kurva laba: PR #17, menunggu review dan *Update branch*
+- [ ] **24 Des** Approval Gate + kurva laba: PR #17, sudah di-approve, tinggal *Update branch* dan merge
 - [ ] **Mendesak** Endpoint `routes`, `staging`, `audit-logs`, `demo/reset`, `cron/daily` (memeriksa `Authorization: Bearer <CRON_SECRET>`, format yang dikirim Vercel Cron; `vercel.json` sudah ada); halaman `/audit`; panel trace + polling. Rate limit memakai `lib/rate-limit.ts` dari Dzulqarnain
 - ~~**26 Des** Handler `staging/[stagingId]/decide`, `staging/bulk-approve`, `agent/fallback`~~ — **Pindah 29 Des:** `decide` dan `bulk-approve` ke Sahl, `agent/fallback` ke Dzulqarnain.
 - [ ] **27–28 Des** Sambungkan UI ke API asli (lepas dari fixtures); uji mobile 375 px
@@ -194,9 +194,9 @@ Aturan setelah CP-4 (2 Jan): hanya perbaikan bug dan pemenuhan acceptance criter
 
 **Sahl**
 - [ ] 3–6 screenshot aplikasi berjalan (keterangan 1 baris)
-- [ ] Video demo satu take (lihat skrip di `docs/PROJECT_CONTEXT.md` Bagian 9), direkam **3 Jan setelah merge terakhir**; harus versi yang sama dengan deployment dan repo pada batas unggah
+- [ ] Video demo satu take (skrip: `docs/SKRIP_VIDEO.md` di Project Claude Sahl; menggantikan naskah ringkas di `docs/PROJECT_CONTEXT.md` Bagian 9), direkam **3 Jan setelah merge terakhir**; harus versi yang sama dengan deployment dan repo pada batas unggah
 - [ ] Proposal Teknis PDF (sampul dari template resmi, T-09)
-- [ ] Poster 4:5 (1080 × 1350 px) dengan QR ke app tanpa login
+- [ ] Poster 4:5 (1080 × 1350 px) dengan QR ke app tanpa login. Draf selesai 31 Des; sisa: QR, cuplikan UI dari versi yang di-deploy, ejaan nama anggota
 - [ ] Surat Orisinalitas (T-08: tanda tangan ketua di atas meterai, deklarasi pemakaian AI)
 
 **Dzulqarnain**
