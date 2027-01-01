@@ -353,18 +353,25 @@ describe('GetRouteCostDataArgsSchema (PRD 9.1)', () => {
   });
 });
 
-describe('SseEventSchema (PRD 9.3)', () => {
-  it('menerima event plan', () => {
-    ok(SseEventSchema.safeParse({ event: 'plan', text: 'Rencana tiga langkah.' }));
+describe('SseEventSchema (PRD 9.3, 9.5)', () => {
+  it('menerima event plan dalam bentuk { event, data }', () => {
+    ok(
+      SseEventSchema.safeParse({
+        event: 'plan',
+        data: { text: 'Rencana tiga langkah.' },
+      }),
+    );
   });
 
   it('menerima run_failed dengan error code PRD', () => {
     ok(
       SseEventSchema.safeParse({
         event: 'run_failed',
-        run_id: 'run-1',
-        error_code: 'INSTRUCTION_MISSING_SHOCK',
-        message: 'Besaran kenaikan biaya diperlukan.',
+        data: {
+          run_id: 'run-1',
+          error_code: 'INSTRUCTION_MISSING_SHOCK',
+          message: 'Besaran kenaikan biaya diperlukan.',
+        },
       }),
     );
   });
@@ -373,25 +380,43 @@ describe('SseEventSchema (PRD 9.3)', () => {
     ok(
       SseEventSchema.safeParse({
         event: 'tool_call',
-        step: 1,
-        tool_name: 'get_route_cost_data',
-        args: { route_filter: 'FTL' },
+        data: {
+          step: 1,
+          tool_name: 'get_route_cost_data',
+          args: { route_filter: 'FTL' },
+        },
       }),
     );
+  });
+
+  it('menerima summary_note_rejected (trace saja, PRD 9.2)', () => {
+    ok(
+      SseEventSchema.safeParse({
+        event: 'summary_note_rejected',
+        data: { message: 'summary_note gagal validasi dua kali dan dibuang.' },
+      }),
+    );
+    ok(SseEventSchema.safeParse({ event: 'summary_note_rejected', data: {} }));
+  });
+
+  it('menolak bentuk datar lama (payload di luar data)', () => {
+    fail(SseEventSchema.safeParse({ event: 'plan', text: 'Rencana tiga langkah.' }));
   });
 
   it('menolak tool yang tidak dideklarasikan ke Gemini (PRD 9.1)', () => {
     fail(
       SseEventSchema.safeParse({
         event: 'tool_call',
-        step: 1,
-        tool_name: 'resolve_staging_decision',
-        args: {},
+        data: {
+          step: 1,
+          tool_name: 'resolve_staging_decision',
+          args: {},
+        },
       }),
     );
   });
 
   it('menolak event tak dikenal', () => {
-    fail(SseEventSchema.safeParse({ event: 'mystery' }));
+    fail(SseEventSchema.safeParse({ event: 'mystery', data: {} }));
   });
 });

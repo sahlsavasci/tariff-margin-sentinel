@@ -347,41 +347,67 @@ export const StagingListQuerySchema = z.object({
 export type StagingListQuery = z.infer<typeof StagingListQuerySchema>;
 
 /* ========================================================================== */
-/* Event SSE dan trace `agent_runs` (PRD 9.3)                                 */
+/* Event SSE dan trace `agent_runs` (PRD 9.3, 9.5)                            */
 /* ========================================================================== */
 
+/**
+ * Satu event dalam amplop `{ event, data }` — bentuk yang sama untuk elemen
+ * `agent_runs.trace` (PRD 9.5) dan payload wire SSE (`event: <type>`,
+ * `data: <payload JSON>`). `summary_note_rejected` hanya dicatat di trace,
+ * tidak di-stream ke klien (PRD 9.2, AC-16).
+ */
 export const SseEventSchema = z.discriminatedUnion('event', [
-  z.object({ event: z.literal('run_started'), run_id: z.string().min(1), batch_id: BatchIdSchema }),
-  z.object({ event: z.literal('plan'), text: z.string().min(1) }),
+  z.object({
+    event: z.literal('run_started'),
+    data: z.object({ run_id: z.string().min(1), batch_id: BatchIdSchema }),
+  }),
+  z.object({ event: z.literal('plan'), data: z.object({ text: z.string().min(1) }) }),
   z.object({
     event: z.literal('tool_call'),
-    step: z.number().int().min(1),
-    tool_name: ToolNameSchema,
-    args: z.record(z.string(), z.unknown()),
+    data: z.object({
+      step: z.number().int().min(1),
+      tool_name: ToolNameSchema,
+      args: z.record(z.string(), z.unknown()),
+    }),
   }),
   z.object({
     event: z.literal('tool_result'),
-    step: z.number().int().min(1),
-    tool_name: ToolNameSchema,
-    summary: z.string().min(1),
+    data: z.object({
+      step: z.number().int().min(1),
+      tool_name: ToolNameSchema,
+      summary: z.string().min(1),
+    }),
   }),
   z.object({
     event: z.literal('staging_created'),
-    simulation_id: SimulationIdSchema,
-    low_risk_count: z.number().int().min(0),
-    high_risk_count: z.number().int().min(0),
+    data: z.object({
+      simulation_id: SimulationIdSchema,
+      low_risk_count: z.number().int().min(0),
+      high_risk_count: z.number().int().min(0),
+    }),
   }),
-  z.object({ event: z.literal('summary'), executive_summary: z.string().min(1) }),
+  z.object({
+    event: z.literal('summary'),
+    data: z.object({ executive_summary: z.string().min(1) }),
+  }),
   z.object({
     event: z.literal('run_completed'),
-    run_id: z.string().min(1),
-    duration_ms: z.number().int().min(0),
+    data: z.object({
+      run_id: z.string().min(1),
+      duration_ms: z.number().int().min(0),
+    }),
   }),
   z.object({
     event: z.literal('run_failed'),
-    run_id: z.string().min(1),
-    error_code: ErrorCodeSchema,
-    message: z.string().min(1),
+    data: z.object({
+      run_id: z.string().min(1),
+      error_code: ErrorCodeSchema,
+      message: z.string().min(1),
+    }),
+  }),
+  z.object({
+    event: z.literal('summary_note_rejected'),
+    data: z.object({ message: z.string().min(1).optional() }),
   }),
 ]);
 export type SseEvent = z.infer<typeof SseEventSchema>;
