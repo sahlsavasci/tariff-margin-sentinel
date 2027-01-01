@@ -762,7 +762,7 @@ Cara menjalankan: `npx tsx scripts/agent-eval.ts --base-url <URL lokal atau Prev
 
 **Tahap Final:** Demonstrasi Live & Eksekusi Agen AI 30% · Penguasaan Teknis & Tanya Jawab 25% · Fungsionalitas & Stabilitas Aplikasi 20% · Kualitas Presentasi & Pitch Deck 15% · UI/UX & Kesiapan Pengguna 10%.
 
-**Implikasi prioritas:** 45% nilai Preliminary (agen 25% + fungsionalitas 20%) dan 50% nilai Final (demo live 30% + stabilitas 20%) bergantung pada produk yang berjalan stabil. Jalur deterministik yang andal dan satu run agen yang konsisten lebih bernilai daripada fitur tambahan. Penalti: berkas tidak sesuai format −5 poin; pemakaian AI tanpa deklarasi atau data palsu −15 poin; durasi video di luar 90 detik–3 menit −5 poin.
+**Implikasi prioritas:** 45% nilai Preliminary (agen 25% + fungsionalitas 20%) dan 50% nilai Final (demo live 30% + stabilitas 20%) bergantung pada produk yang berjalan stabil. Jalur deterministik yang andal dan satu run agen yang konsisten lebih bernilai daripada fitur tambahan. Penalti: berkas tidak sesuai format −5 poin; pemakaian AI tanpa deklarasi atau data palsu termasuk pelanggaran besar: diskualifikasi dan pencabutan penghargaan (guidebook hal. 25); durasi video di luar 90 detik–3 menit −5 poin.
 
 ---
 
