@@ -7,7 +7,10 @@
  *     npx vitest run lib/agent/cp2.integration.test.ts
  *
  * Test membuat agent_runs/simulations/rate_staging sendiri dengan batch_id
- * unik lalu menghapusnya di afterAll (tidak pernah menyentuh audit_logs).
+ * unik lalu menandai baris test sebagai non-aktif di afterAll (tidak pernah
+ * menyentuh audit_logs). Role aplikasi tidak punya hak DELETE ke tabel-tabel
+ * tersebut sejak migrasi grant service_role (PRD 4.1); cleanup karena itu
+ * memakai UPDATE yang memang diizinkan, bukan menambah grant DELETE.
  * RPC keputusan sengaja tidak diuji di sini karena mengubah routes dan
  * menulis audit_logs yang immutable (di luar scope CP-2).
  */
@@ -88,11 +91,22 @@ integration('CP-2 integrasi Supabase (migrasi + seed)', () => {
     const batchIds = createdRuns.map((run) => run.batchId);
     const runIds = createdRuns.map((run) => run.runId);
     if (batchIds.length > 0) {
-      await client.from('rate_staging').delete().in('batch_id', batchIds);
+      await client
+        .from('rate_staging')
+        .update({ status: 'CANCELLED', resolved_at: new Date().toISOString() })
+        .in('batch_id', batchIds);
     }
     if (runIds.length > 0) {
-      await client.from('simulations').delete().in('run_id', runIds);
-      await client.from('agent_runs').delete().in('run_id', runIds);
+      // `simulations` tidak punya kolom status dan role aplikasi tidak boleh
+      // DELETE; baris simulation test dibiarkan (tidak menjadi PENDING).
+      await client
+        .from('agent_runs')
+        .update({
+          status: 'FAILED',
+          error_code: 'IT_CLEANUP',
+          finished_at: new Date().toISOString(),
+        })
+        .in('run_id', runIds);
     }
     for (const row of externalPending) {
       await client
