@@ -24,7 +24,7 @@
 
 | Tanggal | Peristiwa | Implikasi |
 | :--- | :--- | :--- |
-| **2 Jan 2027** (semula 29 Des) | Smoke test publik (CP-4) | Aplikasi live di Vercel dan diuji dari HP + jaringan luar |
+| **4 Jan 2027** (semula 29 Des, lalu 2 Jan) | Smoke test publik (CP-4) | Aplikasi live di Vercel dan diuji dari HP + jaringan luar |
 | **5 Jan 2027** | Target unggah tim (H-1) | Semua berkas dan tautan final |
 | **6 Jan 2027, 23.59 WIB** | Batas unggah Preliminary + **code freeze** | Terlambat 1 menit = ditolak; kode tidak boleh diubah setelahnya |
 | **11 Jan 2027** | Pengumuman 5 finalis | Finalis konfirmasi kehadiran paling lambat 11 Jan 23.59 WIB |
@@ -156,16 +156,16 @@ Berlaku untuk semua kode, termasuk kode yang ditulis dengan bantuan AI coding as
   page.tsx                      # dashboard utama
   audit/page.tsx                # riwayat keputusan
   api/
-    routes/route.ts             # Array
+    routes/route.ts             # Sahl
     agent/simulate/route.ts     # Dzulqarnain (SSE)
     agent/fallback/route.ts     # Dzulqarnain (dari Array, 29 Des; memanggil fungsi bersama)
-    agent-runs/latest/route.ts  # Array
-    staging/route.ts            # Array
+    agent-runs/latest/route.ts  # Dzulqarnain
+    staging/route.ts            # Sahl
     staging/bulk-approve/route.ts       # Sahl (dari Array, 29 Des; RPC SQL: Dzulqarnain)
     staging/[stagingId]/decide/route.ts # Sahl (dari Array, 29 Des; RPC SQL: Dzulqarnain)
-    audit-logs/route.ts         # Array
-    demo/reset/route.ts         # Array
-    cron/daily/route.ts         # Array
+    audit-logs/route.ts         # Sahl
+    demo/reset/route.ts         # Sahl
+    cron/daily/route.ts         # Sahl
 /components                     # Array (shadcn/ui + komponen fitur)
 /lib
   calc/                         # Dzulqarnain: rumus murni + golden tests
@@ -208,7 +208,7 @@ Aturan lengkap ada di **`docs/GIT_WORKFLOW.md`**. Ringkasan:
 * Pesan commit dan judul PR memakai Conventional Commits (`feat(calc): ...`, `fix(api): ...`), Bahasa Indonesia atau Inggris, konsisten per orang.
 * Setiap PR satu tujuan, di-review minimal 1 anggota lain, lolos CI (lint, `tsc`, `vitest`), dan mendapat Vercel Preview otomatis. Perubahan `PRD.md` dan `PROJECT_CONTEXT.md` disetujui **kedua** anggota lain.
 * PR yang menyentuh `lib/calc` wajib lulus `vitest`; golden values tidak diubah demi meluluskan tes.
-* Setelah smoke test publik (CP-4, 2 Jan) hanya perbaikan bug dan pemenuhan AC; `main` dikunci setelah 6 Jan 23.59 WIB.
+* Setelah smoke test publik (CP-4, 4 Jan) hanya perbaikan bug dan pemenuhan AC; `main` dikunci setelah 6 Jan 23.59 WIB.
 
 ### 8.2 Definition of Done
 
@@ -295,7 +295,7 @@ Semua nilai di Vercel diisi oleh **Sahl** (pemilik proyek Vercel, 25 Des). Pemil
 | Juri saling bertabrakan memakai state bersama | Draf berubah tiba-tiba | `SUPERSEDED` + pesan jelas di UI + reset harian | Array |
 | Pengunjung publik mengganggu live demo final (17 Jan, voting masih berjalan) | Draf berubah atau reset di tengah presentasi | Deployment kedua dengan proyek Supabase terpisah khusus demo final (tautan tidak dipublikasikan), diuji sebelum 15 Jan; bila kuota proyek gratis tidak cukup, jalankan reset tepat sebelum sesi dan pantau trafik selama demo | Sahl (proyek Vercel) & Array (uji) |
 | Rahasia (API key) atau state demo tercampur karena Preview memakai database Production | Kunci bocor di repo publik atau demo publik berubah saat pengujian | Secret scanning + push protection, `.env.example` saja yang di-commit, env Preview dipisah dengan Supabase dev, prosedur rotasi di `GIT_WORKFLOW.md` Bagian 9–10 | Sahl & Array |
-| Bug setelah code freeze | Tidak bisa diperbaiki | Bug bash setelah CP-4 (2–3 Jan), smoke test ulang 5 Jan | Semua |
+| Bug setelah code freeze | Tidak bisa diperbaiki | Bug bash setelah CP-4 (4–5 Jan), smoke test ulang 5 Jan | Semua |
 
 ---
 
@@ -326,6 +326,6 @@ Semua nilai di Vercel diisi oleh **Sahl** (pemilik proyek Vercel, 25 Des). Pemil
 
 ## 13. Prinsip Ruang Lingkup
 
-Proyek ini sengaja ramping (*lean MVP*) agar selesai tepat waktu tanpa mengorbankan jadwal belajar harian anggota tim. Setiap ide fitur baru setelah 2 Januari (smoke test publik, CP-4; semula 29 Desember) masuk ke daftar "Setelah Lomba" di `TASKS.md`, kecuali memperbaiki bug atau memenuhi acceptance criteria.
+Proyek ini sengaja ramping (*lean MVP*) agar selesai tepat waktu tanpa mengorbankan jadwal belajar harian anggota tim. Setiap ide fitur baru setelah 4 Januari (smoke test publik, CP-4; semula 29 Desember) masuk ke daftar "Setelah Lomba" di `TASKS.md`, kecuali memperbaiki bug atau memenuhi acceptance criteria.
 
 **Hierarki sumber kebenaran:** `PRD.md` > `PROJECT_CONTEXT.md` > `TASKS.md` > percakapan chat.

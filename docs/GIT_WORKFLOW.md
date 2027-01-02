@@ -222,9 +222,9 @@ Repo ini publik, jadi **anggap apa pun yang ter-push sudah bocor**.
 
 | Periode | Aturan merge |
 | :--- | :--- |
-| Sampai 2 Jan (CP-4; semula 29 Des) | Alur normal: PR + 1 approval + CI dan Preview hijau |
-| Setelah CP-4 – 3 Jan (bug bash) | Hanya perbaikan bug dan pemenuhan AC. PR berlabel `bug` atau menyebut AC yang dipenuhi. Fitur baru ditolak dan masuk **Setelah Lomba** (`TASKS.md`). Video direkam **setelah merge terakhir** (3 Jan), karena guidebook mewajibkan versi yang sama dengan deployment dan repo. |
-| 4 – 5 Jan | Hanya **blocker** (build gagal, tautan atau QR rusak, bug kritis pada alur demo). Ketiga anggota setuju di grup sebelum merge. Smoke test ulang setelah merge terakhir, dan periksa apakah video masih sesuai dengan versi yang di-deploy. |
+| Sampai 4 Jan (CP-4; semula 29 Des, lalu 2 Jan) | Alur normal: PR + 1 approval + CI dan Preview hijau |
+| Setelah CP-4 – 5 Jan (bug bash) | Hanya perbaikan bug dan pemenuhan AC. PR berlabel `bug` atau menyebut AC yang dipenuhi. Fitur baru ditolak dan masuk **Setelah Lomba** (`TASKS.md`). Video direkam **setelah merge terakhir** (5 Jan), karena guidebook mewajibkan versi yang sama dengan deployment dan repo. |
+| Setelah video direkam – 6 Jan | Hanya **blocker** (build gagal, tautan atau QR rusak, bug kritis pada alur demo). Ketiga anggota setuju di grup sebelum merge. Smoke test ulang setelah merge terakhir, dan periksa apakah video masih sesuai dengan versi yang di-deploy. |
 | 5 Jan | Beri tag pada commit yang diunggah: `git tag -a v1.0.0-preliminary -m "Versi yang diunggah ke Tech League 2026" <sha>` lalu `git push origin v1.0.0-preliminary`. |
 | 6 Jan, 23.59 WIB | **Freeze.** Kunci `main` (*Lock branch*, atau aturan *Restrict updates* pada ruleset). Pastikan tidak ada bot yang membuka PR. Tidak ada PR kode lagi. |
 | 7 – 19 Jan | Hanya operasional (cek Supabase, cron, latihan Q&A). Tidak ada perubahan kode. |
