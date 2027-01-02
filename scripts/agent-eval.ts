@@ -168,9 +168,11 @@ async function simulate(instruction: string): Promise<RunOutcome> {
         }
       }
       const startedEv = events.find((e) => e.event === "run_started");
+      // Terima data datar (PRD 9.3) maupun amplop { event, data }.
+      const startedData: Json = startedEv ? { ...startedEv.data, ...asRecord(startedEv.data.data) } : {};
       return {
-        runId: startedEv?.data.run_id as string | undefined,
-        batchId: startedEv?.data.batch_id as string | undefined,
+        runId: startedData.run_id as string | undefined,
+        batchId: startedData.batch_id as string | undefined,
         events,
         clientMs: Date.now() - started,
       };
@@ -218,11 +220,14 @@ async function getPendingStaging(): Promise<StagingRow[]> {
   return (Array.isArray(list) ? list : []) as StagingRow[];
 }
 
-/** Tunggu sampai run selesai di server (polling 2 dtk, seperti UI). */
-async function waitFinished(runId?: string): Promise<LatestRun> {
+/**
+ * Tunggu sampai run selesai di server (polling 2 dtk, seperti UI).
+ * Tanpa runId (SSE putus), run lama (previousId) tidak boleh ikut dinilai.
+ */
+async function waitFinished(runId?: string, previousId?: string): Promise<LatestRun> {
   for (let i = 0; i < 60; i++) {
     const run = await getLatestRun();
-    const same = !runId || run.run_id === runId;
+    const same = runId ? run.run_id === runId : run.run_id !== previousId;
     if (same && run.status && run.status !== "RUNNING") return run;
     await sleep(2000);
   }
@@ -274,8 +279,9 @@ type Expect =
   | { kind: "missing_shock" };
 
 async function runCase(name: string, instruction: string, expect: Expect): Promise<CaseResult> {
+  const previousId = (await getLatestRun()).run_id;
   const outcome = await simulate(instruction);
-  const run = await waitFinished(outcome.runId);
+  const run = await waitFinished(outcome.runId, previousId);
   const errors: string[] = [];
 
   if (expect.kind === "missing_shock") {
