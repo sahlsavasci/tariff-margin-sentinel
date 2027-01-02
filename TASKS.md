@@ -1,7 +1,7 @@
 # TASKS.md — Daftar Tugas Aktif
 
 **Proyek:** Tariff & Margin Sentinel · **Tech League 2026** (GDG on Campus IPB University), Software Development
-**Terakhir diperbarui:** 1 Januari 2027
+**Terakhir diperbarui:** 2 Januari 2027
 **Sumber kebenaran:** `docs/PRD.md` v1.8 > `docs/PROJECT_CONTEXT.md` v1.4 > `TASKS.md` > percakapan chat. Aturan Git: `docs/GIT_WORKFLOW.md`
 
 > `TASKS.md` adalah **satu-satunya** daftar tugas aktif. Centang `[x]` hanya jika Definition of Done terpenuhi: acceptance criteria PRD Bagian 12 lulus, PR direview dan Vercel Preview lolos, UI diuji di desktop dan 375 px, invariant tidak dilanggar.
@@ -20,8 +20,8 @@
 | **≤ 23 Des 2026** | **CP-1** | Skeleton live + golden tests hijau |
 | **30 Des 2026** (semula 25 Des) | **CP-2** | Migrasi dan RPC ada; jalur deterministik jalan di Preview tanpa Gemini |
 | **31 Des 2026** (semula 27 Des) | **CP-3** | Agen end-to-end di Preview; uji penuh SSE + Gemini |
-| **2 Jan 2027** (semula 29 Des) | **CP-4: smoke test publik** | Dari HP dan jaringan luar, semua anggota |
-| **30 Des – 3 Jan** | Aset lomba; bug bash setelah CP-4 (2 Jan); video direkam 3 Jan setelah merge terakhir | Setelah CP-4 hanya bug kritis, tanpa fitur baru |
+| **4 Jan 2027** (semula 29 Des, lalu 2 Jan) | **CP-4: smoke test publik** | Dari HP dan jaringan luar, semua anggota |
+| **30 Des – 5 Jan** | Aset lomba; bug bash setelah CP-4 (4 Jan); video direkam 5 Jan setelah merge terakhir | Setelah CP-4 hanya bug kritis, tanpa fitur baru |
 | **5 Jan 2027** | **Target unggah tim** | Semua berkas dan tautan final; smoke test ulang |
 | **6 Jan 2027, 23.59 WIB** | **Batas unggah Preliminary + code freeze** | Terlambat 1 menit = ditolak |
 | **11 Jan 2027** | Pengumuman 5 finalis | Konfirmasi kehadiran finalis paling lambat 11 Jan 23.59 WIB |
@@ -30,34 +30,36 @@
 | **16 Jan 2027, 23.59 WIB** | Unggah pitch deck | Lihat Bagian 8 |
 | **17 Jan 2027** | Final via Zoom | 10 menit presentasi + live demo, 10 menit Q&A teknis untuk semua anggota |
 
-## Status 1 Jan 2027
+## Status 2 Jan 2027
 
-**Titik periksa**
+**Jadwal baru (ditetapkan Sahl, 2 Jan)**
 
-| Titik | Status | Yang kurang |
-| :--- | :--- | :--- |
-| **CP-2** (30 Des) | Terlewat | Kode database, `fallback`, dan handler keputusan belum di `main` |
-| **CP-3** (31 Des) | Terlewat | Loop agen sudah di `main` (PR #16); endpoint `simulate` dan uji SSE di Preview belum |
-| **CP-4** (2 Jan) | Berisiko terlewat | Menunggu CP-2, CP-3, endpoint Array, dan UI tersambung ke API |
+| Tanggal | Target |
+| :--- | :--- |
+| **3 Jan** | Semua endpoint merge; UI tersambung ke API (CP-2 dan CP-3 selesai) |
+| **4 Jan** | CP-4: smoke test publik, agent eval, latensi, screenshot |
+| **5 Jan** | Rekam video, lengkapi proposal dan poster, unggah |
+| **6 Jan** | Cadangan; batas unggah dan freeze 23.59 WIB |
 
-Sesuai Bagian 3, rencana pemangkasan perlu dibahas bertiga; **belum berlaku** sebelum revisi PRD disetujui (Invariant 8).
+Rencana pemangkasan (Bagian 3) **belum berlaku**; dibahas bertiga bila target 3 Jan terlewat (Invariant 8).
 
 **Urutan merge yang tersisa**
 
-1. `feat/db-agent-runtime` (D): PR #19, CI hijau, menunggu review.
-2. `feat/api-agent-simulate`, `feat/api-agent-fallback`, `feat/api-agent-runs-latest` (D), dan `feat/api-staging-decisions` (S). `simulate` dan `fallback` juga perlu penyesuaian trace yang sama.
-3. PR #17 Approval Gate (A): sudah di-approve, tinggal *Update branch* dan merge. PR #18 perbaikan skrip eval (S): menunggu review. Keduanya tidak bergantung pada nomor 1 dan 2.
-4. Endpoint `routes`, `staging`, `audit-logs`, `demo/reset`, `cron/daily`; halaman `/audit`; panel trace; UI tersambung ke API (A): belum ada kode yang di-push.
+1. PR #21 `feat/api-staging-decisions` (S): `decide` dan `bulk-approve`. Menunggu review Dzulqarnain.
+2. `feat/api-data-endpoints` (S): `routes`, `staging`, `audit-logs`, `demo/reset`, `cron/daily`. Selesai 2 Jan, belum ada PR.
+3. `feat/api-agent-simulate`, `feat/api-agent-fallback`, `feat/api-agent-runs-latest` (D): belum ada PR; perlu penyesuaian trace `{ event, data }` (patch sudah disiapkan Sahl).
+4. Panel trace, halaman `/audit`, UI tersambung ke API (A): belum ada kode yang di-push.
 
-Semua branch di nomor 1–3 sudah dicoba digabung di atas `main` (1 Jan): dengan penyesuaian trace, typecheck bersih dan 339 tes lulus.
+Nomor 1–3 sudah dicoba digabung di atas `main` (2 Jan): typecheck bersih, 357 tes lulus, build berhasil. Nomor 1–3 tidak saling bergantung.
 
 **Keputusan yang berlaku**
 
 - Provider agen tetap Gemini lewat `@google/genai`. Branch `feat/agent-openrouter`, `feat/agent-loop`, dan `feat/agent-sse-spike` tidak dipakai.
 - Handler: `decide` dan `bulk-approve` di Sahl, `agent/fallback` di Dzulqarnain (29 Des).
+- `routes`, `staging` (GET), `audit-logs`, `demo/reset`, dan `cron/daily` pindah dari Array ke Sahl (2 Jan).
 - `GET /api/agent-runs/latest` dan rate limit dikerjakan Dzulqarnain; Array tetap memegang panel trace dan polling di UI.
 - Trace memakai bentuk `{ event, data }` (PRD 9.5), termasuk `summary_note_rejected`. Sudah di `lib/schemas.ts` lewat PR #16.
-- Hak akses tabel untuk `service_role` ditulis eksplisit di migrasi 5 dan 6 (branch `feat/db-agent-runtime`), karena project Supabase baru tidak lagi memberikannya otomatis.
+- Hak akses tabel untuk `service_role` ditulis eksplisit di migrasi 5 dan 6 (PR #19), karena project Supabase baru tidak lagi memberikannya otomatis.
 
 ---
 
@@ -100,7 +102,7 @@ Semua branch di nomor 1–3 sudah dicoba digabung di atas `main` (1 Jan): dengan
 - [ ] **T-03 · D, A** — SSE + Gemini di Vercel Preview, dua tahap: **spike dengan loop dummy ≤ 22 Des** (`maxDuration` 60 dtk, trace tetap tersimpan di `agent_runs` saat klien diputus, UI pulih lewat polling, AC-14), lalu **uji penuh dengan loop sungguhan ≤ 27 Des**. Status 1 Jan: spike tidak dilanjutkan; diuji langsung dengan loop sungguhan setelah `feat/api-agent-simulate` merge.
 - ~~T-04~~ — **Dihapus (21 Des 2026, usulan Sahl):** tidak ada narasumber praktisi. Gambaran industri dan klausul fuel surcharge ditulis sebagai asumsi di proposal (lihat `docs/PROJECT_CONTEXT.md` Bagian 2).
 - [x] **T-05 · S** — Siapkan repo sesuai `docs/GIT_WORKFLOW.md` Bagian 3 (Bagian 0 di atas). Berkas dasar sudah tersedia. Tenggat (usulan): **20–21 Des**, sebelum PR kode pertama. Selesai: ruleset `main` aktif, squash-only, hapus branch otomatis (dicek 25 Des).
-- [ ] **T-06 · S** (pindah dari Array, 25 Des) — Pisahkan env Vercel Preview dan Production (`docs/GIT_WORKFLOW.md` Bagian 10). Preview memakai Supabase dev; Production memakai project Supabase milik Sahl dan kunci Gemini dari project Google terpisah. Status 31 Des: enam variabel terisi di kedua lingkungan. Sisa: jalankan migrasi dan `seed.sql` di Supabase Production setelah `feat/db-agent-runtime` merge, lalu buktikan sambungannya di Preview dan Production.
+- [ ] **T-06 · S** (pindah dari Array, 25 Des) — Pisahkan env Vercel Preview dan Production (`docs/GIT_WORKFLOW.md` Bagian 10). Preview memakai Supabase dev; Production memakai project Supabase milik Sahl dan kunci Gemini dari project Google terpisah. Status 31 Des: enam variabel terisi di kedua lingkungan. Sisa: jalankan migrasi dan `seed.sql` di Supabase Production (siap dijalankan sejak PR #19 merge), lalu buktikan sambungannya di Preview dan Production.
 - [ ] **T-07 · D** — Akses dan kunci siap untuk semua anggota (Supabase dev, kunci Gemini, `GEMINI_MODEL` diputuskan). Tenggat (usulan): **21 Des**.
   - **Ditetapkan (20 Des): `GEMINI_MODEL=gemini-3.6-flash`** (keluarga Flash, status Stabil per daftar model Google AI). Nilai ini hanya diubah lewat env, bukan kode. Agent eval (28 Des) memverifikasinya; bila RT-05 tidak stabil, ganti ke `gemini-3.7-flash` lewat env dan catat di grup.
   - Langganan Google Pro (aplikasi Gemini) **tidak** memberi kuota API. Kunci API dibuat terpisah di Google AI Studio. Cek batas request per menit dan per hari untuk model terpilih; bila kuota gratis kurang untuk demo publik dan rate limit, aktifkan billing di AI Studio.
@@ -125,13 +127,14 @@ Semua branch di nomor 1–3 sudah dicoba digabung di atas `main` (1 Jan): dengan
 - [x] **26 Des** Review PR. Selesai 27 Des: PR #8 dan #9 di-approve; PR #10 di-approve 28 Des
 - [ ] **Setelah `simulate` merge** Tuning system prompt bersama Dzulqarnain, hanya bila agent eval menemukan masalah
 - [x] **27 Des** (pindah dari Array) `lib/format.ts` + unit test; fixtures `staging-pending.json`, `agent-run-latest.json`, `agent-run-failed.json` (angka dari Lampiran A, dites); `vercel.json` (Cron `5 17 * * *` UTC). Branch `feat/ui-format-fixtures`. Selesai 29 Des: PR #11 di-approve Array dan di-merge
-- [ ] (pindah dari Array, 29 Des) Handler `staging/[stagingId]/decide` dan `staging/bulk-approve`. Kode dan tes selesai 30 Des di branch lokal `feat/api-staging-decisions`; di-push setelah `feat/db-agent-runtime` merge. Review: Dzulqarnain (pemakaian RPC) dan Array (bentuk respons bulk, usulan)
-- [ ] **31 Des** Perbaikan `scripts/agent-eval.ts` supaya hanya menilai run baru: PR #18, menunggu review
+- [ ] (pindah dari Array, 29 Des) Handler `staging/[stagingId]/decide` dan `staging/bulk-approve`: PR #21, menunggu review Dzulqarnain (pemakaian RPC) dan Array (bentuk respons bulk, usulan)
+- [ ] (pindah dari Array, 2 Jan) Endpoint `routes`, `staging`, `audit-logs`, `demo/reset`, `cron/daily`: selesai 2 Jan di `feat/api-data-endpoints`, menunggu PR dan review
+- [x] **31 Des** Perbaikan `scripts/agent-eval.ts` supaya hanya menilai run baru. Selesai 2 Jan: PR #18 di-merge
 
 **Dzulqarnain**
 - [x] **21–23 Des** `lib/schemas.ts` (Zod) dan `lib/calc` + golden tests hijau (seluruh baris Lampiran A.1–A.4) → **CP-1**. Selesai 28 Des: PR #8 dan #10 di-merge
 - ~~**22 Des** Spike SSE + Gemini dengan loop dummy~~ — Diganti uji penuh dengan loop sungguhan (T-03)
-- [ ] **Mendesak** PR #19 `feat/db-agent-runtime`: klien Supabase server, helper `agent_runs`, rate limit, migrasi 5 dan 6
+- [x] `feat/db-agent-runtime`: klien Supabase server, helper `agent_runs`, rate limit, migrasi 5 dan 6. Selesai 1 Jan: PR #19 di-merge
 - [x] **23–25 Des** Migrasi 7 tabel, trigger audit (UPDATE/DELETE per baris + TRUNCATE), pencabutan privilege tulis, 4 RPC; memuat `seed.sql` dari Sahl. Selesai 28 Des: PR #9 di-merge
 - [x] **25 Des** `evaluate_route_options` + fungsi evaluasi dan pembuat staging bersama di `lib/agent/`. Selesai 30 Des: PR #15 di-merge
 - [x] **26–27 Des** Loop Gemini dengan tiga tool dan validasi catatan. Selesai 31 Des: PR #16 di-merge
@@ -146,10 +149,11 @@ Semua branch di nomor 1–3 sudah dicoba digabung di atas `main` (1 Jan): dengan
 - [x] **20–21 Des** Skeleton Next.js (PR) dan `fixtures/*.json` sesuai PRD Bagian 9.5. Selesai: PR #6 di-merge 25 Des (deploy Vercel pindah ke Sahl, T-12)
 - [x] **28 Des** Review PR #11 (`lib/format.ts`, fixtures, `vercel.json`). Selesai: di-approve 28 Des
 - [x] **22–23 Des** KPI, tabel rute, panel skenario di atas fixtures. Selesai 31 Des: PR #14 di-merge
-- [ ] **24 Des** Approval Gate + kurva laba: PR #17, sudah di-approve, tinggal *Update branch* dan merge
-- [ ] **Mendesak** Endpoint `routes`, `staging`, `audit-logs`, `demo/reset`, `cron/daily` (memeriksa `Authorization: Bearer <CRON_SECRET>`, format yang dikirim Vercel Cron; `vercel.json` sudah ada); halaman `/audit`; panel trace + polling. Rate limit memakai `lib/rate-limit.ts` dari Dzulqarnain
+- [x] **24 Des** Approval Gate + kurva laba di atas fixtures. Selesai 1 Jan: PR #17 di-merge
+- ~~Endpoint `routes`, `staging`, `audit-logs`, `demo/reset`, `cron/daily`~~ — **Pindah ke Sahl (2 Jan).**
+- [ ] **Mendesak** Halaman `/audit` dan panel trace + polling (`GET /api/agent-runs/latest`)
 - ~~**26 Des** Handler `staging/[stagingId]/decide`, `staging/bulk-approve`, `agent/fallback`~~ — **Pindah 29 Des:** `decide` dan `bulk-approve` ke Sahl, `agent/fallback` ke Dzulqarnain.
-- [ ] **27–28 Des** Sambungkan UI ke API asli (lepas dari fixtures); uji mobile 375 px
+- [ ] **Mendesak, 3 Jan** Sambungkan UI ke API asli (lepas dari fixtures); tipe respons ada di `lib/api/serialize.ts`; uji mobile 375 px
 
 ---
 
@@ -158,9 +162,9 @@ Semua branch di nomor 1–3 sudah dicoba digabung di atas `main` (1 Jan): dengan
 | Titik | Tanggal | Lulus jika | Bila terlewat |
 | :--- | :--- | :--- | :--- |
 | **CP-1** | 23 Des | Skeleton live di Vercel; `lib/calc` + golden tests hijau; spike SSE selesai | Hentikan pekerjaan lain; semua membantu Dzulqarnain atau Array sampai lulus |
-| **CP-2** | 30 Des (semula 25 Des) | Migrasi dan RPC di Supabase dev; jalur deterministik (evaluasi → staging → keputusan) jalan di Preview **tanpa Gemini** | Sahl menulis migrasi tabel yang mekanis dari PRD Bagian 8 (Dzulqarnain tetap memegang trigger dan RPC) |
-| **CP-3** | 31 Des (semula 27 Des) | Agen end-to-end di Preview; uji penuh SSE + Gemini lulus | Terapkan pemangkasan di bawah; demo memakai fallback sebagai cadangan |
-| **CP-4** | 2 Jan (semula 29 Des) | Smoke test publik: AC-01 s.d. AC-16 lulus | Hanya bug kritis; sisanya masuk "Setelah Lomba" |
+| **CP-2** | 3 Jan (semula 25 Des, lalu 30 Des) | Migrasi dan RPC di Supabase dev; jalur deterministik (evaluasi → staging → keputusan) jalan di Preview **tanpa Gemini** | Sahl menulis migrasi tabel yang mekanis dari PRD Bagian 8 (Dzulqarnain tetap memegang trigger dan RPC) |
+| **CP-3** | 3 Jan (semula 27 Des, lalu 31 Des) | Agen end-to-end di Preview; uji penuh SSE + Gemini lulus | Terapkan pemangkasan di bawah; demo memakai fallback sebagai cadangan |
+| **CP-4** | 4 Jan (semula 29 Des, lalu 2 Jan) | Smoke test publik: AC-01 s.d. AC-16 lulus | Hanya bug kritis; sisanya masuk "Setelah Lomba" |
 
 **Rencana pemangkasan (usulan, belum berlaku).** Dijalankan berurutan hanya jika sebuah titik periksa terlewat, dan **hanya setelah revisi PRD disetujui ketiga anggota**:
 1. Kurva laba Recharts diganti tabel perbandingan 3 opsi (tabel tetap menampilkan churn cliff).
@@ -172,10 +176,10 @@ Semua branch di nomor 1–3 sudah dicoba digabung di atas `main` (1 Jan): dengan
 
 ---
 
-## 4. Evaluasi dan Smoke Test (31 Des – 2 Jan)
+## 4. Evaluasi dan Smoke Test (4 Jan)
 
 **Sahl**
-- [ ] **Setelah CP-3 (31 Des)** Agent eval baseline **≥ 9/10**; kasus tambahan **3/3**
+- [ ] **Setelah CP-3 (4 Jan)** Agent eval baseline **≥ 9/10**; kasus tambahan **3/3**
 - [ ] Ukur M5: waktu evaluasi Sentinel vs hitung manual di spreadsheet (catat untuk proposal)
 - [ ] Ukur latensi 10 run Preset 1; jika p95 > 30 dtk, siapkan narasi pengisi untuk segmen trace video
 - [ ] Catat selisih laba default vs pilihan agen (RT-05: Rp1.573.733/bulan) sebagai bahan proposal
@@ -184,17 +188,17 @@ Semua branch di nomor 1–3 sudah dicoba digabung di atas `main` (1 Jan): dengan
 - [ ] **D:** perbaiki temuan agent eval di loop atau system prompt, bukan rumus. **A:** perbaiki integrasi UI–API dari temuan eval; uji mobile 375 px
 
 **Semua**
-- [ ] **Smoke test publik 2 Jan (CP-4, semula 29 Des)** dari HP dan jaringan luar: AC-01 s.d. AC-16 lulus, termasuk fallback (AC-09) dan rate limit (AC-13)
+- [ ] **Smoke test publik 4 Jan (CP-4, semula 29 Des)** dari HP dan jaringan luar: AC-01 s.d. AC-16 lulus, termasuk fallback (AC-09) dan rate limit (AC-13)
 
 ---
 
-## 5. Bug Bash dan Aset Lomba (30 Des – 3 Jan)
+## 5. Bug Bash dan Aset Lomba (30 Des – 5 Jan)
 
-Aturan setelah CP-4 (2 Jan): hanya perbaikan bug dan pemenuhan acceptance criteria. Ide baru masuk **Setelah Lomba**. Aset lomba boleh dikerjakan sejak 30 Des.
+Aturan setelah CP-4 (4 Jan): hanya perbaikan bug dan pemenuhan acceptance criteria. Ide baru masuk **Setelah Lomba**. Aset lomba boleh dikerjakan sejak 30 Des.
 
 **Sahl**
 - [ ] 3–6 screenshot aplikasi berjalan (keterangan 1 baris)
-- [ ] Video demo satu take (skrip: `docs/SKRIP_VIDEO.md` di Project Claude Sahl; menggantikan naskah ringkas di `docs/PROJECT_CONTEXT.md` Bagian 9), direkam **3 Jan setelah merge terakhir**; harus versi yang sama dengan deployment dan repo pada batas unggah
+- [ ] Video demo satu take (skrip: `docs/SKRIP_VIDEO.md` di Project Claude Sahl; menggantikan naskah ringkas di `docs/PROJECT_CONTEXT.md` Bagian 9), direkam **5 Jan setelah merge terakhir**; harus versi yang sama dengan deployment dan repo pada batas unggah
 - [ ] Proposal Teknis PDF (sampul dari template resmi, T-09)
 - [ ] Poster 4:5 (1080 × 1350 px) dengan QR ke app tanpa login. Draf selesai 31 Des; sisa: QR, cuplikan UI dari versi yang di-deploy, ejaan nama anggota
 - [ ] Surat Orisinalitas (T-08: tanda tangan ketua di atas meterai, deklarasi pemakaian AI)

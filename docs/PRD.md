@@ -55,6 +55,15 @@
 | Provider agen | Tetap Gemini lewat `@google/genai` sesuai Bagian 4; usulan OpenRouter di branch spike tidak dipakai. Diputuskan Sahl, 29 Des | Mengikuti PRD; tidak ada perubahan tech stack |
 | Rencana pemangkasan | Belum berlaku. Diajukan untuk diputuskan bersama bila CP-3 masih terlewat pada 31 Des | Pemangkasan hanya lewat revisi PRD yang disetujui tiga anggota |
 
+**Pembaruan 2 Januari 2027 (tanpa naik versi):**
+
+| Area | Perubahan | Alasan |
+| :--- | :--- | :--- |
+| Jadwal | Semua endpoint merge dan UI tersambung ke API **3 Jan**; CP-4 smoke test publik, agent eval, dan screenshot **4 Jan** (semula 2 Jan); rekam video dan unggah **5 Jan**; 6 Jan cadangan. Batas unggah dan freeze 6 Jan 23.59 WIB tetap. Ditetapkan Sahl, 2 Jan | CP-2 dan CP-3 terlewat; endpoint belum ada di `main` pada 2 Jan |
+| Pemilik endpoint | `routes`, `staging` (GET), `audit-logs`, `demo/reset`, `cron/daily` pindah dari Array ke **Sahl**. Array memegang panel trace, halaman `/audit`, dan sambungan UI ke API | Mengurangi beban Array di jalur kritis |
+| Kontrak respons (usulan) | `GET /api/audit-logs` → `{ "items": AuditItem[] }`: kolom Bagian 8.6 dengan `final_margin_pct` desimal, ditambah `route_name` dan `client_name`. `POST /api/demo/reset` dan `GET /api/cron/daily` → `{ routes_reset, staging_cancelled, runs_released }`. Cron memeriksa `Authorization: Bearer <CRON_SECRET>`; selain itu 401 | Bentuk respons ketiganya belum diatur di Bagian 9.5 |
+| Sanksi AI | Bagian 13.1: AI tanpa deklarasi adalah pelanggaran besar (diskualifikasi), bukan −15 poin | Koreksi sesuai guidebook hal. 25 |
+
 ### Ringkasan Perubahan v1.6 → v1.7 (tinjauan 19 Desember 2026)
 
 | Area | Perubahan di v1.7 | Alasan |
@@ -117,7 +126,7 @@ Aplikasi web berbasis agen AI yang menerima instruksi skenario biaya dalam bahas
 | M3 | Anti-bypass | 0 jalur bagi agen untuk mengubah `routes` atau mengesahkan staging | Review kode: tool declarations hanya 3 tool |
 | M4 | Kecepatan evaluasi | 6 rute dievaluasi ≤ 30 detik end-to-end | p95 durasi di `agent_runs` dari 10 run baseline |
 | M5 | Dampak bisnis (untuk proposal) | Bandingkan waktu evaluasi Sentinel vs. hitung manual di spreadsheet | Diukur 1x oleh Sahl, dicatat di proposal |
-| M6 | Kesiapan publik | Aplikasi hidup tanpa login sampai 19 Jan 2027, tahan spam | Rate limit + cron keep-alive + smoke test 2 Jan (semula 29 Des) |
+| M6 | Kesiapan publik | Aplikasi hidup tanpa login sampai 19 Jan 2027, tahan spam | Rate limit + cron keep-alive + smoke test 4 Jan (semula 29 Des, lalu 2 Jan) |
 | M7 | Ketahanan agen | 3 dari 3 kasus uji tambahan lolos | Skrip agent eval, kasus tambahan (Bagian 10.3) |
 
 ---
@@ -543,16 +552,16 @@ BATASAN:
 
 | Method & Path | PIC | Fungsi |
 | :--- | :--- | :--- |
-| `GET /api/routes` | Array | KPI + daftar rute (termasuk konteks klien) |
+| `GET /api/routes` | Sahl (dari Array, 2 Jan) | KPI + daftar rute (termasuk konteks klien) |
 | `POST /api/agent/simulate` | Dzulqarnain | Jalankan agen, response SSE |
 | `POST /api/agent/fallback` | Dzulqarnain (dari Array, 29 Des; memanggil fungsi evaluasi + pembuat staging bersama) | Mode fallback preset baseline |
-| `GET /api/agent-runs/latest` | Array | Trace + ringkasan run terakhir; dipakai juga untuk pemulihan setelah SSE putus |
-| `GET /api/staging?status=PENDING_APPROVAL` | Array | Staging aktif untuk Approval Gate |
+| `GET /api/agent-runs/latest` | Dzulqarnain (dari Array) | Trace + ringkasan run terakhir; dipakai juga untuk pemulihan setelah SSE putus |
+| `GET /api/staging?status=PENDING_APPROVAL` | Sahl (dari Array, 2 Jan) | Staging aktif untuk Approval Gate |
 | `POST /api/staging/bulk-approve` | Sahl (dari Array, 29 Des; RPC SQL: Dzulqarnain) | `{ batch_id, decision_maker, decision_notes? }` |
 | `POST /api/staging/[stagingId]/decide` | Sahl (dari Array, 29 Des; RPC SQL: Dzulqarnain) | Keputusan individual |
-| `GET /api/audit-logs` | Array | Riwayat keputusan, terbaru di atas |
-| `POST /api/demo/reset` | Array | Panggil RPC `reset_demo` |
-| `GET /api/cron/daily` | Array | Keep-alive + reset, wajib header `CRON_SECRET` |
+| `GET /api/audit-logs` | Sahl (dari Array, 2 Jan) | Riwayat keputusan, terbaru di atas |
+| `POST /api/demo/reset` | Sahl (dari Array, 2 Jan) | Panggil RPC `reset_demo` |
+| `GET /api/cron/daily` | Sahl (dari Array, 2 Jan) | Keep-alive + reset, wajib header `CRON_SECRET` |
 
 **`GET /api/routes` (200):**
 
@@ -762,13 +771,15 @@ Cara menjalankan: `npx tsx scripts/agent-eval.ts --base-url <URL lokal atau Prev
 
 **Tahap Final:** Demonstrasi Live & Eksekusi Agen AI 30% · Penguasaan Teknis & Tanya Jawab 25% · Fungsionalitas & Stabilitas Aplikasi 20% · Kualitas Presentasi & Pitch Deck 15% · UI/UX & Kesiapan Pengguna 10%.
 
-**Implikasi prioritas:** 45% nilai Preliminary (agen 25% + fungsionalitas 20%) dan 50% nilai Final (demo live 30% + stabilitas 20%) bergantung pada produk yang berjalan stabil. Jalur deterministik yang andal dan satu run agen yang konsisten lebih bernilai daripada fitur tambahan. Penalti: berkas tidak sesuai format −5 poin; pemakaian AI tanpa deklarasi atau data palsu −15 poin; durasi video di luar 90 detik–3 menit −5 poin.
+**Implikasi prioritas:** 45% nilai Preliminary (agen 25% + fungsionalitas 20%) dan 50% nilai Final (demo live 30% + stabilitas 20%) bergantung pada produk yang berjalan stabil. Jalur deterministik yang andal dan satu run agen yang konsisten lebih bernilai daripada fitur tambahan. Penalti: berkas tidak sesuai format −5 poin; pemakaian AI tanpa deklarasi atau data palsu termasuk pelanggaran besar: diskualifikasi dan pencabutan penghargaan (guidebook hal. 25); durasi video di luar 90 detik–3 menit −5 poin.
 
 ---
 
 ## 14. Jadwal & Pembagian Tugas
 
 > **Status per 20 Des 2026:** belum ada pekerjaan yang dimulai, sehingga jadwal awal 12–19 Des tidak berjalan. Jadwal di bawah menggantikannya. Prinsip urutan: (1) **jalur deterministik lebih dulu** (`lib/calc` → migrasi dan RPC → evaluasi → staging → keputusan), karena itu juga menjadi mode fallback dan fondasi demo; (2) loop Gemini dibangun di atasnya; (3) UI dibangun di atas fixtures sejak hari pertama. Detail per orang ada di `TASKS.md` Bagian 2.
+
+> **Pembaruan 2 Jan 2027:** CP-4 menjadi 4 Jan; video dan unggah 5 Jan (lihat "Pembaruan 2 Januari 2027" di awal dokumen). Menggantikan tanggal CP-4 dan video di bawah.
 
 > **Pembaruan 29 Des 2026:** titik periksa digeser (CP-2 30 Des, CP-3 31 Des, CP-4 2 Jan) dan pemilik handler berubah (lihat "Pembaruan 29 Desember 2026" di awal dokumen). Tabel harian di bawah adalah rencana awal; status terkini ada di `TASKS.md`.
 
